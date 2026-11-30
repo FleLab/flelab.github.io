@@ -40,7 +40,7 @@ function openDiscovery(stage='plats1'){
 }
 function renderVocabulary(){
  stopAudio();vocabSelected=null;vocabSolved=new Set();
- $('fruit-gallery').hidden=true;$('vocab-fruits').hidden=vocabStage!=='desserts';$('vocab-next').hidden=true;
+ $('fruit-gallery').hidden=true;document.querySelector('.vocab-layout').hidden=false;$('discover-instruction').hidden=false;$('vocab-feedback').hidden=false;$('vocab-fruits').textContent='🍎 Revoir les fruits';$('vocab-fruits').hidden=vocabStage!=='desserts';$('vocab-next').hidden=true;
  const ids=stages[vocabStage],isDessert=vocabStage==='desserts';
  $('discover-progress').textContent=isDessert?'Les desserts · 1 / 1':'Les plats · '+(vocabStage==='plats1'?'1 / 2':'2 / 2');
  $('tab-plats').setAttribute('aria-pressed',String(!isDessert));$('tab-desserts').setAttribute('aria-pressed',String(isDessert));
@@ -68,7 +68,10 @@ function renderVocabulary(){
  }
 }
 function showFruitGallery(){
- const gallery=$('fruit-gallery');gallery.hidden=!gallery.hidden;if(gallery.hidden)return;
+ const gallery=$('fruit-gallery'),opening=gallery.hidden;gallery.hidden=!opening;
+ document.querySelector('.vocab-layout').hidden=opening;$('discover-instruction').hidden=opening;$('vocab-feedback').hidden=opening;
+ $('vocab-next').hidden=opening||vocabSolved.size!==4;$('vocab-fruits').textContent=opening?'← Retour aux desserts':'🍎 Revoir les fruits';
+ if(!opening)return;
  $('fruit-choices').replaceChildren();
  for(const id of fruitIds){const button=document.createElement('button');button.type='button';button.className='fruit-choice';button.append(picture(id));const label=document.createElement('span');label.textContent=fruitSpeech[id];button.append(label);button.onclick=()=>sayFrench(fruitSpeech[id],button);$('fruit-choices').append(button);}
 }
