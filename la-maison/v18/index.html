@@ -1,0 +1,1011 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fff6e9"><title>La maison — Niveaux 1, 2 et 3 · V17 | FLE Lab</title><style>
+:root{--ink:#34434a;--peach:#fff6e9;--purple:#705c8f;--teal:#287f78;--coral:#b75c50}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fffaf0,#f7eadc);font-family:ui-rounded,"Trebuchet MS",Arial,sans-serif;color:var(--ink)}button{font:inherit;cursor:pointer}button:focus-visible{outline:4px solid #e49b40;outline-offset:3px}.shell{max-width:1450px;margin:0 auto;padding:12px 16px 28px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:.8rem;letter-spacing:.13em;font-weight:900;color:var(--purple)}h1{font-size:clamp(1.6rem,3vw,2.5rem);margin:4px 0;color:#5e466f}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.btn{background:white;border:2px solid #e1cbb5;border-radius:18px;padding:11px 16px;font-weight:800;color:#584467;min-height:46px}.btn.active{background:#725b91;color:white;border-color:#725b91}.btn.primary{background:#287f78;color:white;border-color:#287f78}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start;margin-top:12px}.stage{position:relative;border:4px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px #624f3a2b;background:#f6e6d1;line-height:0}.stage>img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}.hotspot{position:absolute;display:block;background:transparent;border:0;border-radius:14px;padding:0;touch-action:manipulation;line-height:normal}.hotspot:hover,.hotspot:focus-visible{background:#73c7ba38;box-shadow:inset 0 0 0 3px #2a847d}.hotspot.selected{background:#51bba826;box-shadow:inset 0 0 0 4px #187769}.hotspot.wrong{animation:wrong .3s 2;background:#e1787839;box-shadow:inset 0 0 0 3px #c65752}.hotspot.hint{background:#f9d77965;box-shadow:inset 0 0 0 4px #df991d}@keyframes wrong{50%{transform:translateX(3px)}}.side{background:#fffdf8;border:2px solid #eddfd0;border-radius:22px;padding:20px;box-shadow:0 8px 20px #735f4b12;min-height:285px}.mode{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-weight:900}.prompt{font-weight:900;font-size:1.4rem;line-height:1.35;margin:10px 0}.subtitle{line-height:1.55;font-size:.96rem}.side-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.feedback{padding:9px 12px;background:#fff2d9;border-radius:12px;line-height:1.4;min-height:46px}.count{font-weight:800;color:#786083}.room-focus{display:none;position:fixed;inset:0;background:#2a2739b9;z-index:10;align-items:center;justify-content:center;padding:20px}.room-focus.open{display:flex}.focus-card{background:#fff9ef;border-radius:22px;padding:14px;max-width:min(800px,95vw);width:100%;box-shadow:0 18px 60px #12131a77}.focus-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.focus-top h2{margin:0;font-size:1.3rem}.crop{width:100%;height:min(63vh,490px);border-radius:16px;background-repeat:no-repeat;background-color:#f3e4cf;background-image:none;background-position:center;background-size:contain;border:2px solid #e7d7c0}.object-palette[hidden]{display:none}.object-palette{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}.object-card{border:2px solid #c0dfd4;border-radius:14px;padding:13px 12px;background:#e8f7f1;color:#275e59;font-weight:900;text-align:left;min-height:54px;touch-action:pan-y}.object-card.selected{background:#d5e8fb;border-color:#618ec6}.object-card.done{opacity:.68}.placed-marker{position:absolute;transform:translate(-50%,0);background:#fffef3e8;border:2px solid #357c72;border-radius:14px;padding:3px 9px;z-index:4;line-height:1.2;font-weight:900;font-size:clamp(8px,1.2vw,17px);pointer-events:none;box-shadow:0 2px 8px #0003;white-space:nowrap}#placedObjects{position:absolute;inset:0;pointer-events:none;line-height:normal;z-index:3}.placed-sprite{position:absolute;transform:translate(-50%,-100%);height:auto;max-width:none;pointer-events:none;filter:drop-shadow(1px 3px 2px #34220e69)}.object-card{display:flex;align-items:center;gap:12px}.object-card img{width:62px;height:48px;object-fit:contain;filter:drop-shadow(1px 3px 2px #0003)}.object-card span{font-size:1rem}.object-card.done img{opacity:.6}.drag-preview{position:fixed;width:66px;height:66px;object-fit:contain;pointer-events:none;z-index:30;transform:translate(-50%,-70%);filter:drop-shadow(2px 5px 4px #0005)}@media(min-width:841px){.side{min-width:270px}}.foot{color:#806d62;font-size:.78rem;margin-top:12px;text-align:center} .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:840px){.layout{grid-template-columns:1fr}.side{min-height:0}.shell{padding:8px}.stage{border-width:2px}.prompt{font-size:1.25rem}.side{padding:14px}}@media(max-width:450px){.btn{padding:9px 12px}.toolbar{width:100%}}
+
+.levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:12px}.level{font:inherit;text-align:left;border:2px solid #e5d8c8;border-radius:14px;min-height:53px;padding:8px 10px;background:#fffdf9;color:#655d5c;font-size:.76rem;font-weight:800;line-height:1.25}.level.active{background:#e8f6ee;border-color:#73b4a6;color:#236f66}.level span{display:block;font-size:.68rem;font-weight:600;color:#877e79;margin-top:3px}.level:not(.active){opacity:.72}.level:not(.active):focus-visible{outline:3px solid orange}.choices[hidden]{display:none}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.choice{min-height:55px;border-radius:14px;border:2px solid #c9b5d6;background:#f5ebfc;color:#594577;padding:8px;font-size:1rem;font-weight:900}.choice.selected{background:#ddf5e9;border-color:#4b9987}.choice.wrong{background:#ffe4e0;border-color:#d6827b}.mode-note{font-size:.84rem;color:#74686f}.hotspot.keyboard{box-shadow:inset 0 0 0 2px #15786d}.stage{isolation:isolate}@media(max-width:1100px){.levels{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:570px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.choices{grid-template-columns:1fr}}
+\n/* Niveau 2 : calques transparents et cartes tactiles */
+button[hidden],.btn[hidden]{display:none!important}
+#l2Sprites{position:absolute;inset:0;pointer-events:none;z-index:5;line-height:normal}
+.l2-sprite{position:absolute;height:auto;max-width:none;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(1px 2px 1.5px #3c2a2144)}
+.l2-palette[hidden],.l2-zoom[hidden]{display:none}
+.l2-palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;max-height:min(53vh,520px);overflow:auto;padding:2px}
+.l2-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:112px;gap:4px;padding:8px 5px;background:#f3f5fa;border:2px solid #ded3e5;border-radius:14px;color:#483e61;font-weight:800;touch-action:pan-y}
+.l2-card img{width:100%;height:77px;object-fit:contain;filter:drop-shadow(1px 2px 2px #0002)}
+.l2-card span{font-size:.82rem;line-height:1.2;text-align:center}
+.l2-card.selected{background:#fff2c8;border-color:#d19a35;box-shadow:0 0 0 2px #edcb7a7d}
+.l2-card.placed{background:#e6f6ec;border-color:#78b29e}
+.l2-card.hint{background:#fff1bb!important;border-color:#dfa42e!important;box-shadow:0 0 0 3px #efcd7f}
+.l2-card.placed:after{content:'✓';position:absolute;margin-top:-3px;margin-left:78px;color:#2e8a70;font-weight:900}
+.l2-card{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.l2-card img,.l2-card span{pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.drag-preview{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.l2-zoom{display:block;width:100%;margin-top:10px}
+.crop.l2-crop{height:auto;background-size:100% 100%;position:relative;max-height:64vh;margin:auto}
+#zoomSprites{position:absolute;inset:0;pointer-events:none}
+.crop:not(.l2-crop) #zoomSprites{display:none}
+.l2-outdoor{display:none;position:absolute;z-index:2;border:0;background:transparent;touch-action:manipulation}
+.level2-mode .l2-outdoor{display:block}
+.l2-outdoor:focus-visible,.l2-outdoor:hover{outline:3px solid #e7b35977;outline-offset:-3px;background:#f9df9740}
+@media(max-width:840px){.l2-palette{grid-template-columns:repeat(5,minmax(0,1fr));max-height:none}.l2-card{min-height:110px}}
+@media(max-width:600px){.l2-palette{grid-template-columns:repeat(3,minmax(0,1fr))}.l2-card img{height:65px}.l2-card{min-height:96px}}
+
+/* V12 : disposition simple, sans défilement intérieur du panneau, pour iPad. */
+@media (max-width:1180px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:8px;}
+  .side{min-width:0;min-height:0;padding:12px 16px;display:flex;flex-direction:column;gap:7px;}
+  .side .prompt{margin:2px 0;font-size:clamp(1.16rem,2.35vw,1.6rem)}
+  .side .subtitle{margin:0;line-height:1.35}
+  .side .feedback{min-height:0;padding:7px 11px}
+  .side .count{margin:0;}
+  .side .side-actions{order:0;margin:3px 0 4px;display:flex;gap:10px;align-items:center;}
+  .side .side-actions .btn.primary:not([hidden]){min-width:230px;flex:1;}
+  .side #choices,.side #objectPalette,.side #l2Palette{order:1;}
+  .side #l2ZoomBtn{order:2;margin-top:0;}
+  .l2-palette{max-height:none!important;overflow:visible!important;grid-template-columns:repeat(6,minmax(0,1fr));margin:5px 0;gap:6px;}
+  .l2-card{min-height:86px;padding:5px 2px;}
+  .l2-card img{height:60px;}
+  .l2-card span{font-size:.76rem;}
+  .levels{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;}
+  .level{padding:6px;min-height:44px;font-size:.7rem;}
+}
+@media (max-width:1180px){
+  /* Quand une réponse est juste, la suite reste accessible même si la palette est longue. */
+  .side .side-actions:has(.btn.primary:not([hidden])){
+    position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);z-index:8;width:min(760px,calc(100% - 18px));
+    background:#fffdf8f5;border:2px solid #a7d7c8;border-radius:17px;
+    box-shadow:0 5px 23px #24382d38;padding:8px 10px;margin:0;
+  }
+  .shell{padding-bottom:90px;}
+}
+@media (min-width:700px) and (max-width:1180px) and (orientation:landscape){
+  .shell{padding:4px 12px 16px;}
+  .head h1{font-size:1.45rem;margin:0;}
+  .levels{margin-top:5px;}
+  .layout{margin-top:5px;}
+  .stage{width:min(100%,max(580px,calc((100dvh - 350px) * 1.77)));margin-inline:auto;}
+  .toolbar .btn{min-height:36px;padding:6px 10px;font-size:.82rem;}
+  .l2-card img{height:50px;}
+}
+@media (max-width:720px){
+  .levels{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .l2-palette{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .l2-card img{height:58px;}
+  .side .side-actions .btn.primary:not([hidden]){min-width:0;}
+}
+/* Level 3: one enlarged, cleanly cropped scene, separately clickable positions. */
+.l3-scene[hidden],#l3Foreground[hidden]{display:none!important}
+.l3-scene{position:relative;width:100%;line-height:0;background:#f8eedf;isolation:isolate}
+.l3-scene > img#l3Backdrop{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+.l3-layer{position:absolute;inset:0;pointer-events:none}
+.l3-fixed{z-index:2}.l3-placed{z-index:3}.l3-target-layer{z-index:6}
+.l3-figure{position:absolute;transform:translate(-50%,-100%);height:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 3px 2px #231b1644)}
+#l3Foreground{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:4}
+.l3-target{position:absolute;transform:translate(-50%,-50%);width:clamp(42px,5.5vw,62px);height:clamp(42px,5.5vw,62px);border-radius:50%;border:3px solid #fff8de;background:#137f81d6;color:#fff;font-size:1.4rem;font-weight:900;box-shadow:0 2px 7px #132f3b8c;line-height:1;pointer-events:auto;touch-action:manipulation}
+.l3-target.hint{background:#e6a12c;border-color:#fff;box-shadow:0 0 0 6px #fbdc8880}
+.l3-target.wrong{background:#c75a53;border-color:#fff}
+.l3-target:hover,.l3-target:focus-visible{background:#594a87;outline-offset:3px}
+.level3-mode #sceneBackground,.level3-mode #hotspots,.level3-mode #placedObjects,.level3-mode #l2Sprites,.level3-mode .l2-outdoor{display:none!important}
+#l3Placed,#l3Fixed,#l3Targets{position:absolute;inset:0}
+/* V13 : sélectionner l’illustration, puis toucher ou déposer sur un numéro. */
+.l3-picker[hidden]{display:none!important}
+.l3-picker{margin:12px 0;padding:11px 13px;border:2px solid #e4d4be;border-radius:18px;background:#fff9e9;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.l3-pick-card{min-width:160px;max-width:100%;display:flex;align-items:center;gap:12px;padding:8px 15px;border:3px solid #cfc2df;border-radius:15px;background:#fff;box-shadow:0 4px 7px #604c3b13;color:#534567;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}
+.l3-pick-card img{height:70px;width:88px;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.l3-pick-card.hint{border-color:#dba42a!important;background:#fff1bb!important;box-shadow:0 0 0 3px #f4d68c}.l3-pick-card.selected{border-color:#287f78;box-shadow:0 0 0 3px #84ccba77;background:#eafff7}
+.l3-pick-note{font-size:.88rem;line-height:1.4;color:#555e65;max-width:340px}
+.l3-pick-preview{position:fixed;z-index:80;max-width:115px;max-height:95px;width:100px;height:85px;object-fit:contain;pointer-events:none;transform:translate(-50%,-70%);filter:drop-shadow(2px 4px 3px #0007)}
+.l3-target.ready{box-shadow:0 0 0 5px #f3d8918f,0 3px 8px #0005;outline:2px solid #d9a845}
+.l3-target:not(.ready){opacity:.77}
+@media(max-width:1180px){.l3-picker{width:100%;justify-content:center}.l3-pick-note{flex:1;min-width:170px}}
+@media(max-width:550px){.l3-pick-card{width:100%}.l3-pick-note{min-width:0}}
+
+
+/* V14: trois cartes visuelles par mission, sans défilement interne sur iPad. */
+.l3-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:9px;padding:10px}
+.l3-pick-card{min-width:0;max-width:none;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center;padding:7px 5px}
+.l3-pick-card img{height:75px;width:100%;max-width:128px;object-fit:contain}
+.l3-pick-card span{font-size:clamp(.78rem,1.25vw,.97rem);line-height:1.18}
+.l3-pick-note{grid-column:1 / -1;max-width:none;text-align:center;margin-top:0}
+#l3Front{z-index:5;position:absolute;inset:0;pointer-events:none}
+#l3Targets{z-index:6;position:absolute;inset:0;pointer-events:none}
+#l3Front .l3-figure{filter:drop-shadow(0 2px 2px #20130d55)}
+@media(max-width:550px){.l3-pick-card{width:auto;min-width:0}.l3-pick-card img{height:62px}.l3-picker{gap:5px;padding:6px}}
+
+
+/* V15 — six positions illustrées par scène et meilleure proportion des objets. */
+.l3-target{width:clamp(38px,4.3vw,54px);height:clamp(38px,4.3vw,54px);background: url("assets/niveau3/marqueur_illustré.png") center / contain no-repeat!important;border:0!important;box-shadow:none!important;color:#235c61!important;font-size:clamp(1rem,1.8vw,1.35rem);text-shadow:0 1px 0 #fff9;filter:drop-shadow(0 2px 3px #0007);z-index:1}
+.l3-target:hover,.l3-target:focus-visible{filter:drop-shadow(0 0 6px #65429d);transform:translate(-50%,-50%) scale(1.09)}
+.l3-target.hint{background-color:#fce19e!important;border-radius:50%;box-shadow:0 0 0 4px #edb543!important}
+.l3-target.wrong{background-color:#f2aaa0!important;border-radius:50%}
+.l3-target.ready{box-shadow:0 0 0 2px #8dd2ba,0 0 0 4px #fff7ed!important;border-radius:50%}
+.l3-target-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:850px){.l3-target{width:42px;height:42px;font-size:1.1rem}}
+@media(max-width:530px){.l3-target{width:38px;height:38px;font-size:1rem}}
+
+
+/* V16 — règle FLE Lab : dans TOUS les paliers et niveaux, l'image vient
+   avant les consignes, sans colonne latérale ni défilement de panneau.
+   Ne touche pas aux illustrations ni aux zones de placement. */
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  align-items:stretch;
+}
+.stage{
+  width:min(100%,1100px);
+  margin-inline:auto;
+}
+.side{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  padding:16px 20px;
+  overflow:visible;
+}
+.side .mode{order:0}
+.side .prompt{order:1;margin:0;font-size:clamp(1.2rem,2.2vw,1.65rem)}
+.side .subtitle{order:2;margin:0;line-height:1.4}
+.side .feedback{order:3;min-height:0;margin:0}
+.side .side-actions{order:4;display:flex;flex-wrap:wrap;gap:10px;margin:4px 0}
+.side .count{order:5;margin:2px 0;font-size:.88rem}
+.side #choices,
+.side #objectPalette,
+.side #l2Palette,
+.side #l3Picker{order:6}
+.side #l2ZoomBtn{order:7}
+/* Cartes de famille/animaux toujours visibles, jamais dans un sous-menu défilant. */
+.l2-palette{
+  max-height:none!important;
+  overflow:visible!important;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  margin:6px 0;
+}
+.object-palette{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* La prochaine consigne reste facilement accessible sur iPad. */
+@media(max-width:1180px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .stage{max-width:100%}
+  .side{padding:12px 14px}
+  .side .side-actions .btn.primary:not([hidden]){flex:1}
+}
+@media(min-width:700px) and (max-width:1180px) and (orientation:landscape){
+  .layout{gap:8px}
+  .stage{width:min(100%,max(570px,calc((100dvh - 345px) * 1.77)))}
+  .side{padding:9px 15px}
+  .side .prompt{font-size:1.22rem}
+}
+@media(max-width:720px){
+  .l2-palette{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .object-palette,.choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:440px){
+  .object-palette,.choices{grid-template-columns:1fr}
+  .side{padding:10px}
+}
+
+
+/* Sur écran large aussi, ne jamais perdre le bouton de progression. */
+@media(min-width:1181px){
+  .side .side-actions:has(.btn.primary:not([hidden])){
+    position:fixed;
+    left:50%;
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    z-index:8;
+    width:min(760px,calc(100% - 22px));
+    padding:8px 12px;
+    margin:0;
+    background:#fffdf8f5;
+    border:2px solid #a7d7c8;
+    border-radius:17px;
+    box-shadow:0 5px 23px #24382d38;
+  }
+  .shell{padding-bottom:90px}
+}
+
+/* V17 — aucune page à faire défiler, même après agrandissement des pièces.
+   Les contrôles et les cartes restent sous l'image et dans le viewport réel. */
+:root { --fit-stage-height: 420px; --fit-stage-ratio: 1.777; }
+html,body { width:100%; height:100%; overflow:hidden!important; overscroll-behavior:none; }
+body { min-height:0; }
+.shell {
+  box-sizing:border-box!important; display:flex!important; flex-direction:column;
+  width:100%; max-width:1450px; height:100vh; height:100dvh;
+  min-height:0; margin-inline:auto; padding:5px 10px calc(5px + env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;
+}
+.head { flex:0 0 auto;display:grid!important;grid-template-columns:max-content minmax(0,1fr);gap:8px;flex-wrap:nowrap!important;align-items:center;min-height:0; }
+.head .brand { display:none }
+.head h1 { font-size:clamp(1.1rem,2.4vw,1.48rem);line-height:1.1;margin:0 3px!important;white-space:nowrap; }
+.toolbar { width:100%;display:flex;justify-content:flex-end;align-items:center;gap:4px!important;flex-wrap:wrap;min-width:0; }
+.toolbar .btn { min-height:31px;padding:4px 8px;border-width:1.5px;border-radius:12px;font-size:clamp(.69rem,1.13vw,.87rem);line-height:1.08;white-space:nowrap; }
+.levels { flex:0 0 auto;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;margin-top:4px!important;gap:4px; }
+.level { min-height:32px; padding:4px 5px!important; border-radius:10px;line-height:1.12;font-size:clamp(.61rem,1vw,.78rem);border-width:1.5px; }
+.level span {display:none!important}
+.layout { flex:1 1 auto;min-height:0;max-height:100%; width:100%; display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr);justify-items:center;gap:5px!important;margin-top:4px!important;align-items:stretch!important;overflow:hidden!important; }
+.stage {
+  align-self:start;justify-self:center;min-width:0;
+  aspect-ratio:var(--fit-stage-ratio);
+  width:min(100%, calc(var(--fit-stage-height) * var(--fit-stage-ratio)))!important;
+  max-width:100%!important;max-height:var(--fit-stage-height)!important;
+  min-height:0;height:auto!important; margin:0 auto!important;
+  border-width:2px!important;border-radius:14px;
+  box-shadow:0 2px 9px #624f3a22;
+}
+.stage > img {display:block;width:100%;height:auto; }
+.level3-mode #l3Scene {width:100%;}
+.side {
+  justify-self:stretch;align-self:start;display:grid!important;width:100%!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:'mode count' 'prompt actions' 'feedback feedback' 'palette palette';
+  gap:3px 8px!important; padding:6px 10px!important; margin:0!important;
+  overflow:hidden!important;border-radius:14px!important;border-width:1px;
+  min-height:0;max-height:none;box-shadow:0 2px 8px #735f4b0e;
+}
+.side .mode { grid-area:mode;align-self:center; font-size:.65rem;line-height:1.1;order:unset;letter-spacing:.06em; }
+.side .count { grid-area:count; margin:0!important;align-self:center;font-size:.65rem;line-height:1.1;white-space:nowrap;order:unset;text-align:right; }
+.side .prompt { grid-area:prompt; align-self:center;font-size:clamp(1rem,2vw,1.3rem)!important;line-height:1.2;margin:0!important;order:unset; }
+.side .subtitle {display:none!important;}
+.side .feedback {grid-area:feedback;order:unset;min-height:0!important;padding:4px 7px!important;font-size:.77rem;line-height:1.18;border-radius:8px; }
+.side .side-actions, .side .side-actions:has(.btn.primary:not([hidden])) {
+  grid-area:actions;justify-self:end;align-self:center;order:unset;
+  position:static!important;left:auto!important;bottom:auto!important;transform:none!important;
+  z-index:auto;width:auto!important;max-width:none!important;margin:0!important;
+  box-shadow:none!important;background:transparent!important;padding:0!important;border:0!important;
+  border-radius:0!important;display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:4px!important;
+}
+.side .side-actions .btn, .side .side-actions .btn.primary:not([hidden]) { min-width:0!important;min-height:36px!important;max-width:210px;flex:0 1 auto!important; padding:5px 9px;font-size:.77rem;border-radius:11px;white-space:normal;text-align:center;line-height:1.1; }
+.side #l3Picker, .side #l2Palette, .side #objectPalette, .side #choices { grid-area:palette;order:unset;min-height:0;max-height:none!important;overflow:visible!important;margin:0!important; }
+.stage #l2ZoomBtn:not([hidden]) {display:block!important;position:absolute;z-index:9;right:6px;top:6px;min-height:32px;padding:4px 9px;border-radius:11px;background:#fffef2f1;border-color:#c9ac8c;font-size:.72rem;line-height:1.1;box-shadow:0 2px 5px #0003;}
+.l3-picker { grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:3px 6px!important;border-radius:11px;align-items:stretch; }
+.l3-pick-card {min-height:55px!important;flex-direction:row!important;gap:5px!important;padding:3px 7px!important;border-width:2px!important;border-radius:10px!important; }
+.l3-pick-card img {flex:0 0 auto;width:52px!important;max-width:52px!important;height:53px!important;}
+.l3-pick-card span {font-size:clamp(.72rem,1.3vw,.87rem)!important;line-height:1.13;}
+.l3-pick-note {display:none!important}
+.l2-palette { grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important;padding:1px!important; }
+.l2-card {min-height:71px!important;max-height:77px!important;gap:1px!important;padding:2px!important;border-width:1.5px;border-radius:9px; }
+.l2-card img {max-width:100%;height:49px!important;}
+.l2-card span {font-size:clamp(.69rem,1.05vw,.81rem)!important;line-height:1.05!important;}
+.object-palette {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px;margin:0;}
+.object-card {min-height:51px;padding:4px 6px;gap:6px;border-radius:10px;}
+.object-card img {width:47px;height:40px;}
+.object-card span {font-size:.8rem!important;}
+.choices {grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;}
+.choice {min-height:39px;padding:4px;font-size:.78rem;border-radius:9px;border-width:1.5px;line-height:1.1;}
+.foot {display:none!important}
+/* Les agrandissements restent eux aussi intégralement dans l'écran. */
+.room-focus {padding:7px!important;overflow:hidden!important;}
+.focus-card {max-height:calc(100dvh - 14px)!important;max-width:min(870px,calc(100vw - 14px));box-sizing:border-box;padding:8px!important;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+.focus-top {flex:0 0 auto;margin-bottom:4px!important;}
+.focus-top h2 {font-size:1.05rem!important;}
+.focus-top .btn {min-height:35px;padding:5px 8px;}
+.crop {height:min(70dvh,calc(100dvh - 94px))!important;max-height:calc(100dvh - 94px)!important;flex:0 1 auto;min-height:0;border-width:1px;}
+.focus-card > .subtitle {font-size:.74rem;line-height:1.1;margin:5px 0 0;flex:0 0 auto;}
+@media(max-width:850px) {
+  .head {grid-template-columns:110px minmax(0,1fr)}
+  .level {font-size:.71rem}
+  .side {padding:5px 8px!important;}
+  .l2-palette {grid-template-columns:repeat(6,minmax(0,1fr))!important;}
+  .l2-card {min-height:71px!important;max-height:77px!important;}
+  .l2-card img {height:49px!important;}
+  .choices {grid-template-columns:repeat(5,minmax(0,1fr))!important;}
+}
+@media(max-width:600px){
+  .head{grid-template-columns:95px minmax(0,1fr)}
+  .levels{grid-template-columns:repeat(6,minmax(0,1fr))!important;}
+  .level{font-size:.52rem;padding:3px!important;}
+  .side{grid-template-columns:minmax(0,1fr) auto;}
+  .side .count{font-size:.6rem;white-space:normal}
+  .side .side-actions .btn{font-size:.7rem!important;padding:4px 7px}
+  .l3-pick-card{flex-direction:column!important;min-height:65px!important;}
+  .l3-pick-card img{width:47px!important;height:42px!important;}
+  .l2-palette{grid-template-columns:repeat(6,minmax(0,1fr))!important;}
+  .l2-card span{font-size:.67rem!important;}
+  .choices{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+}
+@media(max-height:720px){
+  .toolbar .btn{font-size:.72rem;min-height:28px;padding:3px 7px;}
+  .levels{margin-top:3px!important}
+  .level{min-height:29px}
+  .side .feedback{padding:3px 6px!important}
+  .side .prompt{font-size:1rem!important}
+  .l3-pick-card{min-height:48px!important}
+  .l3-pick-card img{height:43px!important;width:43px!important}
+  .l2-card {min-height:67px!important;max-height:72px!important;}
+  .l2-card img{height:44px!important;}
+}
+
+
+/* V17 ajustement de lisibilité : onglets et légendes lisibles sur iPad. */
+@media(min-width:700px){
+  .level{font-size:.75rem!important}
+  .toolbar .btn{font-size:.77rem!important}
+  .l2-card span{font-size:.73rem!important}
+  .side .count{font-size:.71rem!important}
+}
+</style></head><body><div class="shell"><header class="head"><div><div class="brand">FLE LAB · ACTIVITÉ DE LANGUE</div><h1>La maison</h1></div><nav class="toolbar" aria-label="Activités du niveau 1"><button class="btn active" id="exploreBtn">1 · Je découvre</button><button class="btn" id="playBtn">2 · Je trouve</button><button class="btn" id="matchBtn">3 · J’associe</button><button class="btn" id="placeBtn">4 · Je place</button><button class="btn" id="l2FamilyBtn" hidden>1 · La famille</button><button class="btn" id="l2AnimalsBtn" hidden>2 · Les animaux</button><button class="btn" id="l2AllBtn" hidden>3 · Tous ensemble</button><button class="btn" id="l2MissionBtn" hidden>4 · Mes missions</button><button class="btn" id="l3BaseBtn" hidden>1 · Sur, sous, dans</button><button class="btn" id="l3AdvancedBtn" hidden>2 · Devant, derrière, entre</button><button class="btn" id="resetBtn">↻ Recommencer</button></nav></header><section class="levels" aria-label="Les six niveaux de La maison"><button class="level active" data-level="1" aria-current="step">1 · Je découvre la maison</button><button class="level" data-level="2">2 · Famille et animaux<span>Jouable</span></button><button class="level" data-level="3">3 · Les positions <span>Jouable</span></button><button class="level" data-level="4" title="À venir">4 · Les actions <span>à venir</span></button><button class="level" data-level="5" title="À venir">5 · Les défis <span>à venir</span></button><button class="level" data-level="6" title="À venir">6 · Je raconte <span>à venir</span></button></section><div class="layout"><main class="stage" id="stage" aria-label="Maison illustrée interactive"><img id="sceneBackground" src="assets/maison_montage_valide.png" alt="Maison ouverte avec neuf espaces illustrés" draggable="false"><div id="hotspots"></div><div aria-live="off" id="placedObjects"></div><div aria-live="off" id="l2Sprites"></div><button type="button" class="btn l2-zoom" id="l2ZoomBtn" hidden>🔎 Agrandir la pièce</button><div class="l3-scene" id="l3Scene" hidden><img id="l3Backdrop" alt="Décor du défi" draggable="false"><div id="l3Fixed" class="l3-layer"></div><div id="l3Placed" class="l3-layer"></div><img id="l3Foreground" draggable="false" alt="" hidden><div id="l3Front" class="l3-layer"></div><div id="l3Targets" class="l3-layer"></div></div></main><aside class="side" aria-live="polite"><div class="mode" id="modeText">Mode exploration</div><div class="prompt" id="prompt">Découvre la maison !</div><p class="subtitle" id="description">Touche une pièce pour l'agrandir et découvrir son nom. Tu peux aussi lancer un petit défi.</p><div class="feedback" id="feedback">Choisis une pièce de la maison.</div><div id="l3Picker" class="l3-picker" hidden></div><div id="choices" class="choices" hidden></div><div class="object-palette" id="objectPalette" hidden></div><div id="l2Palette" class="l2-palette" hidden></div><div class="side-actions"><button class="btn primary" id="nextBtn" hidden>Question suivante →</button><button class="btn" id="hintBtn" hidden>Un indice</button><button class="btn" id="missionHintBtn" hidden>Un indice</button><button class="btn primary" id="missionNextBtn" hidden>Consigne suivante →</button><button class="btn" id="l3HintBtn" hidden>Un indice</button><button class="btn primary" id="l3NextBtn" hidden>Consigne suivante →</button></div><p class="count" id="count"></p></aside></div><div class="foot">FLE Lab · V18 · 3 niveaux · Un écran sans défilement · Sans connexion</div></div><div id="focus" class="room-focus" role="dialog" aria-modal="true" aria-labelledby="focusTitle" aria-hidden="true"><div class="focus-card"><div class="focus-top"><h2 id="focusTitle"></h2><button id="closeFocus" class="btn">✕ Fermer</button></div><div class="crop" id="crop" role="img"><div id="zoomSprites"></div></div><p id="focusCaption" class="subtitle"></p></div></div><script>
+'use strict';
+const WIDTH=1672,HEIGHT=941;
+// Les rectangles sont mesurés sur le montage final (1672 × 941). Aucune altération des pixels.
+const rooms=[
+{id:'parents',name:'la chambre des parents',short:'Chambre des parents',x:59,y:163,w:369,h:315,about:'Le papa est dans cette chambre.'},
+{id:'enfant',name:'la chambre de la fille',short:'Chambre de la fille',x:433,y:163,w:300,h:315,about:'Observe les meubles de la chambre de la fille.'},
+{id:'enfant2',name:'la chambre du garçon',short:'Chambre du garçon',x:738,y:163,w:293,h:315,about:'Le chat est dans la chambre du garçon.'},
+{id:'bain',name:'la salle de bains',short:'Salle de bains',x:1035,y:165,w:240,h:312,about:'C’est la salle de bains.'},
+{id:'salon',name:'le salon',short:'Salon',x:30,y:497,w:374,h:288,about:'La grand-mère est dans le salon.'},
+{id:'manger',name:'la salle à manger',short:'Salle à manger',x:408,y:498,w:256,h:280,about:'C’est la salle à manger.'},
+{id:'cuisine',name:'la cuisine',short:'Cuisine',x:767,y:502,w:335,h:275,about:'La maman est dans la cuisine.'},
+{id:'wc',name:'les toilettes',short:'Toilettes',x:1108,y:496,w:126,h:281,about:'Ce sont les toilettes.'},
+{id:'garage',name:'le garage',short:'Garage',x:1244,y:501,w:398,h:273,about:'C’est le garage.'}
+];
+// Niveau 1 : les trois chambres ont leurs noms validés et distincts.
+const levelOneRooms=['salon','cuisine','parents','enfant','enfant2','bain','manger','wc','garage'];
+const findQuestions=[
+ {t:'Touche le salon.',a:'salon'},
+ {t:'Touche la cuisine.',a:'cuisine'},
+ {t:'Touche le garage.',a:'garage'},
+ {t:'Touche la salle de bains.',a:'bain'},
+ {t:'Touche la salle à manger.',a:'manger'},
+ {t:'Touche les toilettes.',a:'wc'},
+ {t:'Touche la chambre des parents.',a:'parents'},
+ {t:'Touche la chambre du garçon.',a:'enfant2'},
+ {t:'Touche la chambre de la fille.',a:'enfant'}
+];
+// Associer une étiquette de pièce à son emplacement : sélection de l'étiquette, puis de la pièce.
+// La pièce est identifiable par sa position dans le montage, sans déplacer ou repeindre des personnages.
+const matchSet=[
+ {label:'le salon',id:'salon'},
+ {label:'la cuisine',id:'cuisine'},
+ {label:'le garage',id:'garage'},
+ {label:'la salle de bains',id:'bain'},
+ {label:'la salle à manger',id:'manger'},
+ {label:'les toilettes',id:'wc'},
+ {label:'la chambre des parents',id:'parents'},
+ {label:'la chambre du garçon',id:'enfant2'},
+ {label:'la chambre de la fille',id:'enfant'}
+];
+// Sprites PNG détourés depuis le montage validé : objets visibles SANS étiquette à la pose.
+// Le fond d'origine ne change jamais ; chaque objet se superpose à une zone libre du décor.
+const objectTasks=[
+ {id:'book',label:'le livre',asset:'livre.png',room:'salon',px:240,py:739,width:46,instruction:'Place le livre dans le salon.'},
+ {id:'car',label:'la petite voiture',asset:'voiture.png',room:'enfant2',px:1000,py:458,width:47,instruction:'Place la petite voiture dans la chambre du garçon.'},
+ {id:'ball',label:'le ballon',asset:'ballon.png',room:'garage',px:1590,py:755,width:47,instruction:'Place le ballon dans le garage.'}
+];
+let currentLevel=1,lastRoomId=null,l2Mode='famille',l2SelectedId=null; const l2Positions=new Map();
+let guidedIndex=0,guidedSolved=false,freePositionsBackup=null;
+let mode='explore',index=0,answered=false,score=0,selectedMatch=null,matched=new Set(),selectedObject=null,placedObjects=new Set(),lastFocusButton=null;
+
+const el=id=>document.getElementById(id),hotspots=el('hotspots'),buttons=new Map();
+rooms.forEach(r=>{const b=document.createElement('button');b.className='hotspot';b.type='button';b.title=r.short;b.setAttribute('aria-label',r.short);Object.assign(b.style,{left:`${r.x/WIDTH*100}%`,top:`${r.y/HEIGHT*100}%`,width:`${r.w/WIDTH*100}%`,height:`${r.h/HEIGHT*100}%`});b.addEventListener('click',()=>selectRoom(r,b));hotspots.append(b);buttons.set(r.id,b)});
+function clearMarkers(){buttons.forEach(b=>b.classList.remove('selected','hint','wrong'))}
+function openRoom(r){lastRoomId=r.id;lastFocusButton=buttons.get(r.id);el('focusTitle').textContent=r.short;el('focusCaption').textContent=r.about;const c=el('crop');c.setAttribute('aria-label',r.short);c.style.backgroundImage=currentLevel===2?`url('assets/pieces_vides/${r.id}.png')`:`url('assets/pieces/${r.id}.png')`;c.classList.toggle('l2-crop',currentLevel===2);c.style.aspectRatio=currentLevel===2?`${r.w} / ${r.h}`:'';c.style.backgroundSize=currentLevel===2?'100% 100%':'contain';c.style.backgroundPosition='center';renderZoomSprites(r);el('focus').classList.add('open');el('focus').setAttribute('aria-hidden','false');el('closeFocus').focus()}
+function closeRoom(){el('focus').classList.remove('open');el('focus').setAttribute('aria-hidden','true');lastFocusButton?.focus()}
+function selectRoom(r,b){
+ if(currentLevel===3)return;
+ if(currentLevel===2){placeL2InRoom(r,b);return}
+ if(mode==='explore'){clearMarkers();b.classList.add('selected');el('feedback').textContent=r.short;el('prompt').textContent=r.name;el('description').textContent=r.about;openRoom(r);return}
+ if(mode==='find'){
+  if(answered)return;
+  if(findQuestions[index].a===r.id){answered=true;score++;clearMarkers();b.classList.add('selected');el('feedback').textContent='Bravo ! Tu as trouvé la bonne pièce.';el('description').textContent=r.short;el('nextBtn').hidden=false;el('hintBtn').hidden=true;el('count').textContent=`${index+1}/${findQuestions.length} · ${score} bonne(s) réponse(s)`}
+  else{b.classList.add('wrong');el('feedback').textContent='Essaie encore. Regarde les pièces de la maison.';setTimeout(()=>b.classList.remove('wrong'),650)}
+  return;
+ }
+ if(mode==='place'){
+  if(placedObjects.size===objectTasks.length)return;
+  const task=selectedObject||objectTasks.find(t=>!placedObjects.has(t.id));
+  if(task.room===r.id){
+   placedObjects.add(task.id);selectedObject=null;clearMarkers();b.classList.add('selected');
+   const sprite=document.createElement('img');sprite.className='placed-sprite';sprite.src=`assets/objets/${task.asset}`;sprite.alt=task.label;
+   sprite.style.left=`${task.px/WIDTH*100}%`;sprite.style.top=`${task.py/HEIGHT*100}%`;
+   sprite.style.width=`${task.width/WIDTH*100}%`;sprite.dataset.objectId=task.id;
+   el('placedObjects').append(sprite);
+   el('feedback').textContent=`Bravo ! Tu as placé ${task.label}.`;
+   drawObjectPalette();
+   if(placedObjects.size===objectTasks.length){el('prompt').textContent='Bravo, tu as tout placé !';el('description').textContent='Les trois objets apparaissent dans la maison, sans doublon. Tu peux recommencer pour t’entraîner.';}
+   else{el('prompt').textContent=objectTasks.find(t=>!placedObjects.has(t.id)).instruction}
+  }else{b.classList.add('wrong');el('feedback').textContent='Essaie une autre pièce.';setTimeout(()=>b.classList.remove('wrong'),650)}
+  return;
+ }
+ if(mode==='match'){
+  if(!selectedMatch){el('feedback').textContent='Choisis d’abord une étiquette à droite.';return}
+  if(selectedMatch.id===r.id){matched.add(selectedMatch.id);score++;clearMarkers();b.classList.add('selected');el('feedback').textContent=`Bravo ! ${r.name}.`;selectedMatch=null;drawMatch();if(matched.size===matchSet.length){el('prompt').textContent='Bravo, toutes les pièces sont associées !';el('description').textContent='Tu peux maintenant essayer « Je place ».';el('feedback').textContent='Tu peux recommencer ou explorer la maison.'}}
+  else{b.classList.add('wrong');el('feedback').textContent='Ce n’est pas la bonne pièce. Essaie encore.';setTimeout(()=>b.classList.remove('wrong'),650)}
+ }
+}
+function renderFind(){clearMarkers();answered=false;el('modeText').textContent='Niveau 1 · Je trouve';el('prompt').textContent=findQuestions[index].t;el('description').textContent='Observe la maison et touche la pièce demandée.';el('feedback').textContent='À toi de jouer !';el('nextBtn').hidden=true;el('hintBtn').hidden=false;el('count').textContent=`Question ${index+1}/${findQuestions.length} · ${score} bonne(s) réponse(s)`}
+function drawMatch(){const zone=el('choices');zone.replaceChildren();for(const item of matchSet){const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=matched.has(item.id)?`✓ ${item.label}`:item.label;b.disabled=matched.has(item.id);if(selectedMatch?.id===item.id)b.classList.add('selected');b.onclick=()=>{selectedMatch=item;drawMatch();el('feedback').textContent=`Maintenant, touche ${item.label} dans la maison.`};zone.append(b)}el('count').textContent=`${matched.size}/${matchSet.length} pièces associées`}
+function drawObjectPalette(){
+ const palette=el('objectPalette');palette.replaceChildren();
+ for(const task of objectTasks){
+  const b=document.createElement('button');b.type='button';b.className='object-card';
+  if(selectedObject?.id===task.id)b.classList.add('selected');
+  if(placedObjects.has(task.id)){b.disabled=true;b.classList.add('done')}
+  const picture=document.createElement('img');picture.src=`assets/objets/${task.asset}`;picture.alt='';
+  const title=document.createElement('span');title.textContent=task.label+(placedObjects.has(task.id)?' ✓':'');
+  b.append(picture,title);
+  b.addEventListener('click',()=>{selectedObject=task;el('prompt').textContent=task.instruction;el('feedback').textContent='Maintenant, touche la pièce correspondante dans la maison.';drawObjectPalette()});
+  // Le glisser-déposer est facultatif ; la sélection puis toucher reste accessible.
+  let dragStart=null,ghost=null;
+  b.addEventListener('pointerdown',e=>{
+   if(b.disabled)return;
+   dragStart={x:e.clientX,y:e.clientY};b.setPointerCapture(e.pointerId);
+  });
+  b.addEventListener('pointermove',e=>{
+   if(!dragStart)return;
+   if(!ghost&&Math.hypot(e.clientX-dragStart.x,e.clientY-dragStart.y)>12){
+    ghost=document.createElement('img');ghost.className='drag-preview';ghost.src=`assets/objets/${task.asset}`;document.body.append(ghost);
+   }
+   if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';}
+  });
+  b.addEventListener('pointerup',e=>{
+   if(!dragStart)return;
+   const wasDrag=Math.hypot(e.clientX-dragStart.x,e.clientY-dragStart.y)>20;
+   dragStart=null;ghost?.remove();ghost=null;
+   if(!wasDrag)return;
+   const rect=el('stage').getBoundingClientRect();
+   const x=(e.clientX-rect.left)/rect.width*WIDTH,y=(e.clientY-rect.top)/rect.height*HEIGHT;
+   const room=rooms.find(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h);
+   if(room){selectedObject=task;selectRoom(room,buttons.get(room.id))}
+  });
+  b.addEventListener('pointercancel',()=>{dragStart=null;ghost?.remove();ghost=null});
+  palette.append(b);
+ }
+ el('count').textContent=`${placedObjects.size}/${objectTasks.length} objets placés`;
+}
+function chooseMode(next){if(typeof clearL2Drag==='function')clearL2Drag();mode=next;index=0;score=0;answered=false;selectedMatch=null;matched=new Set();selectedObject=null;placedObjects=new Set();el('placedObjects').replaceChildren();clearMarkers();closeRoomIfOpen();el('exploreBtn').classList.toggle('active',next==='explore');el('playBtn').classList.toggle('active',next==='find');el('matchBtn').classList.toggle('active',next==='match');el('placeBtn').classList.toggle('active',next==='place');el('choices').hidden=next!=='match';el('objectPalette').hidden=next!=='place';el('nextBtn').hidden=true;el('hintBtn').hidden=true;
+ if(next==='explore'){el('modeText').textContent='Niveau 1 · Je découvre';el('prompt').textContent='Découvre la maison !';el('description').textContent='Touche une pièce pour la voir en grand et découvrir son nom.';el('feedback').textContent='Choisis une pièce.';el('count').textContent='9 pièces à explorer.'}
+ if(next==='find')renderFind();
+ if(next==='match'){el('modeText').textContent='Niveau 1 · J’associe';el('prompt').textContent='Quelle est cette pièce ?';el('description').textContent='Choisis une étiquette, puis touche sa pièce dans la maison.';el('feedback').textContent='Commence par choisir une étiquette.';drawMatch()}
+ if(next==='place'){el('modeText').textContent='Niveau 1 · Je place';el('prompt').textContent=objectTasks[0].instruction;el('description').textContent='Choisis une carte illustrée puis touche la pièce. Tu peux aussi essayer de faire glisser la carte. L’objet se place directement dans le décor, sans étiquette.';el('feedback').textContent='À toi de placer le premier objet !';drawObjectPalette()}
+
+}
+function closeRoomIfOpen(){if(el('focus').classList.contains('open'))closeRoom()}
+el('exploreBtn').onclick=()=>chooseMode('explore');el('playBtn').onclick=()=>chooseMode('find');el('matchBtn').onclick=()=>chooseMode('match');el('placeBtn').onclick=()=>chooseMode('place');el('resetBtn').onclick=()=>chooseMode(mode);
+el('hintBtn').onclick=()=>{clearMarkers();buttons.get(findQuestions[index].a).classList.add('hint');el('feedback').textContent='La pièce recherchée est entourée en jaune.'};
+el('nextBtn').onclick=()=>{if(index+1===findQuestions.length){el('prompt').textContent='Bravo, défi terminé !';el('description').textContent=`Tu as trouvé les ${score} pièces demandées.`;el('feedback').textContent='Tu peux maintenant essayer « J’associe ».';el('nextBtn').hidden=true;el('hintBtn').hidden=true;el('count').textContent=`${score}/${findQuestions.length}`;clearMarkers()}else{index++;renderFind()}};
+el('closeFocus').onclick=closeRoom;el('focus').onclick=e=>{if(e.target===el('focus'))closeRoom()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('focus').classList.contains('open'))closeRoom()});
+
+// Niveau 2 — on travaille sur l'original sans personnages ni animaux.
+// Les images du niveau 1 et ses 9 recadrages restent intactes.
+const l2Items=[
+ {id:'papa',name:'le papa',intro:'Le papa',group:'famille',src:'assets/personnages/papa.png',width:180},
+ {id:'maman',name:'la maman',intro:'La maman',group:'famille',src:'assets/personnages/maman.png',width:78},
+ {id:'garcon',name:'le garçon',intro:'Le garçon',group:'famille',src:'assets/personnages/garcon.png',width:86},
+ {id:'mamie',name:'la grand-mère',intro:'La grand-mère',group:'famille',src:'assets/personnages/mamie.png',width:74},
+ {id:'fille',name:'la fille',intro:'La fille',group:'famille',src:'assets/personnages/fille.png',width:78},
+ {id:'papi',name:'le grand-père',intro:'Le grand-père',group:'famille',src:'assets/personnages/papi.png',width:81},
+ {id:'chat',name:'le chat',intro:'Le chat',group:'animaux',src:'assets/animaux/chat.png',width:65},
+ {id:'chien',name:'le chien',intro:'Le chien',group:'animaux',src:'assets/animaux/chien.png',width:83},
+ {id:'oiseau',name:'l’oiseau',intro:'L’oiseau',group:'animaux',src:'assets/animaux/oiseau.png',width:70},
+ {id:'poisson',name:'le poisson',intro:'Le poisson',group:'animaux',src:'assets/animaux/poisson.png',width:63},
+ {id:'tortue',name:'la tortue',intro:'La tortue',group:'animaux',src:'assets/animaux/tortue.png',width:75},
+ {id:'souris',name:'la souris',intro:'La souris',group:'animaux',src:'assets/animaux/souris.png',width:52}
+];
+const l2Map=new Map(l2Items.map(t=>[t.id,t]));
+// Progression guidée : 6 membres de la famille puis 6 animaux.
+// Le nom d'une chambre ne détermine PAS où doit se trouver un enfant.
+// À chaque nouvelle série (et à « Recommencer »), les destinations des deux enfants varient.
+// La première série les place hors de leur propre chambre ; dans les séries suivantes,
+// leur chambre peut aussi être proposée, mais jamais comme réponse systématique.
+const childRoomChoices={
+ fille:['salon','manger','cuisine','parents','enfant','enfant2'],
+ garcon:['salon','manger','cuisine','parents','enfant','enfant2']
+};
+let guidedTasks=[];
+let guidedRounds=0;
+const previousChildRooms={fille:null,garcon:null};
+function chooseChildRoom(id, exclusions=[]){
+ const ownRoom=id==='fille'?'enfant':'enfant2';
+ let options=childRoomChoices[id].filter(room=>
+  room!==previousChildRooms[id] && !exclusions.includes(room) &&
+  (guidedRounds>0 || room!==ownRoom)
+ );
+ // Même après de nombreux essais, une mission reste toujours générable.
+ if(!options.length)options=childRoomChoices[id].filter(room=>!exclusions.includes(room));
+ return options[Math.floor(Math.random()*options.length)];
+}
+function startGuidedSeries(){
+ const filleRoom=chooseChildRoom('fille');
+ // Éviter que les deux enfants se retrouvent systématiquement ensemble, et
+ // garantir qu'ils ne sont pas tous les deux dans leur propre chambre.
+ const blocked=[''+filleRoom];
+ if(filleRoom==='enfant')blocked.push('enfant2');
+ const garconRoom=chooseChildRoom('garcon',blocked);
+ previousChildRooms.fille=filleRoom;
+ previousChildRooms.garcon=garconRoom;
+ guidedTasks=[
+  {item:'fille',room:filleRoom},
+  {item:'garcon',room:garconRoom},
+  {item:'papa',room:'parents'},
+  {item:'maman',room:'cuisine'},
+  {item:'mamie',room:'manger'},
+  {item:'papi',room:'salon'},
+  {item:'chat',room:'parents'},
+  {item:'chien',room:'manger'},
+  {item:'oiseau',room:'enfant'},
+  {item:'poisson',room:'enfant2'},
+  {item:'tortue',room:'salon'},
+  {item:'souris',room:'garage'}
+ ];
+ guidedRounds++;
+ guidedIndex=0;
+ guidedSolved=false;
+}
+function currentTask(){return guidedTasks[guidedIndex]}
+function taskInstruction(task){
+ const t=l2Map.get(task.item),r=rooms.find(x=>x.id===task.room);
+ return `Place ${t.name} dans ${r.name}.`;
+}
+function guidedFeedback(text){el('feedback').textContent=text}
+function showGuidedTask(){
+ clearMarkers();l2SelectedId=null;guidedSolved=false;
+ const task=currentTask();
+ el('modeText').textContent=`Niveau 2 · Mission ${guidedIndex+1} sur ${guidedTasks.length}`;
+ el('prompt').textContent=taskInstruction(task);
+ el('description').textContent='Regarde les illustrations. Choisis le bon personnage ou animal, puis touche la bonne pièce de la maison.';
+ guidedFeedback('Choisis une illustration puis touche la bonne pièce.');
+ el('count').textContent=`${guidedIndex} / ${guidedTasks.length} missions réussies`;
+ el('missionNextBtn').hidden=true;el('missionHintBtn').hidden=false;
+ renderL2Palette();
+}
+function validateGuided(item,room){
+ const task=currentTask();
+ if(guidedSolved)return false;
+ if(item.id!==task.item){guidedFeedback('Ce n’est pas le personnage ou l’animal demandé. Relis la consigne et essaie encore.');return false}
+ if(!room||room.id!==task.room){guidedFeedback('Ce n’est pas la bonne pièce. Regarde bien la maison et réessaie.');return false}
+ return true;
+}
+function finishGuidedPlacement(){
+ guidedSolved=true;el('count').textContent=`${guidedIndex+1} / ${guidedTasks.length} missions réussies`;
+ el('missionHintBtn').hidden=true;
+ clearMarkers();buttons.get(currentTask().room).classList.add('selected');
+ guidedFeedback('Bravo ! Tu as placé le bon personnage ou animal dans la bonne pièce.');
+ el('missionNextBtn').hidden=false;
+ el('missionNextBtn').textContent=guidedIndex===guidedTasks.length-1?'Terminer les missions ✓':'Consigne suivante →';
+}
+function nextGuidedTask(){
+ if(!guidedSolved)return;
+ if(guidedIndex===guidedTasks.length-1){
+  el('modeText').textContent='Niveau 2 · Missions terminées';
+  el('prompt').textContent='Bravo, tu as terminé les 12 missions !';
+  el('description').textContent='Tu as placé les six membres de la famille et les six animaux dans la maison.';
+  guidedFeedback('Tu peux recommencer les missions ou explorer librement la maison.');
+  el('missionNextBtn').hidden=true;el('missionHintBtn').hidden=true;el('count').textContent='12 / 12 missions réussies';
+  return;
+ }
+ guidedIndex++;showGuidedTask();
+}
+
+const l2Destinations={parents:[235,448],enfant:[564,447],enfant2:[916,449],bain:[1134,456],salon:[276,751],manger:[557,752],cuisine:[872,744],wc:[1167,754],garage:[1437,748]};
+function visibleL2Items(){return l2Items.filter(t=>l2Mode==='tous'||l2Mode==='missions'||t.group===l2Mode)}
+function setL2Toolbar(){['exploreBtn','playBtn','matchBtn','placeBtn'].forEach(id=>el(id).hidden=currentLevel!==1);['l2FamilyBtn','l2AnimalsBtn','l2AllBtn','l2MissionBtn'].forEach(id=>el(id).hidden=currentLevel!==2);['l3BaseBtn','l3AdvancedBtn'].forEach(id=>el(id).hidden=currentLevel!==3);
+ el('l2FamilyBtn').classList.toggle('active',l2Mode==='famille');el('l2AnimalsBtn').classList.toggle('active',l2Mode==='animaux');el('l2AllBtn').classList.toggle('active',l2Mode==='tous');el('l2MissionBtn').classList.toggle('active',l2Mode==='missions');
+ document.querySelectorAll('[data-level]').forEach(b=>{const on=Number(b.dataset.level)===currentLevel;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});}
+function activateLevel(n){
+ clearL2Drag();
+ if(n>3){el('feedback').textContent='Ce niveau sera développé après les niveaux 1, 2 et 3.';return;}
+ currentLevel=n;clearMarkers();closeRoomIfOpen();el('stage').classList.toggle('level2-mode',n===2);el('stage').classList.toggle('level3-mode',n===3);el('l3Scene').hidden=n!==3;el('l3Picker').hidden=n!==3;if(n!==3)l3ClearDrag();
+ el('sceneBackground').src=n===2?'assets/maison_vide_niveau2.png':'assets/maison_montage_valide.png';
+ el('l2Sprites').replaceChildren();el('placedObjects').replaceChildren();el('l2Palette').hidden=n!==2;el('l2ZoomBtn').hidden=true;el('l3NextBtn').hidden=true;el('l3HintBtn').hidden=true;
+ el('choices').hidden=true;el('objectPalette').hidden=true;el('nextBtn').hidden=true;el('hintBtn').hidden=true;el('missionNextBtn').hidden=true;el('missionHintBtn').hidden=true;
+ setL2Toolbar();
+ if(n===1){chooseMode('explore')}else if(n===2){l2Mode='famille';l2SelectedId=null;showL2Group('famille')}else{startL3Palier(1)}
+}
+function showL2Group(group){
+ clearL2Drag();
+ // Les placements libres sont conservés séparément pendant les missions.
+ if(group==='missions'&&l2Mode!=='missions'){
+  freePositionsBackup=new Map(l2Positions);l2Positions.clear();
+  startGuidedSeries();renderL2Sprites();
+ }else if(group!=='missions'&&l2Mode==='missions'){
+  l2Positions.clear();for(const [key,value] of freePositionsBackup||[])l2Positions.set(key,value);
+  freePositionsBackup=null;renderL2Sprites();
+ }
+ l2Mode=group;l2SelectedId=null;clearMarkers();setL2Toolbar();
+ el('missionNextBtn').hidden=true;el('missionHintBtn').hidden=true;
+ el('l2Palette').hidden=false;el('l2ZoomBtn').hidden=!lastRoomId;
+ if(group==='missions'){showGuidedTask();return}
+ el('modeText').textContent='Niveau 2 · J’installe';
+ el('description').textContent='Choisis un dessin, puis touche une pièce pour y placer le personnage ou l’animal. Choisis-le à nouveau pour le déplacer. Les dessins restent indépendants du décor.';
+ el('prompt').textContent=group==='famille'?'J’installe la famille':group==='animaux'?'J’installe les animaux':'J’installe tout le monde';
+ el('feedback').textContent='Choisis une illustration dans les cartes.';
+ renderL2Palette();
+}
+// V11 — Le glissement est suivi au niveau du document, pas seulement de la carte.
+// Ainsi une carte supprimée/recréée pendant un geste ne peut pas laisser son aperçu figé.
+let activeL2Drag=null;
+let l2SuppressClick=false;
+function clearL2Drag(){
+ const d=activeL2Drag;activeL2Drag=null;
+ if(!d)return;
+ if(d.ghost){d.ghost.remove();d.ghost=null;}
+ if(d.source&&d.source.hasPointerCapture?.(d.pointerId)){
+  try{d.source.releasePointerCapture(d.pointerId)}catch(_e){}
+ }
+}
+function onL2DragMove(e){
+ const d=activeL2Drag;
+ if(!d||d.pointerId!==e.pointerId)return;
+ const distance=Math.hypot(e.clientX-d.startX,e.clientY-d.startY);
+ if(distance>12){
+  d.moved=true;
+  if(e.cancelable)e.preventDefault();
+  if(!d.ghost){
+   d.ghost=document.createElement('img');d.ghost.src=d.item.src;
+   d.ghost.alt='';d.ghost.draggable=false;d.ghost.className='drag-preview';
+   d.ghost.setAttribute('aria-hidden','true');document.body.append(d.ghost);
+  }
+  d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';
+ }
+}
+function onL2DragUp(e){
+ const d=activeL2Drag;
+ if(!d||d.pointerId!==e.pointerId)return;
+ const wasDrag=d.moved||Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>20;
+ // Toujours supprimer l'aperçu AVANT de modifier la palette ou de valider la pose.
+ clearL2Drag();
+ if(!wasDrag)return;
+ // Le click synthétique du navigateur après pointerup ne doit pas reselectionner la carte.
+ l2SuppressClick=true;
+ setTimeout(()=>{l2SuppressClick=false},0);
+ const rect=el('sceneBackground').getBoundingClientRect();
+ if(rect.width===0||rect.height===0)return;
+ const xx=(e.clientX-rect.left)/rect.width*WIDTH;
+ const yy=(e.clientY-rect.top)/rect.height*HEIGHT;
+ const room=rooms.find(r=>xx>=r.x&&xx<=r.x+r.w&&yy>=r.y&&yy<=r.y+r.h);
+ l2SelectedId=d.item.id;
+ if(l2Mode==='missions'&&d.item.id!==currentTask().item){
+  l2SelectedId=null;guidedFeedback('Ce n’est pas le bon personnage ou animal.');renderL2Palette();return;
+ }
+ if(room)placeL2InRoom(room,buttons.get(room.id),xx);
+ else if(xx>0&&xx<WIDTH&&yy>790&&yy<HEIGHT)placeL2Outside(xx,Math.min(900,Math.max(824,yy)));
+ else{renderL2Palette();el('feedback').textContent='Choisis une pièce dans la maison.';}
+}
+document.addEventListener('pointermove',onL2DragMove,{passive:false});
+document.addEventListener('pointerup',onL2DragUp);
+document.addEventListener('pointercancel',e=>{if(activeL2Drag&&activeL2Drag.pointerId===e.pointerId)clearL2Drag()});
+document.addEventListener('lostpointercapture',e=>{if(activeL2Drag&&activeL2Drag.source===e.target)clearL2Drag()});
+window.addEventListener('blur',clearL2Drag);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearL2Drag()});
+document.addEventListener('dragstart',e=>{if(e.target.closest?.('.l2-palette,.drag-preview'))e.preventDefault()});
+function renderL2Palette(){
+ clearL2Drag();
+ const palette=el('l2Palette');palette.replaceChildren();
+ for(const item of visibleL2Items()){
+  const b=document.createElement('button');b.className='l2-card';b.type='button';b.dataset.item=item.id;b.draggable=false;
+  if(l2SelectedId===item.id)b.classList.add('selected');
+  if(l2Positions.has(item.id))b.classList.add('placed');
+  const img=document.createElement('img');img.src=item.src;img.alt='';img.draggable=false;
+  const label=document.createElement('span');label.textContent=item.name;
+  b.append(img,label);b.setAttribute('aria-label',(l2Positions.has(item.id)?'Déplacer ':'Placer ')+item.name);
+  b.addEventListener('click',()=>{
+   if(l2SuppressClick)return;
+   if(l2Mode==='missions'){
+    if(guidedSolved){guidedFeedback('Bravo ! Passe à la consigne suivante.');return;}
+    if(item.id!==currentTask().item){l2SelectedId=null;guidedFeedback('Ce n’est pas le personnage ou l’animal demandé. Essaie encore.');renderL2Palette();return}
+    l2SelectedId=item.id;renderL2Palette();guidedFeedback('Très bien ! Maintenant, touche la pièce demandée.');return;
+   }
+   l2SelectedId=item.id;renderL2Palette();el('prompt').textContent=`Où vas-tu placer ${item.name} ?`;el('feedback').textContent='Touche la pièce de ton choix dans la maison.';
+  });
+  // Sélection-toucher accessible ; glisser-déposer fiable sur iPad et souris.
+  b.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   clearL2Drag();
+   activeL2Drag={source:b,item,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false,ghost:null};
+   try{b.setPointerCapture(e.pointerId)}catch(_e){}
+  });
+  palette.append(b);
+ }
+ const count=visibleL2Items().filter(t=>l2Positions.has(t.id)).length;
+ if(l2Mode!=='missions')el('count').textContent=`${count}/${visibleL2Items().length} illustrations placées`;
+}
+function placeL2InRoom(room,b,requestedX){
+ if(l2Mode==='missions'&&guidedSolved){guidedFeedback('Mission réussie ! Appuie sur « Consigne suivante ».');return;}
+ if(!l2SelectedId){if(l2Mode==='missions'){guidedFeedback('Choisis d’abord le personnage ou l’animal indiqué.');return;}clearMarkers();b.classList.add('selected');el('feedback').textContent=room.short+' : tu peux l’agrandir pour observer.';openRoom(room);return;}
+ const item=l2Map.get(l2SelectedId);
+ if(l2Mode==='missions'&&!validateGuided(item,room)){b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),650);return;}
+ const here=[...l2Positions.values()].filter(p=>p.room===room.id&&p.id!==item.id).length;
+ const [anchorX,anchorY]=l2Destinations[room.id];
+ const wiggle=[0,-57,54,-29,29][here%5];
+ const maxW=Math.max(40,room.w-18), w=Math.min(item.width,maxW);
+ const xx=Number.isFinite(requestedX)?Math.max(room.x+w/2+4,Math.min(room.x+room.w-w/2-4,requestedX)):Math.max(room.x+w/2+4,Math.min(room.x+room.w-w/2-4,anchorX+wiggle));
+ const yy=anchorY;
+ commitL2(item,{id:item.id,room:room.id,px:xx,py:yy,width:w},`${item.intro} est dans ${room.name} !`);
+ if(l2Mode==='missions')finishGuidedPlacement();
+}
+function placeL2Outside(px,py){
+ if(l2Mode==='missions'){guidedFeedback('Pour cette mission, choisis une pièce de la maison.');return;}
+ if(!l2SelectedId){el('feedback').textContent='Choisis d’abord une illustration.';return;}
+ const item=l2Map.get(l2SelectedId);
+ commitL2(item,{id:item.id,room:null,px:Math.max(65,Math.min(WIDTH-65,px)),py,width:item.width},`Tu as placé ${item.name}.`);
+}
+function commitL2(item,position,message){
+ l2Positions.set(item.id,position);l2SelectedId=null;if(l2Mode!=='missions')el('prompt').textContent='Choisis un autre dessin !';el('feedback').textContent=message;clearMarkers();
+ renderL2Sprites();renderL2Palette();el('l2ZoomBtn').hidden=!position.room;
+ if(position.room)lastRoomId=position.room;
+ if(l2Mode!=='missions'&&visibleL2Items().every(t=>l2Positions.has(t.id))){el('prompt').textContent='Bravo, tout le monde est installé !';el('description').textContent='Tu peux changer les personnages et les animaux de place en touchant à nouveau leur carte.'}
+}
+function makeL2Sprite(item,position,zoomRoom){
+ const img=document.createElement('img');img.className='l2-sprite';img.src=item.src;img.alt=item.name;
+ if(zoomRoom){img.style.left=`${(position.px-zoomRoom.x)/zoomRoom.w*100}%`;img.style.top=`${(position.py-zoomRoom.y)/zoomRoom.h*100}%`;img.style.width=`${position.width/zoomRoom.w*100}%`}
+ else{img.style.left=`${position.px/WIDTH*100}%`;img.style.top=`${position.py/HEIGHT*100}%`;img.style.width=`${position.width/WIDTH*100}%`}
+ return img;
+}
+function renderL2Sprites(){const layer=el('l2Sprites');layer.replaceChildren();for(const p of l2Positions.values())layer.append(makeL2Sprite(l2Map.get(p.id),p,null))}
+function renderZoomSprites(room){const layer=el('zoomSprites');layer.replaceChildren();if(currentLevel!==2)return;for(const p of l2Positions.values())if(p.room===room.id)layer.append(makeL2Sprite(l2Map.get(p.id),p,room))}
+// Deux zones de jardin sans ajout de mot dans les questions du niveau 2.
+function initL2Outside(){const stage=el('stage');for(const area of [{x:0,y:792,w:1200,h:149},{x:1320,y:214,w:352,h:280}]){
+ const b=document.createElement('button');b.className='l2-outdoor';b.type='button';b.title='Placer une illustration dans le décor';b.setAttribute('aria-label','Placer une illustration dans le décor');
+ Object.assign(b.style,{left:`${area.x/WIDTH*100}%`,top:`${area.y/HEIGHT*100}%`,width:`${area.w/WIDTH*100}%`,height:`${area.h/HEIGHT*100}%`});
+ b.onclick=e=>{const rect=el('sceneBackground').getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width*WIDTH,y=(e.clientY-rect.top)/rect.height*HEIGHT;placeL2Outside(x,Math.min(890,Math.max(720,y)))};stage.append(b);
+}}
+initL2Outside();
+document.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>activateLevel(Number(b.dataset.level))));
+el('l2FamilyBtn').onclick=()=>showL2Group('famille');el('l2AnimalsBtn').onclick=()=>showL2Group('animaux');el('l2AllBtn').onclick=()=>showL2Group('tous');el('l2MissionBtn').onclick=()=>showL2Group('missions');
+el('missionNextBtn').onclick=nextGuidedTask;
+el('missionHintBtn').onclick=()=>{if(l2Mode!=='missions'||guidedSolved)return;const t=currentTask();buttons.get(t.room).classList.add('hint');const card=el('l2Palette').querySelector(`[data-item="${t.item}"]`);if(card){card.classList.add('hint');card.scrollIntoView({block:'nearest',behavior:'smooth'})}guidedFeedback('La bonne illustration et la bonne pièce sont indiquées en jaune.');};
+el('l2ZoomBtn').onclick=()=>{const room=rooms.find(r=>r.id===lastRoomId);if(room)openRoom(room)};
+el('resetBtn').onclick=()=>{clearL2Drag();if(currentLevel===3){startL3Palier(l3Palier);return;}if(currentLevel===2){l2Positions.clear();l2SelectedId=null;lastRoomId=null;el('l2Sprites').replaceChildren();if(l2Mode==='missions'){startGuidedSeries();showGuidedTask()}else{showL2Group(l2Mode)}el('l2ZoomBtn').hidden=true}else chooseMode(mode)};
+
+// ─── Niveau 3 (V14) : 18 missions, réinvestissement des animaux et des fournitures. ───
+// Toutes les illustrations de fournitures proviennent de la planche de cette version.
+const L3_PER_PALIER=9;
+const l3Items={
+ chat:{label:'le chat',src:'assets/animaux/chat.png'},
+ chien:{label:'le chien',src:'assets/animaux/chien.png'},
+ oiseau:{label:'l’oiseau',src:'assets/animaux/oiseau.png'},
+ poisson:{label:'le poisson',src:'assets/animaux/poisson.png'},
+ tortue:{label:'la tortue',src:'assets/animaux/tortue.png'},
+ souris:{label:'la souris',src:'assets/niveau3/souris_contours_nets.png'},
+ sourisCouchee:{label:'la souris',src:'assets/niveau3/souris_couchee.png'},
+ ballon:{label:'le ballon',src:'assets/niveau3/ballon_propre.png'},
+ voiture:{label:'la petite voiture',src:'assets/objets/voiture.png'},
+ livre:{label:'le livre',src:'assets/objets/livre.png'},
+ trousse:{label:'la trousse',src:'assets/niveau3/fournitures/trousse.png'},
+ crayon:{label:'le crayon',src:'assets/niveau3/fournitures/crayon.png'},
+ gomme:{label:'la gomme',src:'assets/niveau3/fournitures/gomme.png'},
+ regle:{label:'la règle',src:'assets/niveau3/fournitures/regle.png'},
+ ciseaux:{label:'les ciseaux',src:'assets/niveau3/fournitures/ciseaux.png'},
+ cartable:{label:'le cartable',src:'assets/niveau3/fournitures/cartable.png'}
+};
+const itemSrc=id=>l3Items[id].src;
+// Trois emplacements par consigne. Les accessoires fixes sont des illustrations indépendantes.
+// Une image marquée fixedFront passe AU PREMIER PLAN pour représenter « derrière » / « dans ».
+const l3Tasks=[
+ // PALIER 1 — neuf missions, chacune avec six positions contrastées.
+ // Garage : 1 sur le toit, 2 sous la voiture, 3 devant la voiture,
+ // 4 derrière la voiture, 5 sur l'étagère, 6 à côté du vélo.
+ {palier:1,prompt:'Place le chat sur la voiture.',scene:'garage',item:'chat',choices:['chien','chat','tortue'],width:.105,
+  spots:[[.37,.405],[.35,.91],[.60,.94],[.56,.70],[.76,.35],[.84,.89]],correct:0},
+ {palier:1,prompt:'Place la souris sous la voiture.',scene:'garage',item:'sourisCouchee',choices:['sourisCouchee','chien','tortue'],width:.16,
+  spots:[[.37,.405],[.35,.93],[.62,.94],[.56,.70],[.75,.35],[.83,.89]],correct:1,cover:true,placeAt:[.35,.945]},
+ // Maison entière : six pièces distinctes, pas six emplacements sur un seul meuble.
+ {palier:1,prompt:'Place le ballon dans le garage.',scene:'maison',item:'ballon',choices:['trousse','ballon','cartable'],width:.024,
+  spots:[[.15,.425],[.35,.42],[.52,.42],[.16,.77],[.87,.78],[.57,.76]],correct:4},
+ // Chambre de la fille : 1 sur le lit, 2 sous le lit, 3 sur le bureau,
+ // 4 sous le bureau, 5 au centre du tapis, 6 sur l'étagère.
+ {palier:1,prompt:'Place le crayon sur le bureau.',scene:'enfant',item:'crayon',choices:['gomme','regle','crayon'],width:.115,
+  spots:[[.23,.715],[.27,.89],[.82,.60],[.81,.88],[.52,.89],[.78,.34]],correct:2},
+ // Chambre du garçon : mêmes contrastes lit/bureau + tapis et étagère.
+ {palier:1,prompt:'Place la trousse sur le lit.',scene:'enfant2',item:'trousse',choices:['trousse','cartable','ciseaux'],width:.16,
+  spots:[[.81,.61],[.24,.72],[.79,.90],[.24,.91],[.51,.92],[.81,.36]],correct:1},
+ // Salle à manger : sur table, sous table, chaise G, chaise D, fenêtre, près du vase.
+ {palier:1,prompt:'Place la tortue sous la table.',scene:'manger',item:'tortue',choices:['chien','tortue','poisson'],width:.14,
+  spots:[[.51,.63],[.20,.82],[.82,.82],[.50,.93],[.29,.38],[.55,.50]],correct:3},
+ {palier:1,prompt:'Place le cartable dans la chambre des parents.',scene:'maison',item:'cartable',choices:['cartable','trousse','ballon'],width:.036,
+  spots:[[.36,.42],[.54,.43],[.17,.42],[.17,.76],[.56,.76],[.88,.78]],correct:2},
+ {palier:1,prompt:'Place la gomme sur la table.',scene:'manger',item:'gomme',choices:['crayon','gomme','ciseaux'],width:.095,
+  spots:[[.50,.61],[.20,.83],[.81,.83],[.49,.93],[.30,.38],[.56,.52]],correct:0},
+ {palier:1,prompt:'Place la règle dans la trousse.',scene:'enfant',item:'regle',choices:['regle','crayon','ciseaux'],width:.15,
+  spots:[[.25,.715],[.25,.89],[.82,.60],[.80,.89],[.52,.79],[.80,.34]],correct:4,
+  // La trousse est vide avant la réponse ; après, un seul sprite composé
+  // montre la règle réellement INSÉRÉE, cachée par la face avant de la trousse.
+  fixed:[{src:itemSrc('trousse'),x:.52,y:.95,w:.23}],
+  insertedImage:{src:'assets/niveau3/fournitures/regle_dans_trousse.png',x:.52,y:.95,w:.23}},
+ // PALIER 2 — six possibilités, avec effet de profondeur conservé.
+ // Garage : 1 toit, 2 sous, 3 devant, 4 derrière, 5 étagère, 6 vélo.
+ {palier:2,prompt:'Place le ballon devant la voiture.',scene:'garage',item:'ballon',choices:['ballon','tortue','gomme'],width:.085,
+  spots:[[.37,.405],[.35,.91],[.62,.95],[.56,.70],[.76,.35],[.84,.89]],correct:2},
+ {palier:2,prompt:'Place la souris derrière la voiture.',scene:'garage',item:'souris',choices:['chat','souris','oiseau'],width:.135,
+  spots:[[.37,.405],[.35,.91],[.62,.95],[.56,.79],[.76,.35],[.84,.89]],correct:3,cover:true,placeAt:[.56,.86]},
+ // Entre les deux animaux (au sol, centre), ou table, chaises, fenêtre, plante.
+ {palier:2,prompt:'Place le ballon entre le chat et le chien.',scene:'manger',item:'ballon',choices:['gomme','livre','ballon'],width:.10,
+  spots:[[.50,.62],[.20,.82],[.50,.94],[.83,.82],[.30,.38],[.57,.49]],correct:2,
+  fixed:[{src:itemSrc('chat'),x:.18,y:.94,w:.115},{src:itemSrc('chien'),x:.84,y:.94,w:.14}]},
+ // Chambre du garçon : les deux meubles sont distincts, avec devant/derrière cartable.
+ {palier:2,prompt:'Place la règle devant le cartable.',scene:'enfant2',item:'regle',choices:['regle','crayon','gomme'],width:.15,
+  spots:[[.25,.72],[.24,.91],[.80,.59],[.76,.95],[.51,.92],[.80,.35]],correct:3,
+  fixed:[{src:itemSrc('cartable'),x:.76,y:.87,w:.20}]},
+ // Chambre de la fille : la gomme est partiellement masquée par le cartable.
+ {palier:2,prompt:'Place la gomme derrière le cartable.',scene:'enfant',item:'gomme',choices:['trousse','gomme','ciseaux'],width:.11,
+  spots:[[.24,.72],[.25,.89],[.80,.60],[.79,.88],[.51,.86],[.80,.34]],correct:4,
+  placeAt:[.51,.87],fixedFront:[{src:itemSrc('cartable'),x:.52,y:.93,w:.20}]},
+ // Salon : sofa, sous sofa, table basse, sol devant sofa, télévision, plante.
+ {palier:2,prompt:'Place le chien devant le canapé.',scene:'salon',item:'chien',choices:['chien','tortue','chat'],width:.125,
+  spots:[[.53,.68],[.52,.88],[.64,.79],[.51,.94],[.20,.60],[.18,.94]],correct:3},
+ {palier:2,prompt:'Place la trousse entre le crayon et la règle.',scene:'enfant2',item:'trousse',choices:['ciseaux','cartable','trousse'],width:.14,
+  spots:[[.24,.72],[.22,.90],[.80,.60],[.81,.90],[.50,.95],[.80,.34]],correct:4,
+  fixed:[{src:itemSrc('crayon'),x:.21,y:.96,w:.11},{src:itemSrc('regle'),x:.80,y:.96,w:.11}]},
+ // Dans la chambre, devant la fenêtre (gauche), vs sur/sous lit, sur/sous bureau, étagère.
+ {palier:2,prompt:'Place l’oiseau devant la fenêtre.',scene:'enfant',item:'oiseau',choices:['oiseau','poisson','chat'],width:.135,
+  spots:[[.22,.72],[.25,.89],[.80,.60],[.81,.89],[.16,.68],[.80,.34]],correct:4},
+ {palier:2,prompt:'Place la gomme entre les ciseaux et le crayon.',scene:'enfant2',item:'gomme',choices:['gomme','regle','trousse'],width:.095,
+  spots:[[.24,.72],[.22,.90],[.80,.60],[.81,.90],[.50,.95],[.80,.34]],correct:4,
+  fixed:[{src:itemSrc('ciseaux'),x:.21,y:.96,w:.12},{src:itemSrc('crayon'),x:.80,y:.96,w:.12}]}
+];
+let l3Palier=1,l3TaskIndex=0,l3Solved=false,l3CorrectCount=0,l3SelectedItem=null,l3Drag=null;
+const l3RoomMap=new Map(rooms.map(r=>[r.id,r]));
+function l3AddFigure(layer,src,x,y,w,label=''){
+ const img=document.createElement('img');img.className='l3-figure';img.src=src;img.alt=label;
+ img.style.left=(x*100)+'%';img.style.top=(y*100)+'%';img.style.width=(w*100)+'%';
+ layer.append(img);return img;
+}
+function l3SetSelected(id){
+ if(l3Solved)return;
+ l3SelectedItem=id;
+ el('l3Picker').querySelectorAll('.l3-pick-card').forEach(b=>b.classList.toggle('selected',b.dataset.item===id));
+ el('l3Targets').querySelectorAll('.l3-target').forEach(b=>b.classList.toggle('ready',!!id));
+ const task=l3Tasks[l3TaskIndex];
+ el('feedback').textContent=id===task.item?'Très bien ! Choisis maintenant une position numérotée.':'Regarde la consigne : ce n’est pas le bon dessin. Essaie encore.';
+}
+function l3HitTarget(x,y){
+ const targets=[...el('l3Targets').querySelectorAll('.l3-target')];
+ return targets.find(b=>{const r=b.getBoundingClientRect();return x>=r.left-14&&x<=r.right+14&&y>=r.top-14&&y<=r.bottom+14})||null;
+}
+function l3ClearDrag(){if(l3Drag?.preview)l3Drag.preview.remove();l3Drag=null;}
+function l3MakePicker(task){
+ l3ClearDrag();const picker=el('l3Picker');picker.hidden=false;picker.replaceChildren();
+ // Trois dessins différents, parmi du vocabulaire déjà travaillé.
+ task.choices.forEach(id=>{
+  const item=l3Items[id];const card=document.createElement('button');card.type='button';card.className='l3-pick-card';card.dataset.item=id;
+  card.setAttribute('aria-label',`Choisir ${item.label} pour le placer`);
+  const img=document.createElement('img');img.src=item.src;img.alt='';img.draggable=false;
+  const caption=document.createElement('span');caption.textContent=item.label;
+  card.append(img,caption);picker.append(card);
+  card.onclick=()=>l3SetSelected(id);
+  card.addEventListener('pointerdown',e=>{
+   if(l3Solved||e.button!==0)return;
+   l3SetSelected(id);l3Drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,preview:null,src:item.src};
+   try{card.setPointerCapture(e.pointerId)}catch{}
+  });
+  card.addEventListener('pointermove',e=>{
+   if(!l3Drag||l3Drag.id!==e.pointerId)return;
+   const d=l3Drag;if(!d.preview&&Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>10){
+    d.preview=document.createElement('img');d.preview.src=d.src;d.preview.className='l3-pick-preview';d.preview.alt='';d.preview.draggable=false;document.body.append(d.preview);
+   }
+   if(d.preview){d.preview.style.left=e.clientX+'px';d.preview.style.top=e.clientY+'px'}
+  });
+  card.addEventListener('pointerup',e=>{
+   if(!l3Drag||l3Drag.id!==e.pointerId)return;
+   const target=l3Drag.preview?l3HitTarget(e.clientX,e.clientY):null;
+   l3ClearDrag();if(target)l3Try(Number(target.dataset.index),target);
+  });
+  card.addEventListener('pointercancel',l3ClearDrag);
+  card.addEventListener('lostpointercapture',l3ClearDrag);
+ });
+ const note=document.createElement('span');note.className='l3-pick-note';note.textContent='Choisis le dessin et l’une des six positions. Tu peux aussi faire glisser le dessin jusqu’au numéro.';picker.append(note);
+}
+function startL3Palier(palier){
+ l3Palier=palier;l3TaskIndex=(palier-1)*L3_PER_PALIER;l3CorrectCount=0;
+ el('l3BaseBtn').classList.toggle('active',palier===1);
+ el('l3AdvancedBtn').classList.toggle('active',palier===2);
+ showL3Task();
+}
+function showL3Task(){
+ l3Solved=false;l3SelectedItem=null;l3ClearDrag();clearMarkers();
+ const task=l3Tasks[l3TaskIndex];const r=l3RoomMap.get(task.scene);
+ el('modeText').textContent=`Niveau 3 · Palier ${l3Palier} · Mission ${l3TaskIndex%L3_PER_PALIER+1}/${L3_PER_PALIER}`;
+ el('prompt').textContent=task.prompt;
+ el('description').textContent='Choisis le bon dessin, puis touche l’un des six numéros. Tu peux aussi le faire glisser.';
+ el('feedback').textContent='Commence par trouver le dessin demandé.';
+ el('count').textContent=`${l3CorrectCount}/${L3_PER_PALIER} missions réussies dans ce palier`;
+ el('l3NextBtn').hidden=true;el('l3HintBtn').hidden=false;
+ el('l3Fixed').replaceChildren();el('l3Placed').replaceChildren();el('l3Front').replaceChildren();el('l3Targets').replaceChildren();
+ const bg=el('l3Backdrop');bg.src=task.scene==='maison'?'assets/maison_vide_niveau2.png':`assets/pieces_vides/${task.scene}.png`;
+ bg.alt=task.scene==='maison'?'La maison entière sans personnages':'Pièce agrandie : '+r.short.toLowerCase();
+ el('l3Scene').style.aspectRatio=task.scene==='maison'?`${WIDTH}/${HEIGHT}`:`${r.w}/${r.h}`;
+ const fg=el('l3Foreground');fg.hidden=!task.cover;fg.src='assets/niveau3/voiture_masque_precis.png';
+ if(task.fixed)task.fixed.forEach(f=>l3AddFigure(el('l3Fixed'),f.src,f.x,f.y,f.w));
+ if(task.fixedFront)task.fixedFront.forEach(f=>l3AddFigure(el('l3Front'),f.src,f.x,f.y,f.w));
+ l3MakePicker(task);
+ task.spots.forEach(([x,y],i)=>{
+  const b=document.createElement('button');b.type='button';b.className='l3-target';b.textContent=String(i+1);
+  b.setAttribute('aria-label',`Emplacement ${i+1} sur l’image`);b.style.left=x*100+'%';b.style.top=y*100+'%';b.dataset.index=i;
+  b.onclick=()=>l3Try(i,b);el('l3Targets').append(b);
+ });
+}
+function l3Try(i,b){
+ if(l3Solved)return;
+ if(!l3SelectedItem){el('feedback').textContent='Choisis d’abord le dessin demandé.';return;}
+ const task=l3Tasks[l3TaskIndex];
+ if(l3SelectedItem!==task.item){el('feedback').textContent='Ce n’est pas le bon objet ou animal. Relis la consigne.';return;}
+ if(i!==task.correct){b.classList.add('wrong');el('feedback').textContent='Pas tout à fait. Observe encore et essaie une autre place.';setTimeout(()=>b.classList.remove('wrong'),700);return;}
+ l3Solved=true;l3CorrectCount++;el('l3Targets').replaceChildren();
+ el('l3Picker').querySelectorAll('.l3-pick-card').forEach(c=>c.classList.remove('selected'));
+ if(task.insertedImage){
+  // Remplace la trousse vide par la version contenant la règle : pas de superposition
+  // indépendante qui donnerait l'impression que la règle est posée SUR la trousse.
+  el('l3Fixed').replaceChildren();
+  const f=task.insertedImage; l3AddFigure(el('l3Placed'),f.src,f.x,f.y,f.w,task.prompt);
+ } else {
+  const [x,y]=task.placeAt||task.spots[task.correct];l3AddFigure(el('l3Placed'),itemSrc(task.item),x,y,task.width,task.prompt);
+ }
+ el('feedback').textContent='Bravo ! '+task.prompt;
+ el('count').textContent=`${l3CorrectCount}/${L3_PER_PALIER} missions réussies dans ce palier`;
+ el('l3HintBtn').hidden=true;el('l3NextBtn').hidden=false;
+ el('l3NextBtn').textContent=l3TaskIndex%L3_PER_PALIER===L3_PER_PALIER-1?'Terminer ce palier ✓':'Consigne suivante →';
+}
+function nextL3Task(){
+ if(!l3Solved)return;
+ if(l3TaskIndex%L3_PER_PALIER===L3_PER_PALIER-1){
+  el('modeText').textContent='Niveau 3 · Palier '+l3Palier+' terminé';
+  el('prompt').textContent=`Bravo, tu as réussi les ${L3_PER_PALIER} missions !`;
+  el('description').textContent=l3Palier===1?'Tu peux maintenant essayer « Devant, derrière, entre ».':'Tu as terminé les deux paliers des positions.';
+  el('feedback').textContent='Tu peux recommencer ce palier ou choisir l’autre.';
+  el('l3HintBtn').hidden=true;el('l3NextBtn').hidden=true;el('l3Picker').hidden=true;return;
+ }
+ l3TaskIndex++;showL3Task();
+}
+el('l3BaseBtn').onclick=()=>startL3Palier(1);
+el('l3AdvancedBtn').onclick=()=>startL3Palier(2);
+el('l3NextBtn').onclick=nextL3Task;
+el('l3HintBtn').onclick=()=>{
+ if(l3Solved)return;const task=l3Tasks[l3TaskIndex];
+ el('l3Picker').querySelector(`[data-item="${task.item}"]`)?.classList.add('hint');
+ el('l3Targets').querySelector(`[data-index="${task.correct}"]`)?.classList.add('hint');
+ el('feedback').textContent='Le bon dessin et la bonne position sont indiqués en jaune.';
+};
+
+activateLevel(1);
+
+
+// V17: calculer la hauteur réellement disponible après les consignes/cartes.
+// Pas de zoom CSS de la page : la scène seule s'adapte au viewport.
+(function(){
+ const shell=document.querySelector('.shell');
+ const head=document.querySelector('.head'),levels=document.querySelector('.levels'),layout=document.querySelector('.layout');
+ const side=document.querySelector('.side'),stage=document.querySelector('.stage');
+ let pending=false,previous='';
+ function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;fit()})}
+ function fit(){
+  const vv=window.visualViewport;
+  const availableH=Math.min(window.innerHeight,vv?.height||window.innerHeight);
+  const style=getComputedStyle(shell),yPad=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+  const shellH=Math.max(0,availableH-yPad);
+  const headH=head.getBoundingClientRect().height;
+  const levelsH=levels.getBoundingClientRect().height;
+  const layoutMargin=parseFloat(getComputedStyle(layout).marginTop)||0;
+  const gap=parseFloat(getComputedStyle(layout).rowGap)||5;
+  const sideH=side.getBoundingClientRect().height;
+  const stageAvailable=Math.max(90,Math.floor(shellH-headH-levelsH-layoutMargin-sideH-gap-6));
+  let ratio=1672/941;
+  if(currentLevel===3){const task=l3Tasks[l3TaskIndex];if(task){
+   const r=l3RoomMap.get(task.scene);
+   ratio=task.scene==='maison'?1672/941:r.w/r.h;
+  }}
+  const key=stageAvailable+':'+ratio;
+  if(previous===key)return;
+  previous=key;
+  shell.style.setProperty('--fit-stage-height',stageAvailable+'px');
+  shell.style.setProperty('--fit-stage-ratio',ratio);
+ }
+ const mo=new MutationObserver(schedule);
+ mo.observe(side,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','class','style']});
+ mo.observe(stage,{attributes:true,attributeFilter:['class']});
+ mo.observe(head,{subtree:true,attributes:true,attributeFilter:['hidden','class']});
+ mo.observe(levels,{subtree:true,attributes:true,attributeFilter:['class']});
+ window.addEventListener('resize',schedule);
+ window.addEventListener('orientationchange',schedule);
+ window.visualViewport?.addEventListener('resize',schedule);
+ new ResizeObserver(schedule).observe(side);
+ new ResizeObserver(schedule).observe(head);
+ schedule();
+ window.__flelabFit=fit;
+})();
+
+</script><script src="../../fullscreen.js?v=1" data-fle-fullscreen-script defer></script></body></html>
