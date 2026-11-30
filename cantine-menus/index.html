@@ -1,7 +1,18 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#71608e"><title>A la cantine</title><link rel="stylesheet" href="styles.css?v=1"></head><body>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#71608e"><title>A la cantine</title><link rel="stylesheet" href="styles.css?v=2"></head><body>
 <header><a href="../la-nourriture/" target="_top" aria-label="La nourriture">← La nourriture</a><h1>A la cantine</h1><span class="badge">Niveau 4</span><span class="oral-fullscreen-slot" data-fullscreen-slot></span></header>
 <main>
- <section id="home" class="welcome"><span class="eyebrow">J’écoute · Je lis · Je prépare</span><h2>Bienvenue à la cantine !</h2><p>Prépare le plateau du garçon, puis celui de la fille.</p><div class="home-picture"><img src="assets/garcon-plateau.webp" alt="Le garçon tient son plateau."><img src="assets/fille-plateau.webp" alt="La fille tient son plateau."></div><p>Un plat, un dessert et une boisson. Dix commandes différentes à écouter et à lire.</p><button id="start" class="primary start">Je prépare les plateaux →</button><p><a class="previous" href="../cafe-boissons/?cafe=2">← Revoir le café</a></p></section>
+ <section id="home" class="welcome"><span class="eyebrow">J’écoute · Je lis · Je prépare</span><h2>Bienvenue à la cantine !</h2><p>Prépare le plateau du garçon, puis celui de la fille.</p><div class="home-picture"><img src="assets/garcon-plateau.webp" alt="Le garçon tient son plateau."><img src="assets/fille-plateau.webp" alt="La fille tient son plateau."></div><p>Un plat, un dessert et une boisson. Dix commandes différentes à écouter et à lire.</p><div class="choices"><button id="discover" type="button" class="mode-choice"><span class="choice-number">1</span><strong>Je découvre les aliments</strong><small>Les plats · Les desserts · Les fruits</small></button><button id="start" type="button" class="mode-choice"><span class="choice-number">2</span><strong>Je prépare les plateaux</strong><small>J’écoute et je choisis le repas</small></button></div><p><a class="previous" href="../cafe-boissons/?cafe=2">← Revoir le café</a></p></section>
+ <section id="discovery" class="discovery" hidden>
+  <div class="topline"><button id="discover-back" class="quiet" type="button">← Les activités</button><strong id="discover-progress">Les plats</strong></div>
+  <div class="discovery-card"><h2>Je découvre les aliments</h2>
+   <div class="discovery-tabs" role="group" aria-label="Catégories du vocabulaire"><button id="tab-plats" class="quiet" type="button">Les plats</button><button id="tab-desserts" class="quiet" type="button">Les desserts</button></div>
+   <p id="discover-instruction" class="discover-instruction">Écoute un mot puis retrouve son image.</p>
+   <div class="vocab-layout"><div id="vocab-words" class="vocab-words" aria-label="Mots à retrouver"></div><div id="vocab-images" class="vocab-images" aria-label="Illustrations à choisir"></div></div>
+   <p id="vocab-feedback" class="vocab-feedback" aria-live="polite"></p>
+   <div class="vocab-actions"><button id="vocab-fruits" class="quiet" type="button" hidden>🍎 Revoir les fruits</button><button id="vocab-next" class="primary" type="button" hidden>Continuer →</button></div>
+   <section id="fruit-gallery" class="fruit-gallery" hidden><h3>Les fruits déjà connus</h3><p>Clique sur un fruit pour entendre son nom.</p><div id="fruit-choices" class="fruit-choices"></div></section>
+  </div>
+ </section>
  <section id="play" hidden>
   <div class="topline"><button id="back" class="quiet">← L’accueil</button><strong id="progress"></strong></div>
   <div class="game-layout">
@@ -15,4 +26,4 @@
    </div>
   </div><div class="bottom"><p id="feedback" role="status" aria-live="polite"></p><div class="actions"><button id="verify" class="primary">Vérifier mon plateau</button><button id="next" class="primary" hidden>Le plateau suivant →</button></div></div>
  </section>
-</main><footer>Prends ton temps. Clique sur 🔊 pour écouter autant de fois que tu veux.</footer><script type="module" src="app.js?v=1"></script><script src="../fullscreen.js?v=1" defer></script><script type="module" src="oral.js?v=4"></script></body></html>
+</main><footer>Prends ton temps. Clique sur 🔊 pour écouter autant de fois que tu veux.</footer><script type="module" src="app.js?v=2"></script><script src="../fullscreen.js?v=1" defer></script><script type="module" src="oral.js?v=4"></script></body></html>
