@@ -34,7 +34,7 @@ const JEUX = [
       },
       {
         titre: 'A la cantine',
-        description: 'Prépare les plateaux, puis choisis ton propre repas dans « Et toi ? », en classe.',
+        description: 'Découvre les plats et les desserts, prépare les plateaux avec du riz et les fruits, puis commande à l’oral.',
         categorie: 'Jeu 4',
         niveau: 'Débutant',
         emoji: '🍽️',
