@@ -1,4 +1,4 @@
-import {FOODS,GROUPS,foodById} from './data.js?v=1';
+import {FOODS,GROUPS,foodById} from './data.js?v=2';
 export const emptyTray=()=>Object.fromEntries(GROUPS.map(group=>[group,null]));
 export const signature=menu=>GROUPS.map(group=>menu[group]).join('|');
 export const matches=(selected,expected)=>GROUPS.every(group=>selected[group]===expected[group]);
