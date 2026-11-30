@@ -5,6 +5,7 @@ export const FOODS=[
  {id:'pommes-de-terre',group:'feculent',phrase:'des pommes de terre'},
  {id:'pates',group:'feculent',phrase:'des pâtes'},
  {id:'frites',group:'feculent',phrase:'des frites'},
+ {id:'riz',group:'feculent',phrase:'du riz'},
  {id:'salade',group:'legume',phrase:'de la salade'},
  {id:'tomates',group:'legume',phrase:'des tomates'},
  {id:'carottes',group:'legume',phrase:'des carottes'},
@@ -16,6 +17,12 @@ export const FOODS=[
  {id:'pomme',group:'dessert',phrase:'une pomme'},
  {id:'banane',group:'dessert',phrase:'une banane'},
  {id:'orange',group:'dessert',phrase:'une orange'},
+ {id:'poire',group:'dessert',phrase:'une poire'},
+ {id:'abricot',group:'dessert',phrase:'un abricot'},
+ {id:'cerises',group:'dessert',phrase:'des cerises'},
+ {id:'fraise',group:'dessert',phrase:'une fraise'},
+ {id:'peche',group:'dessert',phrase:'une pêche'},
+ {id:'raisin',group:'dessert',phrase:'du raisin'},
  {id:'eau',group:'boisson',phrase:'de l’eau'},
  {id:'lait',group:'boisson',phrase:'du lait'},
  {id:'jus-orange',group:'boisson',phrase:'un jus d’orange'},
@@ -23,3 +30,6 @@ export const FOODS=[
 ];
 export const GROUPS=['proteine','feculent','legume','dessert','boisson'];
 export const foodById=id=>FOODS.find(f=>f.id===id);
+
+// Reuse the existing, validated illustrations from FLE Lab.
+export const foodImage=id=>id==='riz'?'../atelier-repas/assets/riz.webp':(['poire','abricot','cerises','fraise','peche','raisin'].includes(id)?'../marche-fruits/assets/'+id+'.webp':'assets/'+id+'.webp');
