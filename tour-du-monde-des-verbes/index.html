@@ -30,9 +30,8 @@ const verbsDeck=verbs.flatMap((v,i)=>subjects.flatMap((sub,j)=>tails[i].map(tail
 const negativeTails=tails.map(group=>group.map(tail=>tail.replace(/^une? /,'de ')));
 const negatives=verbs.flatMap((verb,i)=>subjects.flatMap((sub,j)=>tails[i].map((tail,t)=>{
   const form=forms[i][j];
-  const affirmative=((i===2||i===5)&&j===0?'J’':sub+' ')+form+' '+tail;
   const particle=/^[aeiouéê]/.test(form)?'n’':'ne ';
-  return ['Dis cette phrase à la forme négative (ne… pas) : « '+affirmative+' »',sub+' '+particle+form+' pas '+negativeTails[i][t]];
+  return ['Fais une phrase négative au présent avec ne… pas. Indices : '+sub+' / '+verb+' / '+tail,sub+' '+particle+form+' pas '+negativeTails[i][t]];
 })));
 function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let previous,positions,turn,target,finished,stacks,seen,draws,drag;
