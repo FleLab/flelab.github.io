@@ -75,8 +75,19 @@ const JEUX = [
         bulle1: '🧺',
         bulle2: '🔊',
         url: '../la-cuisine/?cuisine=6'
+      },
+      {
+        titre: 'Les familles d’aliments',
+        description: 'Découvre sept familles, puis classe 36 aliments en deux jeux à choix cliquables avec cinq cœurs.',
+        categorie: 'Jeu 8',
+        niveau: 'CP / CE1',
+        emoji: '🍎',
+        couleur: 'vest',
+        bulle1: '🧺',
+        bulle2: '✓',
+        url: '../familles-aliments/'
       }
-];
+ ];
 const games=document.getElementById('games'),player=document.getElementById('player'),frame=document.getElementById('frame'),playertitle=document.getElementById('playertitle'),extern=document.getElementById('extern');
 function closeGame(){player.classList.remove('open');frame.removeAttribute('src');document.body.style.overflow='';}
 function openGame(jeu){playertitle.textContent=jeu.titre;extern.href=jeu.url;frame.src=jeu.url;player.classList.add('open');document.body.style.overflow='hidden';history.pushState({game:true},'',location.pathname+location.search+'#jeu');}
