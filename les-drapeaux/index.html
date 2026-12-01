@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffaf5">
   <title>Les pays et leurs drapeaux · FLE Lab</title>
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script defer src="./app.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script defer src="./pays.js?v=1"></script>
+  <script defer src="./app.js?v=4"></script>
   <script defer src="../fullscreen.js?v=1"></script>
 </head>
 <body>
@@ -18,18 +19,50 @@
       </div>
     </header>
 
-    <section id="discovery" aria-labelledby="title" hidden>
+    <div id="student" hidden>
       <h1 id="title">Les pays et leurs drapeaux</h1>
+      <nav class="activity-tabs" aria-label="Activités">
+        <button id="show-discovery" type="button" aria-pressed="true">Découvrir</button>
+        <button id="start-quiz" type="button" aria-pressed="false">Jouer</button>
+      </nav>
+
+    <section id="discovery" aria-labelledby="title" hidden>
       <ul id="flags" class="flags"></ul>
       <p class="instruction">Touche le nom d’un pays pour l’écouter.</p>
-      <p id="audio-status" class="status" role="status"></p>
     </section>
+    <section id="quiz" aria-labelledby="quiz-title" hidden>
+      <div class="quiz-heading">
+        <h2 id="quiz-title" tabindex="-1"></h2>
+        <span id="quiz-progress"></span>
+      </div>
+      <div id="quiz-question">
+        <ul id="quiz-flags" class="quiz-flags"></ul>
+        <p id="quiz-instruction" class="instruction"></p>
+        <div id="quiz-choices" class="quiz-choices"></div>
+        <div class="quiz-feedback">
+          <p id="quiz-feedback" role="status"></p>
+          <button id="quiz-next" class="primary" type="button" hidden>Question suivante</button>
+        </div>
+      </div>
+      <div id="quiz-result" class="quiz-result" hidden>
+        <p id="quiz-score" role="status"></p>
+        <button id="quiz-continue" class="primary" type="button"></button>
+      </div>
+    </section>
+    <p id="audio-status" class="status" role="status"></p>
+    </div>
 
     <section id="teacher" aria-labelledby="teacher-title" hidden>
       <h1 id="teacher-title">Préparer une série</h1>
-      <p class="teacher-intro">Choisis un paquet ou coche les pays de ta série. Pour tout voir sur un écran d’iPad, choisis 4 à 6 pays.</p>
+      <p class="teacher-intro">Choisis un paquet ou coche les pays de ta série. Le jeu est disponible à partir de 3 pays. Pour tout voir sur un écran d’iPad, choisis 4 à 6 pays.</p>
       <div id="packs"></div>
       <div class="share">
+        <label id="nationality-start" hidden>Étape de départ
+          <select id="nationality-stage">
+            <option value="singulier">Singulier</option>
+            <option value="pluriel">Pluriel</option>
+          </select>
+        </label>
         <p id="selection-count" role="status"></p>
         <div class="share-actions">
           <button id="copy" class="primary" type="button">Copier le lien élèves</button>
@@ -51,12 +84,14 @@
       <li class="flag-card">
         <img class="flag" alt="" width="640" height="480">
         <button type="button" class="country-name">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
-          </svg>
           <span></span>
         </button>
       </li>
+    </template>
+    <template id="speaker">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+      </svg>
     </template>
     <noscript>Active JavaScript pour ouvrir l’imagier.</noscript>
   </main>
