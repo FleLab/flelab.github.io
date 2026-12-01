@@ -83,8 +83,8 @@ h1 {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: clamp(80px, calc((100vh - 225px) / 2), 220px);
-  max-height: clamp(80px, calc((100dvh - 225px) / 2), 220px);
+  max-height: clamp(80px, calc((100vh - 375px) / 2), 220px);
+  max-height: clamp(80px, calc((100dvh - 375px) / 2), 220px);
   border: 1px solid #e3ddea;
   border-radius: 5px;
 }
