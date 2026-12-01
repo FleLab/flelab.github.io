@@ -7,7 +7,7 @@ export const FAMILIES = [
  {id:'proteines',label:'Viandes, poissons et œufs',short:'Viandes et œufs',icon:'🐟',color:'#ffe4d9',hint:'Poulet, viande, poisson et œufs.'},
  {id:'laitages',label:'Les produits laitiers',short:'Produits laitiers',icon:'🥛',color:'#e5edff',hint:'Lait, yaourt et fromage.'},
  {id:'boissons',label:'Les boissons',short:'Boissons',icon:'🥤',color:'#def3f5',hint:'Eau, jus de fruits, thé, café et chocolat chaud.'},
- {id:'sucres',label:'Les produits sucrés',short:'Produits sucrés',icon:'🍰',color:'#f4e4f5',hint:'Gâteau et glace.'}
+ {id:'sucres',label:'Les produits sucrés',short:'Produits sucrés',icon:'🍰',color:'#f4e4f5',hint:'Gâteau au chocolat, glace et bonbons.'}
 ];
 export const FOODS = [
  {id:'pomme',label:'une pomme',family:'fruits',image:'../marche-fruits/assets/pomme.webp'},
@@ -45,7 +45,8 @@ export const FOODS = [
  {id:'chocolat',label:'un chocolat chaud',family:'boissons',image:'../cafe-boissons/assets/chocolat.webp'},
  {id:'coca',label:'un coca',family:'boissons',image:'../cafe-boissons/assets/cola.webp'},
  {id:'gateau',label:'du gâteau au chocolat',family:'sucres',image:'../cantine-menus/assets/gateau.webp'},
- {id:'glace',label:'une glace',family:'sucres',image:'../cantine-menus/assets/glace.webp'}
+ {id:'glace',label:'une glace',family:'sucres',image:'../cantine-menus/assets/glace.webp'},
+ {id:'bonbons',label:'des bonbons',family:'sucres',image:'assets/bonbons.svg'}
 ];
 export const familyById = id => FAMILIES.find(f => f.id === id);
 export const itemsInFamily = id => FOODS.filter(food => food.family === id);
