@@ -22,6 +22,13 @@
       ['mx', 'le Mexique'], ['br', 'le Brésil'], ['ar', 'l’Argentine'],
       ['co', 'la Colombie'],
     ],
+    [
+      ['ma', 'le Maroc'], ['dz', 'l’Algérie'], ['tr', 'la Turquie'],
+      ['tn', 'la Tunisie'],
+    ],
+    [
+      ['sn', 'le Sénégal'], ['tg', 'le Togo'], ['cm', 'le Cameroun'],
+    ],
   ];
   const countries = new Map(packs.flat().map(country => [country[0], country]));
   const byId = id => document.getElementById(id);
