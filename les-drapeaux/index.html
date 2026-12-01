@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf5">
+  <title>Découvrir les drapeaux · FLE Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+  <script defer src="../fullscreen.js?v=1"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topline">
+      <a class="nav-link" data-fle-portal-back href="../">← Tous les jeux</a>
+      <div class="header-actions" data-fullscreen-slot>
+        <a id="teacher-link" class="nav-link" href="?mode=prof">Espace professeur</a>
+      </div>
+    </header>
+
+    <section id="discovery" aria-labelledby="title" hidden>
+      <h1 id="title">Découvrir les drapeaux</h1>
+      <ul id="flags" class="flags"></ul>
+      <p class="instruction">Touche le nom d’un pays pour l’écouter.</p>
+      <p id="audio-status" class="status" role="status"></p>
+    </section>
+
+    <section id="teacher" aria-labelledby="teacher-title" hidden>
+      <h1 id="teacher-title">Préparer une série</h1>
+      <p class="teacher-intro">Choisis un paquet ou coche les pays de ta série. Pour tout voir sur un écran d’iPad, choisis 4 à 6 pays.</p>
+      <div id="packs"></div>
+      <div class="share">
+        <p id="selection-count" role="status"></p>
+        <div class="share-actions">
+          <button id="copy" class="primary" type="button">Copier le lien élèves</button>
+          <a id="preview" target="_blank" rel="noopener">Ouvrir la série ↗</a>
+        </div>
+        <label id="link-copy" hidden>Lien élèves
+          <input id="student-link" type="url" readonly>
+        </label>
+        <p id="copy-status" class="status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="invalid" hidden>
+      <h1>Cette série est introuvable</h1>
+      <p>Demande un nouveau lien à ton professeur.</p>
+    </section>
+
+    <template id="flag-card">
+      <li class="flag-card">
+        <img class="flag" alt="" width="640" height="480">
+        <button type="button" class="country-name">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+          </svg>
+          <span></span>
+        </button>
+      </li>
+    </template>
+    <noscript>Active JavaScript pour ouvrir l’imagier.</noscript>
+  </main>
+</body>
+</html>

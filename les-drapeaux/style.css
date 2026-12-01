@@ -1,0 +1,156 @@
+:root {
+  color-scheme: light;
+  --ink: #302b49;
+  --violet: #523c99;
+  --line: #dfd5ee;
+  --tile: #f3edff;
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fffaf5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 90% 0, #eee8ff, transparent 60%),
+    radial-gradient(ellipse at 0 30%, #fff0f4, transparent 55%), #fffaf5;
+}
+[hidden] { display: none !important; }
+button, input { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; opacity: .55; }
+a { color: var(--violet); }
+:focus-visible { outline: 3px solid #a26519; outline-offset: 3px; }
+
+.shell {
+  width: min(100%, 1130px);
+  margin: auto;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+.topline, .header-actions, .share-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topline { justify-content: space-between; }
+.header-actions { justify-content: end; }
+.nav-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fffdf8;
+  font-weight: 700;
+  font-size: .84rem;
+  text-decoration: none;
+}
+.nav-link:hover { background: var(--tile); }
+
+h1 {
+  margin: 12px 0 14px;
+  color: #483380;
+  text-align: center;
+  font-size: clamp(1.6rem, 4vw, 2.65rem);
+  line-height: 1.12;
+}
+.flags {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vw, 17px);
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+}
+.flag-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  min-width: 0;
+  gap: 7px;
+  padding: clamp(7px, 1.5vw, 13px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 6px 15px #4d38860d;
+}
+.flag {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(80px, calc((100vh - 225px) / 2), 220px);
+  max-height: clamp(80px, calc((100dvh - 225px) / 2), 220px);
+  border: 1px solid #e3ddea;
+  border-radius: 5px;
+}
+.country-name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 46px;
+  padding: 5px 7px;
+  border: 1px solid #e7ddfb;
+  border-radius: 12px;
+  background: var(--tile);
+  color: #493381;
+  font-weight: 750;
+  font-size: clamp(.95rem, 2.1vw, 1.35rem);
+  line-height: 1.15;
+}
+.country-name svg { flex: 0 0 22px; }
+.country-name:hover, .country-name:active { background: #e9ddff; }
+.instruction {
+  margin: 12px auto 0;
+  text-align: center;
+  font-weight: 650;
+  color: #544572;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+.status { margin: 8px 0 0; color: #5b487d; }
+.status:empty { margin: 0; }
+#audio-status, #invalid { text-align: center; }
+
+#teacher { max-width: 870px; margin: 0 auto; }
+.teacher-intro { text-align: center; margin: 0 auto 20px; }
+#packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+}
+legend { padding: 0 5px; font-weight: 750; }
+.pack-button, .primary {
+  border: 0;
+  border-radius: 11px;
+  padding: 8px 13px;
+  min-height: 40px;
+  background: var(--tile);
+  color: var(--violet);
+  font-weight: 700;
+}
+.checks { margin-top: 5px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.checks label { display: flex; align-items: center; gap: 5px; min-height: 38px; cursor: pointer; }
+.checks input { accent-color: #6851ae; height: 18px; width: 18px; flex: 0 0 18px; }
+.share { margin-top: 15px; padding: 12px 14px; background: white; border: 1px solid var(--line); border-radius: 15px; }
+#selection-count { margin: 0 0 8px; font-weight: 700; }
+.share-actions { flex-wrap: wrap; gap: 12px; }
+.primary { background: #6048a9; color: white; }
+#preview:not([href]) { display: none; }
+#link-copy { display: grid; gap: 5px; margin-top: 10px; }
+#student-link { min-width: 0; width: 100%; padding: 8px; }
+
+@media (max-width: 600px) {
+  .flags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flag { max-height: clamp(62px, calc((100dvh - 330px) / 3), 155px); }
+  #packs { grid-template-columns: 1fr; }
+}
