@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const { defaultSeries, countries, labelFor, flagPath, speaker, shuffled, speak } = window.FLECountries;
+  const { defaultSeries, countries, labelFor, flagPath, speaker, shuffled, drawCountries, activityLink, speak } = window.FLECountries;
   const forms = {
     fr: ['français', 'française'], it: ['italien', 'italienne'], es: ['espagnol', 'espagnole'],
     'gb-eng': ['anglais', 'anglaise'], pt: ['portugais', 'portugaise'], be: ['belge', 'belge'],
@@ -37,6 +37,7 @@
   }
 
   byId('teacher-link').hidden = selection !== null;
+  byId('to-flags').href = activityLink('les-drapeaux', series, params.get('etape'));
   const modes = ['singulier', 'pluriel', 'jouer'];
   let mode = params.get('etape') === 'pluriel' ? 'pluriel' : 'singulier';
   let countryIndex = 0;
@@ -102,14 +103,11 @@
   }
 
   function startQuiz() {
-    const questions = [];
-    let targets = [];
     let formOrder = [];
-    while (questions.length < questionCount) {
-      if (!targets.length) targets = shuffled(series);
+    const questions = drawCountries(series, questionCount).map(country => {
       if (!formOrder.length) formOrder = shuffled([0, 1, 2, 3]);
-      questions.push({ country: targets.pop(), form: formOrder.pop() });
-    }
+      return { country, form: formOrder.pop() };
+    });
     quiz = { questions, index: 0, score: 0, missed: false, solved: false };
     renderQuiz();
   }

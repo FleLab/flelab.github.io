@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffaf5">
   <title>Les pays et leurs drapeaux · FLE Lab</title>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script defer src="./pays.js?v=1"></script>
-  <script defer src="./app.js?v=4"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script defer src="./pays.js?v=2"></script>
+  <script defer src="./app.js?v=5"></script>
   <script defer src="../fullscreen.js?v=1"></script>
 </head>
 <body>
@@ -24,11 +24,17 @@
       <nav class="activity-tabs" aria-label="Activités">
         <button id="show-discovery" type="button" aria-pressed="true">Découvrir</button>
         <button id="start-quiz" type="button" aria-pressed="false">Jouer</button>
+        <a id="to-nationalities" class="nav-link">Les nationalités →</a>
       </nav>
 
     <section id="discovery" aria-labelledby="title" hidden>
       <ul id="flags" class="flags"></ul>
       <p class="instruction">Touche le nom d’un pays pour l’écouter.</p>
+      <div id="discovery-navigation" class="discovery-navigation" hidden>
+        <button id="previous-flags" class="pack-button" type="button">← Précédent</button>
+        <span id="flag-page" role="status"></span>
+        <button id="next-flags" class="pack-button" type="button">Suivant →</button>
+      </div>
     </section>
     <section id="quiz" aria-labelledby="quiz-title" hidden>
       <div class="quiz-heading">
@@ -47,17 +53,18 @@
       <div id="quiz-result" class="quiz-result" hidden>
         <p id="quiz-score" role="status"></p>
         <button id="quiz-continue" class="primary" type="button"></button>
+        <a id="result-to-nationalities" class="nav-link" hidden>Passer aux nationalités →</a>
       </div>
     </section>
     <p id="audio-status" class="status" role="status"></p>
     </div>
 
     <section id="teacher" aria-labelledby="teacher-title" hidden>
-      <h1 id="teacher-title">Préparer une série</h1>
-      <p class="teacher-intro">Choisis un paquet ou coche les pays de ta série. Le jeu est disponible à partir de 3 pays. Pour tout voir sur un écran d’iPad, choisis 4 à 6 pays.</p>
+      <h1 id="teacher-title">Préparer le parcours élèves</h1>
+      <p class="teacher-intro">Ajoute un ou plusieurs paquets, ou coche les pays un par un. Le même lien ouvre les drapeaux puis les nationalités avec ta sélection.</p>
       <div id="packs"></div>
       <div class="share">
-        <label id="nationality-start" hidden>Étape de départ
+        <label>Départ dans Les nationalités
           <select id="nationality-stage">
             <option value="singulier">Singulier</option>
             <option value="pluriel">Pluriel</option>
@@ -66,7 +73,8 @@
         <p id="selection-count" role="status"></p>
         <div class="share-actions">
           <button id="copy" class="primary" type="button">Copier le lien élèves</button>
-          <a id="preview" target="_blank" rel="noopener">Ouvrir la série ↗</a>
+          <a id="preview" target="_blank" rel="noopener">Ouvrir le parcours ↗</a>
+          <button id="clear-selection" class="pack-button" type="button">Tout effacer</button>
         </div>
         <label id="link-copy" hidden>Lien élèves
           <input id="student-link" type="url" readonly>

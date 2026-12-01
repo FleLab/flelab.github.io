@@ -47,6 +47,25 @@
     return result;
   }
 
+  function drawCountries(series, count) {
+    const result = [];
+    while (result.length < count) {
+      const batch = shuffled(series);
+      if (batch.length > 1 && batch[0] === result.at(-1)) {
+        [batch[0], batch[1]] = [batch[1], batch[0]];
+      }
+      result.push(...batch);
+    }
+    return result.slice(0, count);
+  }
+
+  function activityLink(activity, series, stage) {
+    const link = new URL('../' + activity + '/', location.href);
+    link.searchParams.set('pays', series.map(([code]) => code).join(','));
+    if (stage === 'pluriel') link.searchParams.set('etape', stage);
+    return link.href;
+  }
+
   function speak(name) {
     const status = byId('audio-status');
     const synth = window.speechSynthesis;
@@ -71,5 +90,8 @@
     synth.speak(phrase);
   }
 
-  window.FLECountries = { packs, defaultSeries, countries, labelFor, pronunciationFor, flagPath, speaker, shuffled, speak };
+  window.FLECountries = {
+    packs, defaultSeries, countries, labelFor, pronunciationFor, flagPath, speaker,
+    shuffled, drawCountries, activityLink, speak,
+  };
 })();
