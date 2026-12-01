@@ -1,7 +1,10 @@
 (() => {
   'use strict';
 
-  const { defaultSeries, countries, labelFor, flagPath, speaker, shuffled, drawCountries, activityLink, speak } = window.FLECountries;
+  const {
+    defaultSeries, countries, labelFor, flagPath, speaker, shuffled, drawCountries,
+    activityLink, createQuizLives, speak,
+  } = window.FLECountries;
   const forms = {
     fr: ['français', 'française'], it: ['italien', 'italienne'], es: ['espagnol', 'espagnole'],
     'gb-eng': ['anglais', 'anglaise'], pt: ['portugais', 'portugaise'], be: ['belge', 'belge'],
@@ -42,6 +45,8 @@
   let mode = params.get('etape') === 'pluriel' ? 'pluriel' : 'singulier';
   let countryIndex = 0;
   let quiz = null;
+  const livesCounter = byId('quiz-lives');
+  const lives = createQuizLives(livesCounter);
 
   function portraitsFor(country, form) {
     const [code] = country;
@@ -109,6 +114,7 @@
       return { country, form: formOrder.pop() };
     });
     quiz = { questions, index: 0, score: 0, missed: false, solved: false };
+    lives.reset();
     renderQuiz();
   }
 
@@ -135,6 +141,11 @@
           quiz.missed = true;
           choice.disabled = true;
           choice.classList.add('is-wrong');
+          if (lives.lose() === 0) {
+            quiz.solved = true;
+            showResult(stems[form] + ' ' + adjectives[form] + '.');
+            return;
+          }
           byId('feedback').textContent = 'Réessaie.';
           return;
         }
@@ -165,6 +176,7 @@
     byId('listen-instruction').hidden = isQuiz;
     byId('country-navigation').hidden = isQuiz;
     byId('quiz-controls').hidden = !isQuiz;
+    livesCounter.hidden = !isQuiz;
     byId('result').hidden = true;
     byId('nationality').hidden = false;
     if (isQuiz) startQuiz();
@@ -180,17 +192,22 @@
       byId('country').focus();
     });
   }
-  byId('next-question').addEventListener('click', () => {
-    quiz.index++;
-    if (quiz.index < questionCount) {
-      renderQuiz();
-      byId('country').focus();
-      return;
-    }
+  function showResult(correctSentence = '') {
     byId('nationality').hidden = true;
     byId('result').hidden = false;
+    const outcome = byId('outcome');
+    outcome.hidden = !correctSentence;
+    outcome.textContent = correctSentence ? 'Les cinq cœurs sont utilisés. La réponse était « ' + correctSentence + ' »' : '';
     byId('score').textContent = 'Bonnes réponses du premier coup : ' + quiz.score + ' / ' + questionCount + '.';
     byId('restart').focus();
+  }
+  byId('next-question').addEventListener('click', () => {
+    quiz.index++;
+    if (quiz.index === questionCount) showResult();
+    else {
+      renderQuiz();
+      byId('country').focus();
+    }
   });
   byId('restart').addEventListener('click', () => {
     startQuiz();

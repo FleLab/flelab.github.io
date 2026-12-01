@@ -3,7 +3,7 @@
 
   const {
     packs, defaultSeries, countries, labelFor, pronunciationFor, flagPath, speaker,
-    shuffled, drawCountries, activityLink, speak,
+    shuffled, drawCountries, activityLink, createQuizLives, speak,
   } = window.FLECountries;
   const byId = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -70,9 +70,11 @@
     const feedback = byId('quiz-feedback');
     const next = byId('quiz-next');
     const continueButton = byId('quiz-continue');
+    const outcome = byId('quiz-outcome');
+    const lives = createQuizLives(byId('quiz-lives'));
     let phase = 0;
     let targets = [];
-    let index, score, missed, solved;
+    let index, score, missed, solved, solution;
 
     function showQuiz(show) {
       byId('discovery').hidden = show;
@@ -87,6 +89,7 @@
       phase = nextPhase;
       targets = drawCountries(series, questionCount);
       index = score = 0;
+      lives.reset();
       title.textContent = phase === 0 ? '1. Trouve le drapeau' : '2. Trouve le pays';
       byId('quiz-question').hidden = false;
       byId('quiz-result').hidden = true;
@@ -109,6 +112,8 @@
     function renderQuestion() {
       const target = targets[index];
       const trio = shuffled([target, ...shuffled(series.filter(country => country !== target)).slice(0, 2)]);
+      solution = phase === 0 ? 'Le bon drapeau était le n° ' + (trio.indexOf(target) + 1) + '.'
+        : 'Le bon pays était « ' + labelFor(target) + ' ».';
       missed = solved = false;
       feedback.textContent = '';
       next.hidden = true;
@@ -168,6 +173,11 @@
         missed = true;
         button.classList.add('is-wrong');
         button.disabled = true;
+        if (lives.lose() === 0) {
+          solved = true;
+          showResult(solution);
+          return;
+        }
         feedback.textContent = 'Réessaie.';
         return;
       }
@@ -181,22 +191,29 @@
       next.focus();
     }
 
-    next.addEventListener('click', () => {
-      index++;
-      if (index < questionCount) {
-        renderQuestion();
-        title.focus();
-        return;
-      }
+    function showResult(correction = '') {
+      const lost = Boolean(correction);
       byId('quiz-question').hidden = true;
       byId('quiz-result').hidden = false;
-      byId('result-to-nationalities').hidden = phase === 0;
+      byId('result-to-nationalities').hidden = lost || phase === 0;
       progress.textContent = '';
+      outcome.hidden = !lost;
+      outcome.textContent = lost ? 'Les cinq cœurs sont utilisés. ' + correction : '';
       byId('quiz-score').textContent = 'Bonnes réponses du premier coup : ' + score + ' / ' + questionCount + '.';
-      continueButton.textContent = phase === 0 ? 'Continuer · Trouve le pays' : 'Rejouer depuis le début';
+      continueButton.textContent = lost ? 'Rejouer cette manche'
+        : phase === 0 ? 'Continuer · Trouve le pays' : 'Rejouer depuis le début';
       continueButton.focus();
+    }
+
+    next.addEventListener('click', () => {
+      index++;
+      if (index === questionCount) showResult();
+      else {
+        renderQuestion();
+        title.focus();
+      }
     });
-    continueButton.addEventListener('click', () => startPhase(1 - phase));
+    continueButton.addEventListener('click', () => startPhase(outcome.hidden ? 1 - phase : phase));
     discovery.addEventListener('click', () => showQuiz(false));
     play.addEventListener('click', () => {
       if (!byId('quiz').hidden) return;

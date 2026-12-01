@@ -66,6 +66,34 @@
     return link.href;
   }
 
+  function createQuizLives(counter) {
+    const maximum = 5;
+    let remaining = maximum;
+
+    function render() {
+      counter.setAttribute('aria-label', remaining + (remaining === 1 ? ' vie' : ' vies'));
+      counter.replaceChildren(...Array.from({ length: maximum }, (_, index) => {
+        const heart = document.createElement('span');
+        heart.textContent = '♥';
+        heart.setAttribute('aria-hidden', 'true');
+        heart.classList.toggle('is-lost', index >= remaining);
+        return heart;
+      }));
+    }
+
+    return {
+      reset() {
+        remaining = maximum;
+        render();
+      },
+      lose() {
+        if (remaining > 0) remaining--;
+        render();
+        return remaining;
+      },
+    };
+  }
+
   function speak(name) {
     const status = byId('audio-status');
     const synth = window.speechSynthesis;
@@ -92,6 +120,6 @@
 
   window.FLECountries = {
     packs, defaultSeries, countries, labelFor, pronunciationFor, flagPath, speaker,
-    shuffled, drawCountries, activityLink, speak,
+    shuffled, drawCountries, activityLink, createQuizLives, speak,
   };
 })();

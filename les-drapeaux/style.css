@@ -157,6 +157,22 @@ h1 {
 }
 .quiz-heading h2 { margin: 0; font-size: clamp(1.05rem, 3vw, 1.55rem); }
 #quiz-progress { white-space: nowrap; }
+.quiz-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  column-gap: 12px;
+}
+.quiz-lives {
+  display: inline-flex;
+  gap: 3px;
+  color: #b53658;
+  font-size: 1.2rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.quiz-lives .is-lost { color: #a09aab; }
 .quiz-flags, .quiz-choices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
