@@ -89,11 +89,14 @@ function drawClassify(){
  $('food-name').textContent=level==='cp'?'':round.food.label;
  const answers=$('answer-grid');answers.replaceChildren();
  round.options.forEach(family=>{
+  const wrapper=element('div','answer-cell');
   const b=element('button','answer-option');b.type='button';b.dataset.family=family.id;
   b.style.setProperty('--family-tint',family.color);
   b.append(element('span','emoji',family.icon),element('strong',null,family.label));
   b.onclick=()=>answerFamily(family.id,b);
-  answers.append(b);
+  const hear=element('button','hear-family','🔊');hear.type='button';hear.setAttribute('aria-label','Écouter : '+family.label);
+  hear.onclick=()=>speak(family.label);
+  wrapper.append(b,hear);answers.append(wrapper);
  });
 }
 function answerFamily(id,button){
