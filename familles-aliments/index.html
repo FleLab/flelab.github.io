@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f1fc">
+<title>Les familles d'aliments — FLE Lab</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="site-header">
+ <a class="back-link" href="../la-nourriture/" target="_top" aria-label="Retour à la nourriture">← La nourriture</a>
+ <h1>Les familles d’aliments</h1>
+ <span class="brand">FLE Lab</span>
+</header>
+<main id="main">
+ <section id="home" class="screen screen-home">
+  <div class="intro">
+   <div class="intro-text"><p class="eyebrow">Je regarde · J’écoute · Je classe</p>
+   <h2>À quelle famille appartient cet aliment ?</h2>
+   <p>Retrouve les fruits, les légumes, les féculents et les autres aliments de nos jeux !</p></div>
+   <div class="intro-pictures" aria-hidden="true">
+    <img src="../marche-fruits/assets/pomme.webp" alt="">
+    <img src="../cantine-menus/assets/carottes.webp" alt="">
+    <img src="../atelier-repas/assets/riz.webp" alt="">
+    <img src="../atelier-repas/assets/fromage.webp" alt="">
+   </div>
+  </div>
+  <div class="level-picker" role="group" aria-label="Mon niveau"><span>Je suis en :</span>
+   <button type="button" data-level="cp" aria-pressed="true">CP · Je regarde et j’écoute</button>
+   <button type="button" data-level="ce1" aria-pressed="false">CE1 / CE2 · Je lis aussi</button>
+  </div>
+  <div class="home-choices">
+   <button type="button" class="entry entry-discover" id="start-discover"><span class="entry-icon">📚</span><strong>1. Je découvre</strong><small>Les 7 familles et leurs aliments</small></button>
+   <button type="button" class="entry entry-classify" id="start-classify"><span class="entry-icon">🍎</span><strong>2. Je trouve la famille</strong><small>10 images · Une famille à choisir</small></button>
+   <button type="button" class="entry entry-basket" id="start-basket"><span class="entry-icon">🧺</span><strong>3. Je remplis le panier</strong><small>10 missions · 3 bons aliments à trouver</small></button>
+  </div>
+  <p class="home-note">Dans les jeux : 5 cœurs pour essayer, et 8 bonnes réponses sur 10 pour réussir.</p>
+ </section>
+
+ <section id="discovery" class="screen" hidden>
+  <div class="screen-top"><button type="button" class="quiet" data-home>← Les activités</button><strong>Je découvre les familles</strong><span id="discover-count" class="mini-pill"></span></div>
+  <nav id="family-nav" class="family-nav" aria-label="Choisir une famille d’aliments"></nav>
+  <div class="discovery-content">
+   <div class="family-head"><span id="family-icon" class="family-icon"></span><div><h2 id="family-title"></h2><p id="family-hint"></p></div></div>
+   <p class="discovery-instruction">Clique sur une image pour écouter le nom de l’aliment.</p>
+   <div id="example-grid" class="example-grid"></div>
+  </div>
+  <div class="screen-actions"><button type="button" class="quiet" id="examples-more">Voir d’autres aliments ↻</button><button type="button" class="primary" id="discover-next">Famille suivante →</button><button type="button" class="quiet" id="discover-play">Je joue →</button></div>
+ </section>
+
+ <section id="play" class="screen" hidden>
+  <div class="screen-top play-top">
+   <button type="button" class="quiet" data-home>← Les activités</button>
+   <strong id="game-title"></strong>
+   <span id="game-count" class="mini-pill">1 / 10</span>
+   <span id="hearts" class="hearts" aria-label="5 cœurs"></span>
+  </div>
+  <div class="question-card">
+   <div class="prompt"><h2 id="question"></h2><button id="listen" class="listen" type="button" aria-label="Écouter la consigne">🔊 Écouter</button></div>
+   <p id="question-help" class="question-help"></p>
+   <div id="classify" class="game-body classify-layout" hidden>
+    <div class="focus-image"><img id="food-image" alt=""><strong id="food-name"></strong></div>
+    <div id="answer-grid" class="answer-grid" aria-label="Les familles possibles"></div>
+   </div>
+   <div id="basket" class="game-body basket-layout" hidden>
+    <div class="basket-family"><span id="basket-icon"></span><strong id="basket-title"></strong><small>Il y a 3 bonnes images.</small><p id="basket-count">0 / 3 trouvées</p></div>
+    <div id="basket-grid" class="basket-grid" aria-label="Choisir les aliments"></div>
+   </div>
+  </div>
+  <div class="play-bottom"><p id="feedback" role="status" aria-live="polite">Observe les images puis choisis.</p><button id="next-question" class="primary" type="button" hidden>Question suivante →</button></div>
+ </section>
+
+ <section id="results" class="screen results" hidden>
+  <div class="result-panel"><span id="result-emoji" class="result-emoji">🌟</span><h2 id="result-title"></h2><p id="result-score"></p><p id="result-comment"></p><div class="result-buttons"><button type="button" class="primary" id="replay">Rejouer ↻</button><button type="button" class="quiet" data-home>← Les activités</button></div></div>
+ </section>
+</main>
+<script type="module" src="app.js?v=1"></script>
+</body></html>
