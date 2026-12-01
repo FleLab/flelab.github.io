@@ -16,22 +16,22 @@ aside{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:5px
 #turn{order:-3}#die{order:-2;font-size:36px}#roll{order:-1}
 #msg{min-height:0;margin:0}#players{margin:0}
 }
-</style>
+#card{width:min(580px,94vw)}#prompt{font-size:clamp(23px,3.2vw,34px);line-height:1.75;margin:12px 0 22px}#prompt .subject,#prompt .verb{font-weight:750;border-radius:8px;padding:.08em .24em;box-decoration-break:clone;-webkit-box-decoration-break:clone}#prompt .subject{color:#154f79;background:#e4f2fa}#prompt .verb{color:#59318b;background:#f0e7fa}#hint{margin:6px 0}#answer{font-size:22px}</style>
 <script src="../portal-back.js" defer></script>
 
 <main><header><h1><small>FLE Lab · Jeu de l’oie</small>Avoir, être, aller et faire</h1></header><article><div class="board" id="board" aria-label="Plateau de 30 cases"><svg class="trail" viewBox="0 0 1500 1000" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 135,870 L 255,830 L 360,760 L 465,720 L 585,770 L 690,850 L 810,880 L 930,840 L 1050,800 L 1170,810 L 1290,820 L 1410,750 L 1350,660 L 1230,610 L 1110,570 L 975,620 L 840,640 L 720,580 L 600,530 L 495,550 L 360,590 L 240,520 L 300,430 L 420,370 L 585,400 L 735,340 L 870,260 L 1020,300 L 1200,260 L 1365,180" stroke="#705437" stroke-width="10" /><path d="M 135,870 L 255,830 L 360,760 L 465,720 L 585,770 L 690,850 L 810,880 L 930,840 L 1050,800 L 1170,810 L 1290,820 L 1410,750 L 1350,660 L 1230,610 L 1110,570 L 975,620 L 840,640 L 720,580 L 600,530 L 495,550 L 360,590 L 240,520 L 300,430 L 420,370 L 585,400 L 735,340 L 870,260 L 1020,300 L 1200,260 L 1365,180" stroke="#ffedbc" stroke-width="6" /><path d="M 135,870 L 255,830 L 360,760 L 465,720 L 585,770 L 690,850 L 810,880 L 930,840 L 1050,800 L 1170,810 L 1290,820 L 1410,750 L 1350,660 L 1230,610 L 1110,570 L 975,620 L 840,640 L 720,580 L 600,530 L 495,550 L 360,590 L 240,520 L 300,430 L 420,370 L 585,400 L 735,340 L 870,260 L 1020,300 L 1200,260 L 1365,180" stroke="#9a7645" stroke-width="2" stroke-dasharray="4 8"/></g></svg></div><aside><label>Nombre de pions <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><div id="players"></div><h2 id="turn"></h2><span id="die" aria-hidden="true">⚄</span><button id="roll">Lancer le dé</button><p id="msg" aria-live="polite"></p><small>Crème · Conjugue &nbsp; Vert · Mets à la forme négative</small><details><summary>Règles du jeu</summary><p>Lance le dé. Compte les cases dans l’ordre des numéros, puis glisse ton pion ou touche la case d’arrivée. Réponds à voix haute. Vérifiez ensemble la réponse avant de passer le dé.</p><p>Bonne réponse : le pion reste en place. En cas d’erreur, il revient à sa position avant le lancer. Le premier pion qui atteint la case 30 et réussit son défi gagne. Si le dé dépasse 30, arrête-toi sur 30.</p></details><button id="reset">Nouvelle partie</button></aside></article></main>
-<dialog id="card"><small id="kind"></small><h2 id="heading"></h2><p id="prompt"></p><p id="answer" hidden></p><button id="reveal">Voir une réponse</button> <button id="wrong" hidden>À revoir · revenir</button> <button id="next" class="proceed" hidden>Joueur suivant</button></dialog><script>
+<dialog id="card"><small id="kind"></small><h2 id="heading"></h2><p id="hint" hidden></p><p id="prompt"></p><p id="answer" hidden></p><button id="reveal">Voir une réponse</button> <button id="wrong" hidden>À revoir · revenir</button> <button id="next" class="proceed" hidden>Joueur suivant</button></dialog><script>
 const el=id=>document.getElementById(id);
 const animals=['🐯','🐘','🐒','🦜','🐢','🦋'], labels=['Tigre','Éléphant','Singe','Perroquet','Tortue','Papillon'];
 const verbs=['être','avoir','faire','aller'], subjects=['Je','Tu','Elle','Nous','Vous','Ils'];
 const forms=['suis es est sommes êtes sont','ai as a avons avez ont','fais fais fait faisons faites font','vais vas va allons allez vont'].map(s=>s.split(' '));
 const tails=[['près du pont.','en sécurité au camp.','à l’abri sous un arbre.'],['une gourde.','besoin d’une carte.','soif après la marche.'],['une pause.','un dessin du singe.','attention aux branches.'],['vers la cascade.','au bord de la rivière.','jusqu’au grand arbre.']];
-const verbsDeck=verbs.flatMap((v,i)=>subjects.flatMap((sub,j)=>tails[i].map(tail=>{let subject=i===1&&j===0?'J’':sub+' ';return ['Conjugue « '+v+' » au présent. '+subject+'___ '+tail,subject+forms[i][j]+' '+tail]})));
+const verbsDeck=verbs.flatMap((v,i)=>subjects.flatMap((sub,j)=>tails[i].map(tail=>{let subject=i===1&&j===0?'J’':sub+' ';return [[sub,v,tail],subject+forms[i][j]+' '+tail]})));
 const negativeTails=[tails[0],['de gourde.','besoin d’une carte.','soif après la marche.'],['de pause.','de dessin du singe.','attention aux branches.'],tails[3]];
 const negatives=verbs.flatMap((verb,i)=>subjects.flatMap((sub,j)=>tails[i].map((tail,t)=>{
   const form=forms[i][j];
   const particle=/^[aeiouéê]/.test(form)?'n’':'ne ';
-  return ['Fais une phrase négative au présent avec ne… pas. Indices : '+sub+' / '+verb+' / '+tail,sub+' '+particle+form+' pas '+negativeTails[i][t]];
+  return [[sub,verb,tail],sub+' '+particle+form+' pas '+negativeTails[i][t]];
 })));
 function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let previous,positions,turn,target,finished,stacks,seen,draws,drag;
@@ -47,7 +47,18 @@ function drawCard(n){
   const card=index>=0?stacks[k].splice(index,1)[0]:shuffle(bank.filter(card=>!history.has(card)))[0];
   history.add(card);seen.set(n,history);return card;
 }
-function move(n){if(target===null||finished)return;if(n!==target){el('msg').textContent='Compte encore depuis la case '+positions[turn]+' : avance de '+el('die').dataset.value+' case(s).';return}previous=positions[turn];positions[turn]=n;target=null;paint();const k=n%2;const [prompt,answer]=drawCard(n);el('kind').textContent='Case '+n+' · '+labels[turn];el('heading').textContent=k?'À la forme négative !':'À toi de conjuguer !';el('prompt').textContent=prompt;el('answer').textContent=answer;el('answer').hidden=true;el('reveal').hidden=false;el('next').hidden=true;el('wrong').hidden=true;el('next').textContent='Réponse correcte';el('card').showModal()}
+function showPhrase([subject,verb,...rest]){
+  const node=el('prompt');
+  node.replaceChildren();
+  for(const [word,style] of [[subject,'subject'],[verb,'verb'],[rest.join(' '),'complement']]){
+    if(!word)continue;
+    const span=document.createElement('span');
+    span.className=style;
+    span.textContent=word;
+    node.append(span,document.createTextNode(' '));
+  }
+}
+function move(n){if(target===null||finished)return;if(n!==target){el('msg').textContent='Compte encore depuis la case '+positions[turn]+' : avance de '+el('die').dataset.value+' case(s).';return}previous=positions[turn];positions[turn]=n;target=null;paint();const k=n%2;const [prompt,answer]=drawCard(n);el('kind').textContent='Case '+n+' · '+labels[turn];el('heading').textContent=k?'Phrase négative':'Phrase affirmative';el('hint').hidden=true;showPhrase(prompt);el('answer').textContent=answer;el('answer').hidden=true;el('reveal').hidden=false;el('next').hidden=true;el('wrong').hidden=true;el('next').textContent='Réponse correcte';el('card').showModal()}
 el('roll').onclick=()=>{if(target!==null||finished)return;const d=1+Math.floor(Math.random()*6);el('die').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][d-1];el('die').dataset.value=d;target=Math.min(30,positions[turn]+d);el('roll').disabled=true;el('msg').textContent='Dé : '+d+'. Déplace ton pion de '+d+' case(s), ou arrête-toi sur 30.'};
 el('card').oncancel=e=>e.preventDefault();el('reveal').onclick=()=>{el('answer').hidden=false;el('reveal').hidden=true;el('wrong').hidden=false;el('next').hidden=false;el('next').focus()};function resolveTurn(correct){const player=labels[turn];el('card').close();if(!correct)positions[turn]=previous;finished=correct&&positions[turn]===30;if(!finished)turn=(turn+1)%positions.length;paint();el('roll').disabled=finished;el('msg').textContent=finished?'La traversée est terminée !':(correct?player+' garde sa nouvelle place.':player+' revient à la case '+previous+'.')+' Lance le dé.'}
 el('next').onclick=()=>resolveTurn(true);el('wrong').onclick=()=>resolveTurn(false);
