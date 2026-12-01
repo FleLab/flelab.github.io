@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffaf5">
   <title>Les nationalités · FLE Lab</title>
-  <link rel="stylesheet" href="../les-drapeaux/style.css?v=5">
-  <link rel="stylesheet" href="./style.css?v=1">
-  <script defer src="../les-drapeaux/pays.js?v=3"></script>
-  <script defer src="./app.js?v=3"></script>
+  <link rel="stylesheet" href="../les-drapeaux/style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script defer src="../les-drapeaux/pays.js?v=4"></script>
+  <script defer src="./app.js?v=4"></script>
   <script defer src="../fullscreen.js?v=1"></script>
 </head>
 <body>
@@ -23,11 +23,14 @@
     <h1>Les nationalités</h1>
     <div id="activity" hidden>
       <nav class="activity-tabs" aria-label="Activités">
+        <button id="decouvrir" type="button" aria-pressed="true">Découvrir</button>
+        <button id="jouer" type="button" aria-pressed="false">Jouer</button>
+        <a id="to-flags" class="nav-link">← Les pays</a>
+      </nav>
+      <div id="number-tabs" class="activity-tabs number-tabs" role="group" aria-label="Nombre">
         <button id="singulier" type="button" aria-pressed="true">Singulier</button>
         <button id="pluriel" type="button" aria-pressed="false">Pluriel</button>
-        <button id="jouer" type="button" aria-pressed="false">Jouer</button>
-        <a id="to-flags" class="nav-link">← Pays et drapeaux</a>
-      </nav>
+      </div>
 
       <section id="nationality" aria-labelledby="country">
         <div class="nationality-heading">
@@ -37,11 +40,22 @@
             <span id="quiz-lives" class="quiz-lives" role="img" hidden></span>
           </div>
         </div>
-        <div id="stage" class="nationality-stage">
-          <img id="country-flag" class="stage-flag" alt="" width="640" height="480">
-          <div id="characters" class="characters"></div>
+        <div class="nationality-scene">
+          <div class="scene-main">
+            <div id="stage" class="nationality-stage">
+              <img id="country-flag" class="stage-flag" alt="" width="640" height="480">
+              <div id="characters" class="characters"></div>
+            </div>
+            <div id="sentences" class="sentences"></div>
+          </div>
+          <figure id="country-map" class="world-map" aria-label="Carte du monde">
+            <div class="map-surface">
+              <img src="../les-drapeaux/planisphere.svg" alt="" width="720" height="300">
+              <span class="map-point" aria-hidden="true"></span>
+            </div>
+            <figcaption></figcaption>
+          </figure>
         </div>
-        <div id="sentences" class="sentences"></div>
         <p id="listen-instruction" class="instruction">Touche une phrase pour l’écouter.</p>
 
         <div id="country-navigation" class="nationality-navigation">

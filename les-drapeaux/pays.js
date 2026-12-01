@@ -37,6 +37,26 @@
   const pronunciationFor = ([, name, pronunciation = name]) => pronunciation;
   const flagPath = ([code]) => '../les-drapeaux/drapeaux/' + code + '.svg';
   const speaker = () => byId('speaker').content.cloneNode(true);
+  // Approximate country locations as [latitude, longitude], not capital cities.
+  const locations = {
+    fr: [46.6, 2.6], it: [42.7, 12.5], es: [40.3, -3.7], 'gb-eng': [52.5, -1.4],
+    pt: [39.6, -8.0], be: [50.7, 4.6], de: [51.1, 10.4],
+    my: [4.1, 102], th: [15.5, 101], kh: [12.7, 104.9], vn: [16.0, 107.9],
+    id: [-2.1, 115], ph: [12.5, 122.3],
+    cn: [35.9, 104.2], in: [22.5, 79.1], pk: [30.4, 69.3], kr: [36.4, 127.9], jp: [36.7, 138.2],
+    ru: [61.5, 95.0], au: [-25.3, 134.8], nz: [-41.4, 173.3], us: [39.8, -98.6],
+    mx: [23.6, -102.5], br: [-10.8, -53], ar: [-36, -64], co: [4.8, -73.8],
+    ma: [32.0, -6.4], dz: [28.1, 2.6], tr: [39.2, 35.1], tn: [34, 9.4],
+    sn: [14.5, -14.5], tg: [8.6, 0.9], cm: [5.7, 12.6],
+  };
+
+  function locateCountry(map, country) {
+    const [latitude, longitude] = locations[country[0]];
+    const point = map.querySelector('.map-point');
+    point.style.left = ((longitude + 180) / 360 * 100) + '%';
+    point.style.top = ((85 - latitude) / 150 * 100) + '%';
+    map.querySelector('figcaption').textContent = labelFor(country);
+  }
 
   function shuffled(items) {
     const result = [...items];
@@ -120,6 +140,6 @@
 
   window.FLECountries = {
     packs, defaultSeries, countries, labelFor, pronunciationFor, flagPath, speaker,
-    shuffled, drawCountries, activityLink, createQuizLives, speak,
+    shuffled, drawCountries, activityLink, createQuizLives, locateCountry, speak,
   };
 })();

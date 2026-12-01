@@ -83,6 +83,47 @@ h1 {
 }
 .activity-tabs button[aria-pressed="true"] { background: #6048a9; color: white; }
 .activity-tabs .nav-link { min-height: 42px; }
+.discovery-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 27%);
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 16px);
+}
+.discovery-content .flags { width: 100%; }
+.world-map {
+  min-width: 0;
+  margin: 0;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fffdf8;
+  color: var(--violet);
+  text-align: center;
+  font-weight: 750;
+}
+.map-surface { position: relative; overflow: hidden; border-radius: 8px; }
+.map-surface img { display: block; width: 100%; height: auto; }
+.map-point {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: #b62c54;
+  box-shadow: 0 0 0 1px #8d2747;
+  transform: translate(-50%, -50%);
+}
+.world-map figcaption { margin-top: 5px; }
+.map-trigger {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+.map-trigger:hover { outline: 2px solid #aa98df; }
 .discovery-navigation {
   display: flex;
   justify-content: center;
@@ -264,9 +305,11 @@ legend { padding: 0 5px; font-weight: 750; }
 #student-link { min-width: 0; width: 100%; padding: 8px; }
 
 @media (max-width: 600px) {
+  .discovery-content { grid-template-columns: minmax(0, 1fr); }
+  .world-map { width: min(100%, 230px); justify-self: center; }
   .flags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .flag { max-height: clamp(62px, calc((100dvh - 385px) / 3), 155px); }
-  .has-pages .flag { max-height: clamp(52px, calc((100dvh - 445px) / 3), 155px); }
+  .flag { max-height: clamp(55px, calc((100dvh - 485px) / 3), 155px); }
+  .has-pages .flag { max-height: clamp(50px, calc((100dvh - 545px) / 3), 155px); }
   .quiz-option { grid-template-columns: 1fr; }
   .quiz-option .country-name { min-height: 52px; font-size: .86rem; }
   #packs { grid-template-columns: 1fr; }

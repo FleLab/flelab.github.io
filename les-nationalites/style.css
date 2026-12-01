@@ -1,4 +1,12 @@
 #activity { max-width: 790px; margin: auto; }
+.number-tabs { margin-top: -5px; }
+.number-tabs button { min-height: 35px; font-size: .9rem; }
+.nationality-scene:has(.world-map:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(155px, 27%);
+  align-items: center;
+  gap: 10px;
+}
 .nationality-heading {
   display: flex;
   align-items: center;
@@ -62,3 +70,6 @@
 .nationality-choices button { min-height: 44px; }
 #quiz-controls .instruction { margin-top: 8px; }
 #quiz-controls .quiz-feedback { margin-top: 5px; }
+@media (max-width: 600px) {
+  .nationality-scene:has(.world-map:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+}

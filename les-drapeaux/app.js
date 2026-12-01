@@ -3,7 +3,7 @@
 
   const {
     packs, defaultSeries, countries, labelFor, pronunciationFor, flagPath, speaker,
-    shuffled, drawCountries, activityLink, createQuizLives, speak,
+    shuffled, drawCountries, activityLink, createQuizLives, locateCountry, speak,
   } = window.FLECountries;
   const byId = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -14,23 +14,32 @@
     const pageSize = 6;
     const pageCount = Math.ceil(series.length / pageSize);
     const flags = byId('flags');
+    const map = byId('country-map');
     const previous = byId('previous-flags');
     const next = byId('next-flags');
     let page = 0;
 
     function showPage() {
       flags.replaceChildren();
-      for (const country of series.slice(page * pageSize, (page + 1) * pageSize)) {
+      const visible = series.slice(page * pageSize, (page + 1) * pageSize);
+      for (const country of visible) {
         const card = template.content.cloneNode(true);
         card.querySelector('img').src = flagPath(country);
-        const button = card.querySelector('button');
+        const button = card.querySelector('.country-name');
         const label = labelFor(country);
+        const trigger = card.querySelector('.map-trigger');
+        trigger.setAttribute('aria-label', 'Situer « ' + label + ' »');
+        trigger.addEventListener('click', () => locateCountry(map, country));
         button.querySelector('span').textContent = label;
         button.prepend(speaker());
         button.setAttribute('aria-label', 'Écouter « ' + label + ' »');
-        button.addEventListener('click', () => speak(pronunciationFor(country)));
+        button.addEventListener('click', () => {
+          locateCountry(map, country);
+          speak(pronunciationFor(country));
+        });
         flags.append(card);
       }
+      locateCountry(map, visible[0]);
       byId('flag-page').textContent = (page + 1) + ' / ' + pageCount;
       previous.disabled = page === 0;
       next.disabled = page === pageCount - 1;

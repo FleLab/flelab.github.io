@@ -3,7 +3,7 @@
 
   const {
     defaultSeries, countries, labelFor, flagPath, speaker, shuffled, drawCountries,
-    activityLink, createQuizLives, speak,
+    activityLink, createQuizLives, locateCountry, speak,
   } = window.FLECountries;
   const forms = {
     fr: ['français', 'française'], it: ['italien', 'italienne'], es: ['espagnol', 'espagnole'],
@@ -43,6 +43,7 @@
   byId('to-flags').href = activityLink('les-drapeaux', series, params.get('etape'));
   const modes = ['singulier', 'pluriel', 'jouer'];
   let mode = params.get('etape') === 'pluriel' ? 'pluriel' : 'singulier';
+  let discoveryMode = mode;
   let countryIndex = 0;
   let quiz = null;
   const livesCounter = byId('quiz-lives');
@@ -102,6 +103,7 @@
   function renderDiscovery() {
     const country = series[countryIndex];
     showCard(country, mode === 'singulier' ? [0, 1] : [2, 3], adjectivesFor(country), false);
+    locateCountry(byId('country-map'), country);
     byId('progress').textContent = (countryIndex + 1) + ' / ' + series.length;
     byId('previous-country').disabled = countryIndex === 0;
     byId('next-country').disabled = countryIndex === series.length - 1;
@@ -170,9 +172,13 @@
     if (mode === 'jouer' && nextMode === 'jouer' && quiz) return;
     mode = nextMode;
     const isQuiz = mode === 'jouer';
+    if (!isQuiz) discoveryMode = mode;
     window.speechSynthesis?.cancel();
     byId('audio-status').textContent = '';
     for (const id of modes) byId(id).setAttribute('aria-pressed', String(id === mode));
+    byId('decouvrir').setAttribute('aria-pressed', String(!isQuiz));
+    byId('number-tabs').hidden = isQuiz;
+    byId('country-map').hidden = isQuiz;
     byId('listen-instruction').hidden = isQuiz;
     byId('country-navigation').hidden = isQuiz;
     byId('quiz-controls').hidden = !isQuiz;
@@ -184,6 +190,7 @@
   }
 
   for (const id of modes) byId(id).addEventListener('click', () => openMode(id));
+  byId('decouvrir').addEventListener('click', () => openMode(discoveryMode));
   for (const [id, direction] of [['previous-country', -1], ['next-country', 1]]) {
     byId(id).addEventListener('click', () => {
       countryIndex += direction;
