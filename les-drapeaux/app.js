@@ -8,7 +8,7 @@
     ],
     [
       ['my', 'la Malaisie'], ['th', 'la Thaïlande'], ['kh', 'le Cambodge'],
-      ['vn', 'le Viet-Nam', 'le Vietnam'],
+      ['vn', 'le Viet-Nam', 'le Vietnam'], ['id', 'l’Indonésie'], ['ph', 'les Philippines'],
     ],
     [
       ['cn', 'la Chine'], ['in', 'l’Inde'], ['pk', 'le Pakistan'],
