@@ -14,7 +14,7 @@
 </style></head><body><main>
 <header class="topline"><div class="brand"><span class="brandmark" aria-hidden="true">★</span> Mon espace jeux</div><a class="folder-back" href="../">← Tous les jeux</a></header>
 <section class="hero"><div class="hero-text"><span class="eyebrow">LES JEUX DE FRANÇAIS</span><h1>Les vêtements</h1><p>Choisis une activité pour décrire les tenues et jouer avec les vêtements.</p></div><div class="hero-deco" aria-hidden="true">👕</div></section>
-<div class="sectionhead"><div><h2>Les deux activités</h2><p>Habille les personnages ou retrouve leur tenue.</p></div><span class="counter">2 activités</span></div><div class="grid" id="games" aria-label="Les deux activités sur les vêtements"></div>
+<div class="sectionhead"><div><h2>Les deux activités</h2><p>Habille les personnages ou retrouve leur tenue.</p></div><span class="counter">2 activités</span></div><div class="grid" data-fle-miniatures id="games" aria-label="Les deux activités sur les vêtements"></div>
 </main><div class="player" id="player" aria-label="Jeu en cours"><div class="playerbar"><button class="back" id="back" type="button">← Les vêtements</button><span class="playertitle" id="playertitle"></span><a class="extern" id="extern" href="#" target="_blank" rel="noopener">Ouvrir ↗</a></div><iframe id="frame" title="Jeu interactif" allow="fullscreen"></iframe></div><script>const JEUX = [
   {
     "titre": "L’atelier des vêtements",
@@ -64,4 +64,4 @@ window.addEventListener('popstate',closeGame);
     }
 
 JEUX.forEach(createCard);
-</script><script src="../fullscreen.js?v=1" defer></script></body></html>
+</script><script src="../fullscreen.js?v=1" defer></script><script src="../miniatures/catalogue.js?v=1" defer></script></body></html>
