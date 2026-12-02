@@ -3,51 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#6b54bc">
+  <meta name="theme-color" content="#102b4e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Jeux de français">
-  <meta name="description" content="Tous mes jeux de français réunis au même endroit.">
+  <meta name="apple-mobile-web-app-title" content="FLE Lab">
+  <meta name="description" content="Ressources et jeux de français.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-180.png">
-  <title>Mes jeux de français</title>
+  <title>FLE Lab · Ressources et jeux de français</title>
   <style>
-    :root{color-scheme:light;--ink:#302b49;--muted:#6f6a85;--purple:#6851ae;--purple-dark:#523c99;--cream:#fffaf5;--shadow:0 13px 40px rgba(65,45,108,.10)}
-    *{box-sizing:border-box}html{min-height:100%;background:#fffaf5}body{margin:0;color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 0%,#fff0f4 0%,transparent 40%),radial-gradient(ellipse at 95% 3%,#eee9ff 0%,transparent 44%),#fffaf5;min-height:100dvh}
+    :root{color-scheme:light;--ink:#102b4e;--muted:#4e6073;--blue:#153e68;--blue-dark:#102b4e;--cream:#f8f3e9;--shadow:0 13px 40px rgba(16,43,78,.10)}
+    *{box-sizing:border-box}html{min-height:100%;background:#f8f3e9}body{margin:0;color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--cream);min-height:100dvh}
     a{color:inherit}button{font:inherit}main{max-width:1100px;margin:auto;padding:clamp(18px,4vw,46px) clamp(17px,4vw,38px) 64px}
-    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;color:#4d3b93;font-size:19px}.brandmark{height:49px;width:49px;display:grid;place-items:center;border-radius:17px;background:#6951b3;box-shadow:0 6px 14px #49368d30;color:white;font-size:25px;transform:rotate(-5deg)}.topnote{font-size:13px;color:#7e7591;background:#ffffffad;border:1px solid #e9e0f2;padding:9px 13px;border-radius:99px}
-    .hero{position:relative;background:linear-gradient(125deg,#7660ca,#5941ab);border-radius:32px;padding:clamp(27px,5vw,52px);color:#fff;box-shadow:0 18px 36px #6c4bad2a;overflow:hidden;min-height:224px;display:flex;align-items:center}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:240px;height:240px;border:35px solid #ffffff13;right:-95px;top:-120px}.hero:after{width:130px;height:130px;background:#ffffff12;right:105px;bottom:-95px}.hero-text{position:relative;z-index:1;max-width:690px}.hero .eyebrow{display:inline-block;border-radius:999px;padding:7px 13px;background:#ffffff2b;font-size:13px;font-weight:750;letter-spacing:.035em}.hero h1{font-size:clamp(32px,5.3vw,57px);line-height:1.06;letter-spacing:-.045em;margin:17px 0 15px}.hero p{font-size:clamp(16px,2.2vw,19px);line-height:1.5;margin:0;opacity:.94}.hero-deco{position:absolute;right:clamp(22px,5vw,72px);top:50%;transform:translateY(-50%) rotate(10deg);font-size:clamp(75px,11vw,155px);filter:drop-shadow(0 10px 5px #2b206344);user-select:none}
-    .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:34px 0 17px}.sectionhead h2{margin:0;font-size:clamp(23px,3.3vw,31px);letter-spacing:-.025em}.sectionhead p{margin:6px 0 0;color:var(--muted);font-size:15px}.counter{font-size:14px;color:#5942a3;font-weight:760;background:#eee9fc;border:1px solid #e2d7fb;padding:8px 13px;border-radius:999px;white-space:nowrap}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.game{position:relative;display:flex;flex-direction:column;min-width:0;border:2px solid transparent;border-radius:27px;padding:15px;background:white;text-decoration:none;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,box-shadow .18s}.game:hover{transform:translateY(-4px);border-color:#d5c9f5;box-shadow:0 17px 42px #503a8530}.game:focus-visible{outline:4px solid #ffba61;outline-offset:3px}.art{height:clamp(168px,23vw,238px);border-radius:19px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.art.corp{background:linear-gradient(120deg,#dfd6ff,#f4eafd)}.art.vest{background:linear-gradient(120deg,#d0efff,#eaf9e9)}.art .character{font-size:clamp(86px,15vw,148px);line-height:1;filter:drop-shadow(0 9px 3px #594ba21f);position:relative;z-index:1}.art:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:16px solid #ffffff90;right:-55px;top:-110px}.art:after{content:"";position:absolute;width:115px;height:115px;background:#ffffff86;border-radius:50%;left:-30px;bottom:-65px}.art .bubble{position:absolute;z-index:2;background:white;padding:9px 13px;border-radius:14px;box-shadow:0 4px 14px #48317619;font-size:clamp(12px,1.5vw,16px);font-weight:850}.art .bubble.one{left:7%;top:14%;transform:rotate(-9deg)}.art .bubble.two{right:8%;bottom:10%;transform:rotate(8deg)}
-    .details{padding:18px 9px 7px;display:flex;align-items:center;gap:10px}.details-content{flex:1;min-width:0}.tag{display:inline-block;color:#6a53a8;background:#f1ecff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;margin-bottom:10px}.game h3{font-size:clamp(21px,2.8vw,27px);letter-spacing:-.022em;margin:0 0 8px}.game p{font-size:15px;color:var(--muted);margin:0;line-height:1.5}.arrow{display:grid;place-items:center;flex:0 0 45px;width:45px;height:45px;border-radius:50%;color:white;background:var(--purple);font-size:26px;font-weight:600}.game:hover .arrow{background:var(--purple-dark)}
-    .levels{display:flex;gap:12px;flex-wrap:wrap;margin:23px 0 8px}.level{border:2px solid #e3dbf4;background:white;color:#523c99;padding:15px 21px;border-radius:18px;font-size:17px;font-weight:850;cursor:pointer;min-height:54px;flex:1;min-width:150px}.level[aria-pressed="true"]{background:#6851ae;border-color:#6851ae;color:#fff;box-shadow:0 6px 18px #6851ae30}.level:focus-visible{outline:4px solid #ffba61;outline-offset:3px}.empty{padding:32px 20px;border-radius:22px;border:2px dashed #d9ceee;background:#fff9;text-align:center;color:#635b7c;font-size:17px}.footer{margin:35px 0 0;padding:20px 24px;background:#ffffffb8;border:1px dashed #d8cdeb;border-radius:20px;display:flex;align-items:center;gap:13px;color:#655e76;font-size:14px;line-height:1.5}.footer .spark{font-size:26px}.footer strong{color:#44396f}
-    .player{position:fixed;inset:0;background:#fff;z-index:100;display:none;flex-direction:column;height:100dvh}.player.open{display:flex}.playerbar{height:60px;flex:0 0 60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));background:#f6f1ff;border-bottom:1px solid #e5daf8}.back{font-weight:800;background:#6851ae;color:white;border:0;border-radius:13px;padding:10px 15px;cursor:pointer;white-space:nowrap}.playertitle{font-weight:800;font-size:clamp(13px,2.4vw,18px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.extern{font-size:13px;font-weight:750;color:#523c99;white-space:nowrap}.player iframe{display:block;width:100%;flex:1;min-height:0;border:0;background:#fff}
-    @media(max-width:620px){.topnote{display:none}.hero{min-height:212px}.hero-deco{font-size:88px;right:-10px;top:35%;opacity:.30}.hero-text{max-width:100%}.hero h1{max-width:330px}.hero p{max-width:310px}.grid{grid-template-columns:1fr;gap:16px}.art{height:190px}.art .character{font-size:130px}.sectionhead{align-items:center}.counter{font-size:12px}.footer{align-items:flex-start}}
+    .hero{position:relative}
+    .hero-banner{display:block;width:100%;height:auto}
+    .hero-logo-crop,.hero-children-crop{display:none}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    .hero-subtitle{margin:0;color:white;font-size:clamp(15px,4.15vw,19px);font-weight:750}
+    .hero-logo-crop,.hero-children-crop{position:relative;overflow:hidden}
+    .hero-logo-crop{width:min(82%,255px);aspect-ratio:550/130;mix-blend-mode:lighten}
+    .hero-logo-crop img,.hero-children-crop img{position:absolute;height:auto;max-width:none}
+    .hero-logo-crop img{width:261.82%;left:-13.09%;top:-70%}
+    .hero-children-crop{width:100%;aspect-ratio:750/309;mask-image:linear-gradient(transparent,#000 13%)}
+    .hero-children-crop img{width:192%;left:-88%;top:-8.74%}
+    .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 16px}.sectionhead h2{margin:0;font-size:clamp(23px,3.3vw,31px);letter-spacing:-.025em}.counter{font-size:14px;color:#1c4878;font-weight:760;background:#edf4fb;border:1px solid #cad9e9;padding:8px 13px;border-radius:999px;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.game{position:relative;display:flex;flex-direction:column;min-width:0;border:2px solid transparent;border-radius:27px;padding:15px;background:white;text-decoration:none;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,box-shadow .18s}.game:hover{transform:translateY(-4px);border-color:#c4d5e7;box-shadow:0 17px 42px #102b4e24}.game:focus-visible{outline:4px solid #ffba61;outline-offset:3px}.art{height:clamp(168px,23vw,238px);border-radius:19px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.art.corp{background:linear-gradient(120deg,#dcebf8,#f0f7fc)}.art.vest{background:linear-gradient(120deg,#d0efff,#eaf9e9)}.art .character{font-size:clamp(86px,15vw,148px);line-height:1;filter:drop-shadow(0 9px 3px #102b4e1f);position:relative;z-index:1}.art:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:16px solid #ffffff90;right:-55px;top:-110px}.art:after{content:"";position:absolute;width:115px;height:115px;background:#ffffff86;border-radius:50%;left:-30px;bottom:-65px}.art .bubble{position:absolute;z-index:2;background:white;padding:9px 13px;border-radius:14px;box-shadow:0 4px 14px #102b4e19;font-size:clamp(12px,1.5vw,16px);font-weight:850}.art .bubble.one{left:7%;top:14%;transform:rotate(-9deg)}.art .bubble.two{right:8%;bottom:10%;transform:rotate(8deg)}
+    .details{padding:18px 9px 7px;display:flex;align-items:center;gap:10px}.details-content{flex:1;min-width:0}.tag{display:inline-block;color:#234c75;background:#edf4fb;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;margin-bottom:10px}.game h3{font-size:clamp(21px,2.8vw,27px);letter-spacing:-.022em;margin:0 0 8px}.game p{font-size:15px;color:var(--muted);margin:0;line-height:1.5}.arrow{display:grid;place-items:center;flex:0 0 45px;width:45px;height:45px;border-radius:50%;color:white;background:var(--blue);font-size:26px;font-weight:600}.game:hover .arrow{background:var(--blue-dark)}
+    .levels{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px}.level{border:2px solid #9cb5ce;background:white;color:#102b4e;padding:15px 21px;border-radius:18px;font-size:17px;font-weight:850;cursor:pointer;min-height:54px;flex:1;min-width:150px}.level[aria-pressed="true"]{background:#153e68;border-color:#153e68;color:#fff;box-shadow:0 6px 18px #153e6830}.level:focus-visible{outline:4px solid #ffba61;outline-offset:3px}.empty{padding:32px 20px;border-radius:22px;border:2px dashed #bdcee0;background:#fff9;text-align:center;color:#4e6073;font-size:17px}
+    .player{position:fixed;inset:0;background:#fff;z-index:100;display:none;flex-direction:column;height:100dvh}.player.open{display:flex}.playerbar{height:60px;flex:0 0 60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));background:#edf4fb;border-bottom:1px solid #cedcea}.back{font-weight:800;background:#153e68;color:white;border:0;border-radius:13px;padding:10px 15px;cursor:pointer;white-space:nowrap}.playertitle{font-weight:800;font-size:clamp(13px,2.4vw,18px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.extern{font-size:13px;font-weight:750;color:#102b4e;white-space:nowrap}.player iframe{display:block;width:100%;flex:1;min-height:0;border:0;background:#fff}
+    @media(max-width:620px){
+      .grid{grid-template-columns:1fr;gap:16px}.art{height:190px}.art .character{font-size:130px}
+      .sectionhead{align-items:center}.counter{font-size:12px}
+      .levels{gap:6px;flex-wrap:nowrap}.level{min-width:0;min-height:44px;padding:10px 3px;border-radius:12px;font-size:clamp(12px,3.5vw,17px)}
+    }
+    @media(max-width:500px){
+      .hero{border-radius:24px;background:#102f53;overflow:hidden}
+      .hero-banner{display:none}
+      .hero-logo-crop,.hero-children-crop{display:block}
+      .hero-logo-crop{margin:18px auto 4px}
+      .hero-subtitle.visually-hidden{position:static;width:auto;height:auto;margin:0 8px;clip-path:none;text-align:center;white-space:normal}
+      .hero-children-crop{margin-top:6px}
+    }
     @media(prefers-reduced-motion:reduce){.game{transition:none}}
   </style>
 </head>
 <body>
   <main>
-    <header class="topline">
-      <div class="brand"><span class="brandmark" aria-hidden="true">★</span> Mon espace jeux</div>
-      <div class="topnote">🎒 Apprendre en s’amusant</div>
+    <header class="hero">
+      <h1 class="visually-hidden">FLE Lab</h1>
+      <img class="hero-banner" src="./fle-lab-bandeau.jpg" width="1440" height="336" alt="" fetchpriority="high">
+      <span class="hero-logo-crop"><img src="./fle-lab-bandeau.jpg" width="1440" height="336" alt=""></span>
+      <p class="visually-hidden hero-subtitle">Ressources et jeux de français</p>
+      <span class="hero-children-crop"><img src="./fle-lab-bandeau.jpg" width="1440" height="336" alt=""></span>
     </header>
-    <section class="hero" aria-labelledby="welcome">
-      <div class="hero-text"><span class="eyebrow">BIENVENUE ! 👋</span><h1 id="welcome">Mes jeux de français</h1><p>Choisis un jeu, observe bien les images et amuse-toi avec les mots !</p></div>
-      <div class="hero-deco" aria-hidden="true">🎲</div>
-    </section>
-    <div class="sectionhead"><div><h2>Jeux</h2><p>Choisis ton niveau, puis un jeu ou un dossier.</p></div><div class="counter" id="counter">17 jeux</div></div>
     <nav class="levels" aria-label="Niveaux des jeux">
-      <button class="level" type="button" data-level="Débutant" aria-pressed="true">🌱 Débutant</button>
-      <button class="level" type="button" data-level="Intermédiaire" aria-pressed="false">🌟 Intermédiaire</button>
-      <button class="level" type="button" data-level="Avancé" aria-pressed="false">🚀 Avancé</button>
+      <button class="level" type="button" data-level="Débutant" aria-pressed="true">Débutant</button>
+      <button class="level" type="button" data-level="Intermédiaire" aria-pressed="false">Intermédiaire</button>
+      <button class="level" type="button" data-level="Avancé" aria-pressed="false">Avancé</button>
     </nav>
-    <section aria-live="polite"><div class="sectionhead"><div><h2 id="level-title">Débutant</h2><p id="level-description">Les jeux pour commencer.</p></div></div>
+    <section aria-live="polite">
+      <div class="sectionhead"><h2 id="level-title">Débutant</h2><div class="counter" id="counter"></div></div>
       <div class="grid" data-fle-miniatures id="games" aria-label="Liste des jeux"></div>
       <div class="empty" id="empty" hidden>De nouveaux jeux arriveront bientôt dans ce niveau !</div>
     </section>
-    <aside class="footer"><span class="spark" aria-hidden="true">✨</span><span><strong>De nouveaux jeux arriveront ici !</strong> Tu retrouveras toutes les activités au même endroit.</span></aside>
   </main>
   <div class="player" id="player" aria-label="Jeu en cours">
     <div class="playerbar"><button class="back" id="back" type="button">← Accueil</button><span class="playertitle" id="playertitle"></span><a class="extern" id="extern" href="#" target="_blank" rel="noopener">Ouvrir ↗</a></div>
@@ -216,12 +235,10 @@
     const counter = document.getElementById('counter');
     const empty = document.getElementById('empty');
     const title = document.getElementById('level-title');
-    const description = document.getElementById('level-description');
     const levels = Array.from(document.querySelectorAll('.level'));
     function showLevel(level) {
       const selected = JEUX.filter(jeu => jeu.niveau === level);
       title.textContent = level;
-      description.textContent = level === 'Débutant' ? 'Les jeux pour commencer.' : level === 'Intermédiaire' ? 'Les jeux pour approfondir.' : 'De nouvelles activités seront ajoutées ici.';
       const total = selected.reduce((sum, jeu) => sum + (jeu.nbJeux || 1), 0);
       counter.textContent = total + ' jeu' + (total > 1 ? 'x' : '');
       levels.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.level === level)));
