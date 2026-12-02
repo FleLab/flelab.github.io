@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffaf5">
   <title>Les pays · FLE Lab</title>
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
   <script defer src="./pays.js?v=5"></script>
-  <script defer src="./app.js?v=7"></script>
+  <script defer src="./app.js?v=8"></script>
   <script defer src="../fullscreen.js?v=1"></script>
 </head>
 <body>
@@ -28,22 +28,20 @@
       </nav>
 
     <section id="discovery" aria-labelledby="title" hidden>
-      <div class="discovery-content">
-        <ul id="flags" class="flags"></ul>
-        <figure id="country-map" class="world-map" aria-label="Carte du monde">
-          <div class="map-surface">
-            <img src="./planisphere.svg" alt="" width="720" height="300">
-            <span class="map-point" aria-hidden="true"></span>
-          </div>
-          <figcaption aria-live="polite"></figcaption>
-        </figure>
-      </div>
-      <p class="instruction">Touche un drapeau pour le situer ou son nom pour l’écouter.</p>
+      <ul id="flags" class="flags"></ul>
+      <p class="instruction">Touche un pays pour l’écouter et le situer sur la carte.</p>
       <div id="discovery-navigation" class="discovery-navigation" hidden>
         <button id="previous-flags" class="pack-button" type="button">← Précédent</button>
         <span id="flag-page" role="status"></span>
         <button id="next-flags" class="pack-button" type="button">Suivant →</button>
       </div>
+      <figure id="country-map" class="world-map discovery-map" aria-label="Carte du monde" hidden>
+        <div class="map-surface">
+          <img src="./planisphere.svg" alt="" width="720" height="300">
+          <span class="map-point" aria-hidden="true"></span>
+        </div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
     </section>
     <section id="quiz" aria-labelledby="quiz-title" hidden>
       <div class="quiz-heading">
@@ -103,10 +101,8 @@
 
     <template id="flag-card">
       <li class="flag-card">
-        <button type="button" class="map-trigger" aria-controls="country-map">
-          <img class="flag" alt="" width="640" height="480">
-        </button>
-        <button type="button" class="country-name">
+        <button type="button" class="country-name" aria-controls="country-map" aria-pressed="false">
+          <img class="flag" alt="" width="44" height="33">
           <span></span>
         </button>
       </li>

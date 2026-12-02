@@ -18,28 +18,30 @@
     const previous = byId('previous-flags');
     const next = byId('next-flags');
     let page = 0;
+    let selectedButton = null;
 
     function showPage() {
       flags.replaceChildren();
+      map.hidden = true;
+      selectedButton = null;
       const visible = series.slice(page * pageSize, (page + 1) * pageSize);
       for (const country of visible) {
         const card = template.content.cloneNode(true);
         card.querySelector('img').src = flagPath(country);
         const button = card.querySelector('.country-name');
         const label = labelFor(country);
-        const trigger = card.querySelector('.map-trigger');
-        trigger.setAttribute('aria-label', 'Situer « ' + label + ' »');
-        trigger.addEventListener('click', () => locateCountry(map, country));
         button.querySelector('span').textContent = label;
-        button.prepend(speaker());
-        button.setAttribute('aria-label', 'Écouter « ' + label + ' »');
+        button.append(speaker());
         button.addEventListener('click', () => {
+          selectedButton?.setAttribute('aria-pressed', 'false');
+          selectedButton = button;
+          button.setAttribute('aria-pressed', 'true');
+          map.hidden = false;
           locateCountry(map, country);
           speak(pronunciationFor(country));
         });
         flags.append(card);
       }
-      locateCountry(map, visible[0]);
       byId('flag-page').textContent = (page + 1) + ' / ' + pageCount;
       previous.disabled = page === 0;
       next.disabled = page === pageCount - 1;
@@ -54,7 +56,6 @@
       });
     }
     byId('discovery-navigation').hidden = pageCount === 1;
-    byId('discovery').classList.toggle('has-pages', pageCount > 1);
     showPage();
 
     const nationalityLink = activityLink('les-nationalites', series, params.get('etape'));

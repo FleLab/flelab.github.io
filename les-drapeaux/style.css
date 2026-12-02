@@ -63,6 +63,7 @@ h1 {
   gap: clamp(8px, 1.8vw, 17px);
   padding: 0;
   margin: 0 auto;
+  max-width: 980px;
   list-style: none;
 }
 .activity-tabs {
@@ -83,13 +84,6 @@ h1 {
 }
 .activity-tabs button[aria-pressed="true"] { background: #6048a9; color: white; }
 .activity-tabs .nav-link { min-height: 42px; }
-.discovery-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(170px, 27%);
-  align-items: center;
-  gap: clamp(8px, 1.5vw, 16px);
-}
-.discovery-content .flags { width: 100%; }
 .world-map {
   min-width: 0;
   margin: 0;
@@ -114,16 +108,11 @@ h1 {
   transform: translate(-50%, -50%);
 }
 .world-map figcaption { margin-top: 5px; }
-.map-trigger {
-  display: grid;
-  min-width: 0;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
+.world-map.discovery-map {
+  width: min(100%, 680px);
+  margin: 12px auto 0;
 }
-.map-trigger:hover { outline: 2px solid #aa98df; }
+.discovery-map .map-point { width: 13px; height: 13px; }
 .discovery-navigation {
   display: flex;
   justify-content: center;
@@ -131,29 +120,24 @@ h1 {
   gap: 10px;
   margin-top: 8px;
 }
-.has-pages .flag {
-  max-height: clamp(65px, calc((100dvh - 485px) / 2), 220px);
-}
-.flag-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: end;
-  min-width: 0;
-  gap: 7px;
-  padding: clamp(7px, 1.5vw, 13px);
+.flag-card { min-width: 0; }
+.flag-card .country-name {
+  justify-content: flex-start;
+  height: 100%;
+  padding: 7px 10px;
+  border-color: var(--line);
   background: white;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 6px 15px #4d38860d;
+  text-align: left;
 }
-.flag {
+.flag-card .country-name:hover { background: var(--tile); }
+.flag-card .country-name[aria-pressed="true"] { border-color: #7865b9; background: var(--tile); }
+.flag-card .country-name span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.flag-card .flag {
   display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: clamp(80px, calc((100vh - 430px) / 2), 220px);
-  max-height: clamp(80px, calc((100dvh - 430px) / 2), 220px);
+  flex: 0 0 44px;
+  width: 44px;
+  height: 33px;
+  object-fit: contain;
   border: 1px solid #e3ddea;
   border-radius: 5px;
 }
@@ -305,12 +289,15 @@ legend { padding: 0 5px; font-weight: 750; }
 #student-link { min-width: 0; width: 100%; padding: 8px; }
 
 @media (max-width: 600px) {
-  .discovery-content { grid-template-columns: minmax(0, 1fr); }
   .world-map { width: min(100%, 230px); justify-self: center; }
   .flags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .flag { max-height: clamp(55px, calc((100dvh - 485px) / 3), 155px); }
-  .has-pages .flag { max-height: clamp(50px, calc((100dvh - 545px) / 3), 155px); }
+  .flag-card .country-name { gap: 5px; padding-inline: 6px; }
+  .flag-card .country-name .flag { flex-basis: 32px; width: 32px; height: 24px; }
+  .flag-card .country-name svg { flex-basis: 17px; width: 17px; }
   .quiz-option { grid-template-columns: 1fr; }
   .quiz-option .country-name { min-height: 52px; font-size: .86rem; }
   #packs { grid-template-columns: 1fr; }
+}
+@media (max-height: 550px) and (min-width: 601px) {
+  .world-map.discovery-map { width: min(100%, 76dvh); }
 }
