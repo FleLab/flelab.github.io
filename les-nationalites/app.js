@@ -14,13 +14,14 @@
     id: ['indonésien', 'indonésienne', 2], ph: ['philippin', 'philippine', 2],
     cn: ['chinois', 'chinoise', 1], in: ['indien', 'indienne', 3], pk: ['pakistanais', 'pakistanaise', 3],
     kr: ['sud-coréen', 'sud-coréenne', 1], jp: ['japonais', 'japonaise', 1],
-    ru: ['russe', 'russe'], au: ['australien', 'australienne'], nz: ['néo-zélandais', 'néo-zélandaise'],
+    ru: ['russe', 'russe', 0, 1], au: ['australien', 'australienne'], nz: ['néo-zélandais', 'néo-zélandaise'],
     us: ['américain', 'américaine'],
     mx: ['mexicain', 'mexicaine'], br: ['brésilien', 'brésilienne'], ar: ['argentin', 'argentine'],
     co: ['colombien', 'colombienne'],
     ma: ['marocain', 'marocaine', 5], dz: ['algérien', 'algérienne', 5],
     tr: ['turc', 'turque', 5], tn: ['tunisien', 'tunisienne', 5],
     sn: ['sénégalais', 'sénégalaise', 4], tg: ['togolais', 'togolaise', 4], cm: ['camerounais', 'camerounaise', 4],
+    mu: ['mauricien', 'mauricienne', 3, 4],
   };
   const stems = ['Il est', 'Elle est', 'Ils sont', 'Elles sont'];
   const portraitColumns = [[0], [2], [0, 1], [2, 3]];
@@ -51,7 +52,7 @@
 
   function portraitsFor(country, form) {
     const [code] = country;
-    const row = forms[code][2] ?? 0;
+    const [, , row = 0, alternateRow = row] = forms[code];
     const group = document.createElement('div');
     group.className = 'character-group';
     group.setAttribute('role', 'img');
@@ -61,7 +62,7 @@
       const portrait = document.createElement('span');
       portrait.className = 'portrait';
       portrait.setAttribute('aria-hidden', 'true');
-      const portraitRow = code === 'ru' && (column % 2 === shift) ? 1 : row;
+      const portraitRow = column % 2 === shift ? alternateRow : row;
       portrait.style.backgroundImage = 'url("./portraits/portraits-' + portraitRow + '.jpg")';
       const shiftedColumn = shift ? (column ^ 1) : column;
       portrait.style.backgroundPosition = (shiftedColumn * 100 / 3) + '% center';

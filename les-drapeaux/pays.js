@@ -27,7 +27,7 @@
       ['tn', 'la Tunisie'],
     ],
     [
-      ['sn', 'le Sénégal'], ['tg', 'le Togo'], ['cm', 'le Cameroun'],
+      ['sn', 'le Sénégal'], ['tg', 'le Togo'], ['cm', 'le Cameroun'], ['mu', 'l’île Maurice'],
     ],
   ];
   const defaultSeries = packs[0].slice(0, 6);
@@ -47,7 +47,7 @@
     ru: [61.5, 95.0], au: [-25.3, 134.8], nz: [-41.4, 173.3], us: [39.8, -98.6],
     mx: [23.6, -102.5], br: [-10.8, -53], ar: [-36, -64], co: [4.8, -73.8],
     ma: [32.0, -6.4], dz: [28.1, 2.6], tr: [39.2, 35.1], tn: [34, 9.4],
-    sn: [14.5, -14.5], tg: [8.6, 0.9], cm: [5.7, 12.6],
+    sn: [14.5, -14.5], tg: [8.6, 0.9], cm: [5.7, 12.6], mu: [-20.2, 57.5],
   };
 
   function locateCountry(map, country) {
