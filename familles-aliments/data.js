@@ -25,7 +25,7 @@ export const FOODS = [
  {id:'tomates',label:'des tomates',family:'legumes',image:'../cantine-menus/assets/tomates.webp'},
  {id:'salade',label:'de la salade',family:'legumes',image:'../cantine-menus/assets/salade.webp'},
  {id:'concombre',label:'du concombre',family:'legumes',image:'../compose-salade/assets/concombre.webp'},
- {id:'pain',label:'du pain',family:'feculents',image:'assets/pain.svg'},
+ {id:'pain',label:'du pain',family:'feculents',image:'pain-flelab.png'},
  {id:'pates',label:'des pâtes',family:'feculents',image:'../cantine-menus/assets/pates.webp'},
  {id:'riz',label:'du riz',family:'feculents',image:'../atelier-repas/assets/riz.webp'},
  {id:'frites',label:'des frites',family:'feculents',image:'../cantine-menus/assets/frites.webp'},

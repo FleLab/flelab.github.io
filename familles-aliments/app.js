@@ -1,4 +1,4 @@
-import {FAMILIES,FOODS,itemsInFamily,categoryRounds,basketRounds} from './data.js?v=1';
+import {FAMILIES,FOODS,itemsInFamily,categoryRounds,basketRounds} from './data.js?v=2';
 const $=id=>document.getElementById(id);
 const SCREENS=['home','discovery','play','results'];
 const TOTAL=10,START_HEARTS=5,NEEDED=8;
