@@ -69,13 +69,31 @@ td{background:#fff;border:1px solid #e9e9e2}
 .choice{padding:4px 8px;min-height:30px;font-size:.86rem}
 .moments{margin:4px 0 2px}
 .moment-icon{font-size:1.05em;margin-right:4px}
-.night{font-size:.78rem;min-height:29px;background:#f3edf8;margin-top:5px}
+.schedule-discovering .row-main{height:clamp(32px,6.2dvh,55px)}
+.schedule-discovering .short .row-main{height:clamp(45px,9.5dvh,82px)}
+.schedule-discovering .cell img{height:clamp(15px,3.6dvh,32px)}
+.schedule-discovering .short .cell img{height:clamp(23px,5.5dvh,49px)}
+.schedule-discovering .panel{padding:2px 5px;border:0;background:transparent;box-shadow:none;text-align:center}
+.schedule-discovering .response{margin-top:0}
 .finish{background:var(--paper);text-align:center;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:26px 12px;margin:24px auto 0;max-width:590px}.finish h2{font-size:2rem}.finish p{margin:10px 0 14px}.finish .panel-actions{justify-content:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:690px){.home{grid-template-columns:1fr}.hero-copy{padding:17px}.hero-art{padding:10px}.hero-tile img{max-height:55px}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.subject{font-size:.84rem}}
 @media(max-width:480px){main{padding-inline:5px}.topbar{min-height:47px;padding:4px 6px}.portal{font-size:.7rem;padding:4px;min-height:30px}.table-card{padding:2px}table{border-spacing:2px}col.time{width:17.5%}thead th{height:24px}.toolbar{gap:4px}.set-picker{font-size:.68rem}.tab,.level{font-size:.7rem;padding-inline:6px}.helper{font-size:.77rem}.round-info{flex-direction:column;gap:2px}}
 @media(max-height:680px) and (min-width:690px){.topbar{min-height:45px;padding-block:4px}.screen-head{min-height:27px;margin-bottom:4px}.toolbar{margin-bottom:4px}.panel{margin-top:5px;padding:6px 8px}.row-main{height:clamp(35px,calc((100dvh - 231px)/6),60px)}.short .row-main{height:clamp(49px,calc((100dvh - 271px)/3),100px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.day-diagram{width:min(100%,clamp(345px,calc((100dvh - 460px)*2.9),610px));margin:7px auto 0;text-align:center}
+.day-diagram figcaption{margin:0 0 4px;color:#28433e;font:700 clamp(.9rem,2vw,1.08rem)/1.2 Georgia,serif}
+.day-sky{position:relative}
+.day-sky svg{display:block;width:100%;height:auto}
+.day-labels{position:relative;height:34px;margin:2px 0 0}
+.day-label,.day-hour{position:absolute;transform:translateX(-50%);border:1px solid #e0ddd2;border-radius:10px;background:#fffefa;color:#213a3c;font-weight:780;white-space:nowrap}
+.day-label{top:0;min-height:34px;padding:2px clamp(3px,1vw,8px);font-size:clamp(.66rem,1.75vw,.85rem)}
+.day-label:is(:hover,.muted-highlight){background:#e0eee5;border-color:#8dad9c}
+.day-morning{left:11%}.day-noon{left:40.7%}.day-afternoon{left:60%}.day-evening{left:75.5%}.day-night{left:90.5%}
+.day-hour{display:none;padding:1px clamp(4px,.8vw,8px);font-size:clamp(.63rem,1.6vw,.81rem);font-variant-numeric:tabular-nums}
+.show-hours .day-hour{display:block}
+.day-hour-morning{left:21.4%;top:39%}.day-hour-noon{left:40.7%;top:21%}.day-hour-afternoon{left:60%;top:39%}
+
 </style>
 </head>
 <body>
@@ -121,13 +139,88 @@ td{background:#fff;border:1px solid #e9e9e2}
   </div>
   <div id="playboard">
    <div id="table-card" class="table-card"></div>
+   <figure id="day-diagram" class="day-diagram" aria-labelledby="day-diagram-title">
+ <figcaption id="day-diagram-title">Les moments de la journée</figcaption>
+ <div class="day-sky">
+  <svg viewBox="0 0 1000 374" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="day-sky-colors">
+     <stop stop-color="#ffcfbb"/>
+     <stop offset=".19" stop-color="#fae6dd"/>
+     <stop offset=".38" stop-color="#c1e4f3"/>
+     <stop offset=".55" stop-color="#d3eaf2"/>
+     <stop offset=".68" stop-color="#ffd5ac"/>
+     <stop offset=".76" stop-color="#c591a9"/>
+     <stop offset=".87" stop-color="#30344f"/>
+     <stop offset=".94" stop-color="#141626"/>
+     <stop offset="1" stop-color="#10101d"/>
+    </linearGradient>
+    <linearGradient id="day-hills">
+     <stop stop-color="#c88c89"/>
+     <stop offset=".19" stop-color="#a4a9a0"/>
+     <stop offset=".44" stop-color="#8aa8a2"/>
+     <stop offset=".69" stop-color="#b68b87"/>
+     <stop offset=".89" stop-color="#303249"/>
+     <stop offset="1" stop-color="#17192c"/>
+    </linearGradient>
+    <clipPath id="day-sky-window"><rect width="1000" height="374" rx="24"/></clipPath>
+    <clipPath id="day-above-horizon"><rect width="1000" height="341"/></clipPath>
+    <g id="day-sun">
+     <circle r="31" fill="#fff7cc" opacity=".55"/>
+     <path d="M-27 0h-5m64 0h-5M0-27v-5m0 64v-5M-19-19l-4-4m46 46-4-4m0-38 4-4m-46 46 4-4"
+      fill="none" stroke="#fff8d9" stroke-width="3.5" stroke-linecap="round"/>
+     <circle r="20" fill="#ffde78" stroke="#bc713e" stroke-width="2.3"/>
+    </g>
+    <path id="day-star" d="M0-8c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z"/>
+   </defs>
+   <g clip-path="url(#day-sky-window)">
+    <path d="M0 0h1000v374H0z" fill="url(#day-sky-colors)"/>
+    <g fill="#fffdfa" opacity=".67">
+     <path d="M30 158c5-8 15-11 23-7 4-9 15-13 23-8 6 3 9 8 10 11 7-2 15 1 18 8H30z"/>
+     <path d="M327 141c5-10 15-13 23-10 3-9 12-13 20-12 10 0 17 6 20 14 8-1 15 2 19 8z"/>
+     <path d="M512 166c5-7 14-10 21-8 3-7 11-11 19-9 7 1 12 5 14 10 8-1 15 2 18 7z"/>
+    </g>
+    <path d="M101 341A306 306 0 0 1 713 341" fill="none" stroke="#72566d" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round" opacity=".7"/>
+    <g clip-path="url(#day-above-horizon)">
+     <use href="#day-sun" x="101" y="341"/>
+     <use href="#day-sun" x="214" y="104"/>
+     <use href="#day-sun" x="407" y="35"/>
+     <use href="#day-sun" x="600" y="104"/>
+     <use href="#day-sun" x="713" y="341"/>
+    </g>
+    <g fill="#fff0c8">
+     <path d="M916 111a29 29 0 0 1-38-38 31 31 0 1 0 38 38Z"/>
+     <use href="#day-star" x="822" y="70"/>
+     <use href="#day-star" x="938" y="55"/>
+     <use href="#day-star" x="960" y="146"/>
+     <use href="#day-star" x="869" y="185"/>
+     <circle cx="963" cy="91" r="2"/>
+     <circle cx="923" cy="202" r="2.7"/>
+     <circle cx="842" cy="126" r="2.7"/>
+    </g>
+    <path d="M0 325Q38 328 67 341H140Q198 325 279 337Q360 348 429 326T586 329Q626 338 680 341H752Q810 315 859 327T1000 323V374H0Z" fill="url(#day-hills)"/>
+    <path d="M0 361Q65 345 150 356T315 354Q383 345 456 356T634 354Q707 345 774 357T1000 349V374H0Z" fill="#172539" opacity=".13"/>
+   </g>
+  </svg>
+  <span class="day-hour day-hour-morning">9 h</span>
+  <span class="day-hour day-hour-noon">12 h</span>
+  <span class="day-hour day-hour-afternoon">15 h</span>
+ </div>
+ <div class="day-labels">
+  <button type="button" class="day-label day-morning" data-spoken="Le matin. Le soleil se lève." data-spoken-hour="Le matin. À neuf heures, c’est le matin.">Le matin</button>
+  <button type="button" class="day-label day-noon" data-spoken="Midi. Le soleil est haut dans le ciel." data-spoken-hour="Midi. Il est douze heures.">Midi</button>
+  <button type="button" class="day-label day-afternoon" data-spoken="L’après-midi. Le soleil descend dans le ciel." data-spoken-hour="L’après-midi. À quinze heures, c’est l’après-midi.">L’après-midi</button>
+  <button type="button" class="day-label day-evening" data-spoken="Le soir. Le soleil se couche.">Le soir</button>
+  <button type="button" class="day-label day-night" data-spoken="La nuit. Le ciel est noir.">La nuit</button>
+ </div>
+</figure>
+
    <section class="panel" aria-label="Consigne">
-    <div class="prompt-line"><strong id="prompt"></strong><button id="listen" class="control audio" aria-label="Écouter la question" type="button"></button></div>
+    <div class="prompt-line" id="schedule-prompt-line"><strong id="prompt"></strong><button id="listen" class="control audio" aria-label="Écouter la question" type="button"></button></div>
     <div id="moments" class="moments" hidden></div>
     <div class="response">
      <div id="feedback" class="feedback" role="status"></div>
      <div class="panel-actions">
-      <button class="control night" id="night" type="button" hidden>🌙 Le soir</button>
       <button id="hear-answer" class="control audio" type="button" hidden>Écouter la réponse</button>
       <button id="next" class="primary" type="button" hidden>Suivant</button>
      </div>
@@ -405,20 +498,21 @@ function setTab(tab){
 function render(){
   const discovering=state.tab==='discover';
   const q=current();
+  $('playboard').classList.toggle('schedule-discovering',discovering);
+  $('day-diagram').hidden=!discovering;
+  $('day-diagram').classList.toggle('show-hours',!short());
+  $('day-diagram').querySelector('.muted-highlight')?.classList.remove('muted-highlight');
+  $('schedule-prompt-line').hidden=discovering;
   $('schedule-round-info').hidden=discovering;
   if(!discovering)showProgress(state,'progress','schedule-hearts');
   $('moments').replaceChildren();
   $('moments').hidden=discovering||q.kind!=='moment';
-  $('night').hidden=!discovering||!short();
   $('hear-answer').hidden=true;
   $('next').hidden=true;
   $('next').textContent='Suivant';
-  $('listen').setAttribute('aria-label',discovering?'Écouter la présentation':'Écouter la question');
-  state.prompt=discovering
-    ? (short()?'L’emploi du temps te montre ce que tu fais à l’école, jour après jour.':'Chaque case indique une matière, un jour et un horaire.')
-    :q.question;
+  state.prompt=discovering?'':q.question;
   $('prompt').textContent=state.prompt;
-  feedback(discovering?(short()?'Clique sur un jour, un moment ou une matière pour l’écouter.':'Clique sur un jour, un horaire ou une matière pour l’écouter.'):'');
+  feedback(discovering?'Touche un moment de la journée ou une case du tableau pour l’écouter.':'');
   if(!discovering&&q.kind==='moment'){
     moments.forEach((m,i)=>{
       const choice=button(m.icon+' '+m.name,'control choice',()=>answer('moment-'+i));
@@ -434,7 +528,7 @@ function feedback(text,tone=''){
   target.dataset.tone=tone;
 }
 function discovery(text,el){
-  for(const cell of $('table-card').querySelectorAll('.muted-highlight'))cell.classList.remove('muted-highlight');
+  for(const item of $('playboard').querySelectorAll('.muted-highlight'))item.classList.remove('muted-highlight');
   el?.classList.add('muted-highlight');
   feedback(text);
   speak(text);
@@ -580,7 +674,9 @@ $('set').addEventListener('change',()=>{
 });
 $('listen').addEventListener('click',()=>speak(state.prompt));
 $('hear-answer').addEventListener('click',()=>speak(state.correction));
-$('night').addEventListener('click',()=>discovery('Le soir vient après l’après-midi. Les cours sont terminés.'));
+for(const label of $('day-diagram').querySelectorAll('.day-label')){
+  label.addEventListener('click',()=>discovery((!short()&&label.dataset.spokenHour)||label.dataset.spoken,label));
+}
 $('next').addEventListener('click',next);
 populateSubjects();
 
