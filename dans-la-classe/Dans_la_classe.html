@@ -55,7 +55,7 @@ svg{width:20px;height:20px;flex:none}
 .scene{position:relative;margin:auto;width:min(100%, 1020px, max(290px,calc((100dvh - 271px) * 1.5)));aspect-ratio:3/2;border-radius:19px;overflow:hidden;box-shadow:var(--shadow);background:#f1dfc4;border:1px solid #e4d9c3}
 .scene img,.scene svg{width:100%;height:100%;display:block;position:absolute;inset:0}
 .scene img{pointer-events:none}
-.scene .shelf-detail{inset:6% 4% auto auto;width:34%;height:88%;padding:4px;background:var(--paper);border:2px solid #b7a6cb;border-radius:13px;box-shadow:0 4px 13px #4236532e;pointer-events:none}
+.scene .shelf-detail{inset:6% 4% auto auto;width:auto;max-width:34%;height:88%;padding:4px;background:var(--paper);border:2px solid #b7a6cb;border-radius:13px;box-shadow:0 4px 13px #4236532e;pointer-events:none}
 .zone{fill:#fff0;stroke:transparent;stroke-width:4;stroke-linejoin:round;pointer-events:none;outline:none}
 .zone[role="button"]{pointer-events:all;cursor:pointer}
 @media(hover:hover){.zone[role="button"]:hover{stroke:#68528a;fill:#ffffff20;stroke-width:2.7}}
@@ -173,7 +173,10 @@ svg{width:20px;height:20px;flex:none}
     <div class="scene">
      <img id="scene-art" alt="Illustration de la salle de classe">
      <svg id="zones" xmlns="http://www.w3.org/2000/svg" aria-label="Salle de classe"></svg>
-     <svg id="shelf-detail" class="shelf-detail" xmlns="http://www.w3.org/2000/svg" role="img" hidden><image/></svg>
+     <svg id="shelf-detail" class="shelf-detail" xmlns="http://www.w3.org/2000/svg" role="img" hidden>
+      <defs><clipPath id="shelf-clip"><rect id="shelf-crop"/></clipPath></defs>
+      <image clip-path="url(#shelf-clip)"/>
+     </svg>
     </div>
     <div class="panel">
      <div class="promptline">
@@ -495,6 +498,12 @@ function showQuestion(){
   if(showCloseup){
     closeup.setAttribute('viewBox',item.detail.join(' '));
     closeup.setAttribute('aria-label',item.detailLabel);
+    const [x,y,width,height]=item.detail;
+    const clip=$('shelf-crop');
+    clip.setAttribute('x',x);
+    clip.setAttribute('y',y);
+    clip.setAttribute('width',width);
+    clip.setAttribute('height',height);
   }
   if(state.mode==='find'){
     state.question=item.id==='cabinet'?'Où est l’armoire ?':`Montre ${item.word}.`;
