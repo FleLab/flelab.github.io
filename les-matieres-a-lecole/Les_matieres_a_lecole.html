@@ -88,9 +88,9 @@ td{background:#fff;border:1px solid #e9e9e2}
 .day-sky svg{display:block;width:100%;height:auto}
 .day-labels{position:relative;height:34px;margin:2px 0 0}
 .day-label,.day-hour{position:absolute;transform:translateX(-50%);border:1px solid #e0ddd2;border-radius:10px;background:#fffefa;color:#213a3c;font-weight:780;white-space:nowrap}
-.day-label{top:0;min-height:34px;padding:2px clamp(3px,1.1cqi,8px);font-size:clamp(.61rem,2.95cqi,.85rem)}
+.day-label{top:0;min-height:34px;padding:2px clamp(3px,1.1cqi,8px);font-size:clamp(.61rem,2.95cqi,.85rem);line-height:1.05;white-space:normal}
 .day-label:is(:hover,.muted-highlight){background:#e0eee5;border-color:#8dad9c}
-.day-morning{left:11%}.day-noon{left:40.7%}.day-afternoon{left:60%}.day-evening{left:75.5%}.day-night{left:90.5%}
+.day-morning{left:11%;max-width:21%}.day-noon{left:40.7%;max-width:17%}.day-afternoon{left:60%;max-width:18%}.day-evening{left:75.5%;max-width:12%}.day-night{left:90.5%;max-width:14%}
 .day-hour{display:none;padding:1px clamp(4px,1.25cqi,8px);font-size:clamp(.63rem,2.95cqi,.81rem);font-variant-numeric:tabular-nums}
 .show-hours .day-hour{display:block}
 .day-hour-morning{left:21.4%;top:39%}.day-hour-noon{left:40.7%;top:21%}.day-hour-afternoon{left:60%;top:39%}
