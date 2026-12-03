@@ -18,7 +18,7 @@
   box-shadow:0 21px 65px #102b4e39;
   font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-#fle-game-menu::backdrop { background:#f5f1e8ed; }
+#fle-game-menu::backdrop { background:#f5f1e8; }
 #fle-game-menu *, #fle-game-menu *::before, #fle-game-menu *::after { box-sizing:border-box; }
 #fle-game-menu [hidden] { display:none !important; }
 #fle-game-menu button, #fle-game-menu a { font-family:inherit; }
