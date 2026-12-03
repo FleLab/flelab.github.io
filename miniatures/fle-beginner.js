@@ -44,6 +44,8 @@
     'atelier-visages': 'atelier-des-visages'
   };
   const configs = {
+    'les-lieux-de-la-ville': list('Les lieux de la ville', activity('Découvrir','[data-mode="discover"]'),
+      [activity('Trouve le lieu','[data-mode="places"]'),activity('Que fais-tu ?','[data-mode="actions"]')]),
     'les-drapeaux': list('Les pays', activity('Découvrir','#show-discovery'),
       [activity('Trouver le drapeau, puis le pays','#start-quiz',null,true)]),
     'les-nationalites': list('Les nationalités', activity('Découvrir','#decouvrir'),
@@ -100,7 +102,7 @@
   };
   const slug = externalClothes ? 'quiestcevetements' :
     path[0] === 'la-meteo' ? (path[1] === 'le-bulletin-meteo.html' ? 'le-bulletin-meteo' : path[1] === 'activites.html' ? '' : 'la-meteo-du-jour') :
-    path[0] === 'vacances-et-fetes' ? (path[1] === 'les-mots-de-noel.html' ? 'les-mots-de-noel' : '') : path[0];
+    path[0] === 'vacances-et-fetes' ? (path[1] === 'les-mots-de-noel.html' ? 'les-mots-de-noel' : '') : path[0]?.replace(/\.html$/, '');
   const game = configs[slug];
   if (!game) return;
 
