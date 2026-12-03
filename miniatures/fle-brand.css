@@ -1,0 +1,149 @@
+:root {
+  --fle-brand-blue: #153e68;
+  --fle-brand-deep: #102f53;
+  --fle-brand-ink: #102b4e;
+  --fle-brand-cream: #f8f3e9;
+  --fle-brand-pale: #edf4fb;
+  --fle-brand-line: #cad9e9;
+  --fle-brand-font: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.fle-brand-mark {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 122px;
+  aspect-ratio: 122 / 31;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--fle-brand-deep);
+  text-decoration: none;
+}
+
+.fle-brand-mark img {
+  position: absolute;
+  top: -47%;
+  left: -6.8%;
+  width: 233%;
+  max-width: none;
+  height: auto;
+  mix-blend-mode: lighten;
+}
+.fle-legacy-brand { display: none !important; }
+
+.fle-section-theme { background: var(--fle-brand-cream); }
+.fle-section-theme body {
+  --ink: var(--fle-brand-ink);
+  --muted: #4e6073;
+  --purple: var(--fle-brand-blue);
+  --purple-dark: var(--fle-brand-deep);
+  --cream: var(--fle-brand-cream);
+  --shadow: 0 13px 40px rgba(16,43,78,.10);
+  min-height: 100dvh;
+  background: var(--fle-brand-cream);
+  color: var(--fle-brand-ink);
+  font-family: var(--fle-brand-font);
+}
+.fle-section-theme .shell { max-width: 1140px; }
+.fle-section-mast {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 18px;
+}
+.fle-section-mast > .folder-back,
+.fle-section-mast > .portal-back,
+.fle-section-mast > a:not(.fle-brand-mark) {
+  margin-left: auto;
+  padding: 7px 11px;
+  border: 1px solid var(--fle-brand-line);
+  border-radius: 10px;
+  background: #fffefa;
+  color: var(--fle-brand-ink);
+  font: 750 .87rem/1.25 var(--fle-brand-font);
+  text-decoration: none;
+}
+.fle-section-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  min-height: 198px;
+  border-radius: 25px;
+  overflow: hidden;
+  background: var(--fle-brand-deep);
+  color: #fffefa;
+  box-shadow: 0 12px 32px #102b4e24;
+}
+.fle-section-copy {
+  align-self: center;
+  padding: clamp(22px, 4.4vw, 49px);
+}
+.fle-section-copy h1 {
+  margin: 0;
+  color: inherit;
+  font: 850 clamp(2rem, 5.8vw, 4rem)/1.03 var(--fle-brand-font);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.fle-section-copy p {
+  margin: 9px 0 0;
+  max-width: 38ch;
+  color: #e2ebf7;
+  font: 550 clamp(.9rem,1.6vw,1.06rem)/1.45 var(--fle-brand-font);
+}
+.fle-section-art {
+  display: grid;
+  min-height: 170px;
+  place-items: center;
+  overflow: hidden;
+  background: #f3ebd9;
+}
+.fle-section-art img { display: block; width: 100%; height: 100%; max-height: 270px; object-fit: cover; }
+.fle-section-art.fle-section-cutout { padding: 9px clamp(10px, 3vw, 29px); }
+.fle-section-art.fle-section-cutout img { max-height: 225px; object-fit: contain; }
+.fle-section-banner + .card, .fle-section-banner + .weather-folder { margin-top: 20px; }
+.fle-section-theme .folder-game strong, .fle-section-theme .activity-title {
+  color: var(--fle-brand-ink);
+  font-family: var(--fle-brand-font);
+}
+.fle-section-theme .game:hover { border-color: var(--fle-brand-line); }
+.fle-section-theme :is(.tag,.counter,.arrow,.playerbar) {
+  background: var(--fle-brand-pale);
+  border-color: var(--fle-brand-line);
+  color: var(--fle-brand-blue);
+}
+.fle-section-theme :is(.playerbar .back,.play) { background: var(--fle-brand-blue); color: white; }
+
+.fle-game-mast {
+  background: var(--fle-brand-deep) !important;
+  color: #fffefa !important;
+}
+.fle-game-mast .fle-brand-mark { width: 87px; margin-inline: 3px; }
+.fle-game-mast :is(h1,.brand,.wordmark),
+.fle-game-mast > a:not(.fle-brand-mark):not(.portal):not(.secondary),
+.fle-game-mast .fle-fullscreen-button { color: white; }
+.fle-game-mast :is(.portal,.fle-portal-back,.secondary,[data-fle-portal-back]):not(.fle-brand-mark) {
+  background: #fffefa;
+  color: var(--fle-brand-ink);
+}
+.fle-game-title, .fle-game-home :is(h1,h2,.entry strong),
+.fle-game-mast { font-family: var(--fle-brand-font) !important; }
+.fle-game-home { color: var(--fle-brand-ink); }
+.fle-game-home .fle-game-title,
+.fle-game-home h2 { color: var(--fle-brand-ink); }
+.fle-game-home :is(.home-hero,.hero-copy,.welcome) { background-color: #fffefa; }
+.fle-game-home :is(.choices button,.entry,.home-actions button) { border-color: var(--fle-brand-line); }
+.fle-game-home :is(.choices button,.entry):hover { background: var(--fle-brand-pale); }
+.fle-game-mark-row { margin-bottom: 8px; }
+.fle-game-mark-row .fle-brand-mark { width: 87px; }
+
+@media (max-width: 620px) {
+  .fle-section-mast { gap: .45rem; margin-bottom: 13px; }
+  .fle-section-mast .fle-brand-mark { width: 103px; }
+  .fle-section-banner { grid-template-columns: minmax(0,1.06fr) minmax(0,.94fr); min-height: 148px; border-radius: 17px; }
+  .fle-section-copy { padding: 16px 11px 16px 16px; }
+  .fle-section-copy h1 { font-size: clamp(1.42rem,6vw,2.4rem); }
+  .fle-section-copy p { font-size: .82rem; }
+  .fle-section-art { min-height: 140px; }
+  .fle-section-art.fle-section-cutout { padding: 7px; }
+  .fle-game-mast .fle-brand-mark { width: 70px; margin-inline: 0; }
+}

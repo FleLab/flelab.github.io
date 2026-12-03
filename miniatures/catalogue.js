@@ -1,6 +1,12 @@
 (() => {
   const thumbnailBase = new URL('.', document.currentScript.src);
   const siteBase = new URL('..', thumbnailBase);
+  if (!document.querySelector('script[data-fle-brand-script]')) {
+    const brand = document.createElement('script');
+    brand.src = new URL('fle-brand.js?v=1', thumbnailBase).href;
+    brand.dataset.fleBrandScript = '';
+    document.head.append(brand);
+  }
   const available = new Set([
     'atelier-des-verbes', 'atelier-habillage', 'atelier-repas', 'cafe-boissons',
     'cantine-menus', 'compose-salade', 'dans-la-classe', 'dire-voir-prendre-venir',
