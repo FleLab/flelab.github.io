@@ -14,7 +14,7 @@
     'la-cuisine', 'la-maison', 'la-meteo-du-jour', 'la-meteo', 'la-nourriture',
     'la-routine-quotidienne', 'le-bulletin-meteo', 'le-corps-humain', 'les-detectives-des-questions',
     'les-drapeaux', 'les-matieres-a-lecole', 'les-mots-de-noel', 'les-nationalites',
-    'les-vetements', 'marche-fruits', 'pique-nique-famille', 'quiestcevetements',
+    'les-prepositions-de-lieu', 'les-vetements', 'marche-fruits', 'pique-nique-famille', 'quiestcevetements',
     'tour-du-monde-des-verbes', 'vacances-et-fetes'
   ]);
   const clothingGame = 'https://thomasgorlier01-lgtm.github.io/quiestcevetements/';
@@ -50,7 +50,8 @@
     const target = new URL(link);
     if (target.origin === siteBase.origin && target.pathname.startsWith(siteBase.pathname)) {
       const relativePath = target.pathname.slice(siteBase.pathname.length);
-      const [folder] = relativePath.split('/');
+      const [segment] = relativePath.split('/');
+      const folder = segment.replace(/\.html$/, '');
       const activity = relativePath === 'vacances-et-fetes/les-mots-de-noel.html'
         ? 'les-mots-de-noel'
         : folder;
