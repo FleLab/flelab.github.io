@@ -118,8 +118,16 @@
     stylesheet.href = new URL('fle-brand.css?v=1', assets).href;
     doc.head.append(stylesheet);
     const key = sectionKey('/' + relative);
-    if (key) applySection(doc, key);
-    else applyGame(doc);
+    if (key) {
+      applySection(doc, key);
+      return;
+    }
+    applyGame(doc);
+    if (!relative.startsWith('la-maison/')) {
+      const menu = doc.createElement('script');
+      menu.src = new URL('fle-beginner.js?v=1', assets).href;
+      doc.head.append(menu);
+    }
   }
 
   apply(document);
