@@ -74,3 +74,17 @@ export function basketRounds(count=10,random=Math.random) {
  }
  return rounds;
 }
+
+export function intruderRounds(count=10,random=Math.random) {
+ const eligible=FAMILIES.filter(family=>itemsInFamily(family.id).length>=3);
+ let familyOrder=[];
+ const usedIntruders=new Set();
+ return Array.from({length:count},()=>{
+  if(!familyOrder.length)familyOrder=shuffle(eligible,random);
+  const family=familyOrder.pop();
+  const trio=shuffle(itemsInFamily(family.id),random).slice(0,3);
+  const intruder=shuffle(FOODS.filter(food=>food.family!==family.id&&!usedIntruders.has(food.id)),random)[0];
+  usedIntruders.add(intruder.id);
+  return {family,intruder,options:shuffle([...trio,intruder],random)};
+ });
+}

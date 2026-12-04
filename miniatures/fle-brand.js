@@ -125,7 +125,7 @@
     applyGame(doc);
     if (!relative.startsWith('la-maison/')) {
       const menu = doc.createElement('script');
-      menu.src = new URL('fle-beginner.js?v=1', assets).href;
+      menu.src = new URL('fle-beginner.js?v=2', assets).href;
       doc.head.append(menu);
     }
   }

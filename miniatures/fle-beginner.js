@@ -89,7 +89,8 @@
       ['la fourchette','le couteau','la cuillère','l’assiette','le verre','le bol'].map((word, i) => [word,'la-cuisine/assets/objets.png',i%5,Math.floor(i/5)]),
       [activity('Placer les objets','#start'),activity('Placer les objets et les aliments','#start-2')]),
     'familles-aliments': list('Les familles d’aliments', activity('Découvrir','#start-discover'),
-      [activity('Trouver la famille','#start-classify'),activity('Remplir le panier','#start-basket')], { levels: ['cp','ce1'] }),
+      [activity('Trouver la famille','#start-classify'),activity('Remplir le panier','#start-basket'),
+       {...activity('Trouve l’intrus','#start-intruder'),thumbnail:'miniatures/trouve-l-intrus.jpg'}], { levels: ['cp','ce1'] }),
     'la-meteo-du-jour': list('La météo du jour', activity('Découvrir','[data-mode="discover"]','#brand'),
       [activity('Écouter et trouver','[data-mode="listen"]','#brand'),activity('Dire le temps qu’il fait','[data-mode="oral"]','#brand'),
        activity('Choisir une tenue en autonomie','[data-mode="solo"]','#brand'),activity('Choisir une tenue en classe','[data-mode="class"]','#brand')], { levels: ['CP','CE1'] }),
@@ -188,6 +189,11 @@
       copy.append(create('strong','',choice.title));
       if (explanation) copy.append(explanation);
       shortcut.append(create('span','fle-beginner-index',String(i+1)),copy);
+      if (choice.thumbnail) {
+        const thumbnail = image(choice.thumbnail);
+        thumbnail.classList.add('intruder-menu-thumb');
+        shortcut.append(thumbnail);
+      }
       entry.append(shortcut);
       nav.append(entry);
     });
@@ -289,6 +295,12 @@
       reopen = sessionStorage.getItem(key);
       sessionStorage.removeItem(key);
     } catch { /* Browser storage is optional. */ }
+    const direct = slug === 'familles-aliments' && page.searchParams.get('activite') === 'intrus'
+      ? choices.findIndex(choice => choice.selector === '#start-intruder') : -1;
+    if (direct >= 0) {
+      select(choices[direct], direct);
+      return;
+    }
     resume();
     if (reopen !== null && choices[Number(reopen)]) select(choices[Number(reopen)], Number(reopen), true);
   }

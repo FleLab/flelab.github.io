@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f1fc">
 <title>Les familles d'aliments — FLE Lab</title>
-<link rel="stylesheet" href="styles.css?v=1">
-<script src="../miniatures/fle-brand.js?v=1" data-fle-brand-script defer></script>
+<link rel="stylesheet" href="styles.css?v=2">
+<script src="../miniatures/fle-brand.js?v=2" data-fle-brand-script defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -35,6 +35,7 @@
    <button type="button" class="entry entry-discover" id="start-discover"><span class="entry-icon">📚</span><strong>1. Je découvre</strong><small>Les 7 familles et leurs aliments</small></button>
    <button type="button" class="entry entry-classify" id="start-classify"><span class="entry-icon">🍎</span><strong>2. Je trouve la famille</strong><small>10 images · Une famille à choisir</small></button>
    <button type="button" class="entry entry-basket" id="start-basket"><span class="entry-icon">🧺</span><strong>3. Je remplis le panier</strong><small>10 missions · 3 bons aliments à trouver</small></button>
+   <button type="button" class="entry entry-intruder" id="start-intruder"><img class="entry-thumb" src="../miniatures/trouve-l-intrus.jpg" alt="" loading="lazy"><strong>4. Trouve l’intrus</strong><small>10 questions · Un intrus à trouver</small></button>
   </div>
   <p class="home-note">Dans les jeux : 5 cœurs pour essayer, et 8 bonnes réponses sur 10 pour réussir.</p>
  </section>
@@ -68,6 +69,7 @@
     <div class="basket-family"><span id="basket-icon"></span><strong id="basket-title"></strong><small>Il y a 3 bonnes images.</small><p id="basket-count">0 / 3 trouvées</p></div>
     <div id="basket-grid" class="basket-grid" aria-label="Choisir les aliments"></div>
    </div>
+   <div id="intruder-grid" class="game-body intruder-grid" role="group" aria-label="Choisir l’intrus" hidden></div>
   </div>
   <div class="play-bottom"><p id="feedback" role="status" aria-live="polite">Observe les images puis choisis.</p><button id="next-question" class="primary" type="button" hidden>Question suivante →</button></div>
  </section>
@@ -76,5 +78,6 @@
   <div class="result-panel"><span id="result-emoji" class="result-emoji">🌟</span><h2 id="result-title"></h2><p id="result-score"></p><p id="result-comment"></p><div class="result-buttons"><button type="button" class="primary" id="replay">Rejouer ↻</button><button type="button" class="quiet" data-home>← Les activités</button></div></div>
  </section>
 </main>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=4"></script>
+<script defer src="../fullscreen.js"></script>
 </body></html>
