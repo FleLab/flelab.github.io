@@ -79,6 +79,8 @@
       [activity('Servir les boissons','#serving'),oral()]),
     'cantine-menus': list('À la cantine', activity('Découvrir','#discover'),
       [activity('Préparer les plateaux','#start'),oral('#start-oral')]),
+    'au-restaurant': list('Au restaurant', activity('Découvrir','#start-discover'),
+      [activity('Prendre les commandes','#start-play')], { levels: ['images','mots'] }),
     'atelier-repas': list('À table', foods,
       [level(1,'Préparer le repas'),level(2,'Préparer le repas et le dessert'),level(3,'Préparer le repas, le dessert et la boisson'),oral()]),
     'compose-salade': list('Je compose ma salade', [

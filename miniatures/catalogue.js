@@ -8,7 +8,7 @@
     document.head.append(brand);
   }
   const available = new Set([
-    'atelier-des-verbes', 'atelier-habillage', 'atelier-repas', 'cafe-boissons',
+    'atelier-des-verbes', 'atelier-habillage', 'atelier-repas', 'au-restaurant', 'cafe-boissons',
     'cantine-menus', 'compose-salade', 'dans-la-classe', 'dire-voir-prendre-venir',
     'familles-aliments', 'jeu-de-loie-quatre-verbes', 'jeu-de-loie-verbes-et-mots-interrogatifs',
     'la-cuisine', 'la-maison', 'la-meteo-du-jour', 'la-meteo', 'la-nourriture',

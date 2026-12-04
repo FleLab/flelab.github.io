@@ -86,6 +86,15 @@ const JEUX = [
         bulle1: '🧺',
         bulle2: '✓',
         url: '../familles-aliments/?v=intrus-20261204'
+      },
+      {
+        titre: 'Au restaurant',
+        description: 'Écoute les commandes d’une famille et retrouve les entrées, les plats, les desserts et les boissons.',
+        categorie: 'Jeu 9',
+        niveau: 'Menu en images / Menu en mots',
+        emoji: '🍽️',
+        couleur: 'vest',
+        url: '../au-restaurant/'
       }
  ];
 const games=document.getElementById('games'),player=document.getElementById('player'),frame=document.getElementById('frame'),playertitle=document.getElementById('playertitle'),extern=document.getElementById('extern');
