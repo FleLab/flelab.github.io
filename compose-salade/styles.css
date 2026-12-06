@@ -67,3 +67,68 @@ body:has(#recognition:not([hidden])) .child-space{height:190px}body:has(#recogni
   #oral-order .oral-customer-panel { display: block; }
   #oral-order .oral-customer { margin-bottom: 9px; }
 }
+
+#oral-order .oral-picker {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#oral-order .oral-portion-tile {
+  min-width: 0;
+  border: 2px solid #e4dae8;
+  border-radius: 15px;
+  padding: 6px;
+  background: white;
+}
+#oral-order .oral-portion-tile > img {
+  display: block;
+  width: 100%;
+  height: clamp(42px, 7dvh, 70px);
+  object-fit: contain;
+}
+#oral-order .oral-portion-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 4px;
+}
+#oral-order .oral-portion-choices button {
+  min-height: 44px;
+  min-width: 0;
+  padding: 4px 2px;
+  border: 1px solid #d8c9df;
+  border-radius: 8px;
+  background: #fffaf4;
+  color: #584660;
+  font-size: 13px;
+  font-weight: 700;
+}
+#oral-order .oral-portion-choices button[aria-pressed="true"] {
+  border-color: #50764a;
+  background: #dcebd3;
+  color: #365132;
+}
+#oral-order .oral-tray[data-count="7"] {
+  padding-inline: 13%;
+}
+#oral-order .oral-tray[data-count="7"] .oral-on-tray {
+  flex-basis: 21%;
+}
+#oral-order .oral-on-tray[data-portion="1"] > img {
+  margin: auto;
+  width: 76%;
+  height: 76%;
+}
+#oral-order .oral-on-tray[data-portion="5"] > img {
+  position: absolute;
+  width: 50%;
+  height: 60%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+#oral-order .oral-on-tray[data-portion="5"] > :nth-child(1) { left: 29%; top: 32%; }
+#oral-order .oral-on-tray[data-portion="5"] > :nth-child(2) { left: 70%; top: 31%; }
+#oral-order .oral-on-tray[data-portion="5"] > :nth-child(3) { left: 29%; top: 69%; }
+#oral-order .oral-on-tray[data-portion="5"] > :nth-child(4) { left: 72%; top: 70%; }
+@media (min-width: 1000px) {
+  #oral-order .oral-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
