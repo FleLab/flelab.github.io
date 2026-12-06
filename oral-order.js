@@ -14,23 +14,61 @@ export function mountOralOrder(config){
  section.innerHTML=`<div class="oral-top"><button type="button" class="oral-back">← Les activités</button><span class="oral-mode-label">3 · En classe</span><button type="button" class="oral-next">Nouvel élève ↻</button></div><h2 id="oral-title" class="oral-title">Et toi ?</h2><p class="oral-question"></p><p class="oral-instructions">Un élève dit ce qu’il veut. Son camarade choisit les images. Vérifiez ensemble, puis échangez les rôles.</p><div class="oral-layout"><section class="oral-customer-panel" aria-label="La commande du personnage"><div class="oral-customer"><img class="oral-person" alt=""><div class="oral-tray" aria-label="Les éléments choisis"></div></div><p class="oral-model">Je voudrais…</p><h3 class="oral-order-heading"></h3><p class="oral-empty">La commande est vide.</p><div class="oral-receipt"></div></section><section class="oral-picker-panel" aria-label="Les choix disponibles"><h3 class="oral-picker-title"></h3><p class="oral-picker-hint">Clique pour choisir. Clique à nouveau pour retirer.</p><div class="oral-picker"></div></section></div><p class="oral-status" role="status" aria-live="polite" aria-atomic="true"></p>`;
  home.after(section);section.querySelector('.oral-model').hidden=true;section.querySelector('.oral-mode-label').textContent=number+' · En classe';if(config.scene)section.classList.add('oral-scene-'+config.scene.type);section.querySelector('.oral-question').textContent=config.question;section.querySelector('.oral-order-heading').textContent=config.orderTitle||'Ma commande';section.querySelector('.oral-picker-title').textContent=config.pickerTitle||'À toi de choisir';
  let selection=new Map(),student=0,opened=false,hiddenNodes=[];const cafe=config.scene&&config.scene.type==='cafe'?createCafeOrder(3):null;let currentCrop=null;const buttons=new Map(),foods=new Map(config.items.map(f=>[f.id,f]));
+ const portions=config.portions,portionButtons=new Map();
  const picker=section.querySelector('.oral-picker'),tray=section.querySelector('.oral-tray'),receipt=section.querySelector('.oral-receipt'),status=section.querySelector('.oral-status');
  const basketUnits=()=>[...selection].flatMap(([id,count])=>Array.from({length:count},()=>({id,image:foods.get(id).image})));
  const basketZoom=config.scene?.type==='market'?mountMarketBasketZoom({host:section.querySelector('.oral-top'),image:config.scene.image,getItems:basketUnits}):null;
  picker.dataset.count=String(config.items.length);if(config.pickerAction==='add')section.querySelector('.oral-picker-hint').textContent='Chaque clic ajoute un fruit (jusqu’à 3). Utilise − pour en retirer.';
+ if(portions)section.querySelector('.oral-picker-hint').textContent='Choisis « Un peu » ou « Beaucoup ». Touche de nouveau la même quantité pour retirer l’ingrédient.';
+ function setPortion(food,amount){
+  if(!opened)return;
+  const selected=selection.get(food.id)!==amount;
+  if(selected)selection.set(food.id,amount);else selection.delete(food.id);
+  render();
+  status.textContent=selected?(amount===1?'Un peu ':'Beaucoup ')+food.of+' dans l’assiette.':'Ingrédient retiré de l’assiette.';
+ }
+ function portionPicker(food){
+  const tile=document.createElement('div');
+  tile.className='oral-portion-tile';
+  tile.setAttribute('role','group');
+  tile.setAttribute('aria-label',food.label);
+  tile.append(picture(food));
+  const choices=document.createElement('div');
+  choices.className='oral-portion-choices';
+  for(const [amount,label] of [[1,'Un peu'],[5,'Beaucoup']]){
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=label;
+   button.dataset.portion=String(amount);
+   button.setAttribute('aria-label',label+' '+food.of);
+   button.setAttribute('aria-pressed','false');
+   button.addEventListener('click',()=>setPortion(food,amount));
+   choices.append(button);
+  }
+  tile.append(choices);
+  picker.append(tile);
+  portionButtons.set(food.id,[...choices.children]);
+ }
  function picture(food,served=false){const img=new Image();img.src=served&&food.servedImage?food.servedImage:food.image;img.alt='';img.draggable=false;return img;}
  function toggle(id){if(!opened)return;if(cafe){cafe.choose(id);render();status.textContent=cafe.drinks.filter(Boolean).length+' / 3 boissons choisies.';return;}if(selection.has(id))selection.delete(id);else selection.set(id,1);render();status.textContent=config.hideNames?(selection.has(id)?'Élément ajouté au panier.':'Élément retiré du panier.'):(selection.has(id)?`${foods.get(id).label} : ajouté à la commande.`:`${foods.get(id).label} : retiré de la commande.`);}
  function quantity(id,delta,focusControls=true){const food=foods.get(id),current=selection.get(id)||0,next=Math.max(0,Math.min(food.max||1,current+delta));if(next)selection.set(id,next);else selection.delete(id);render();status.textContent=config.hideNames?(next?`${next} élément${next>1?'s':''} choisi${next>1?'s':''}.`:'Élément retiré du panier.'):(next?`${food.label} : ${next}.`:`${food.label} : retiré de la commande.`);if(!focusControls)return;if(next)receipt.querySelector(`[data-receipt="${id}"] [data-delta="${delta}"]`)?.focus({preventScroll:true});else buttons.get(id)?.focus({preventScroll:true});}
- for(const food of config.items){const b=document.createElement('button');b.type='button';b.className='oral-food';b.dataset.food=food.id;b.setAttribute('aria-label',food.label);b.setAttribute('aria-pressed','false');const label=document.createElement('span');label.className='oral-food-label';label.textContent=food.label;label.hidden=!!config.hideNames;const check=document.createElement('span');check.className='oral-check';check.textContent='✓';check.setAttribute('aria-hidden','true');b.append(picture(food),label,check);b.addEventListener('click',()=>config.pickerAction==='add'?quantity(food.id,1,false):toggle(food.id));picker.append(b);buttons.set(food.id,b);}
+ for(const food of config.items){if(portions){portionPicker(food);continue;}const b=document.createElement('button');b.type='button';b.className='oral-food';b.dataset.food=food.id;b.setAttribute('aria-label',food.label);b.setAttribute('aria-pressed','false');const label=document.createElement('span');label.className='oral-food-label';label.textContent=food.label;label.hidden=!!config.hideNames;const check=document.createElement('span');check.className='oral-check';check.textContent='✓';check.setAttribute('aria-hidden','true');b.append(picture(food),label,check);b.addEventListener('click',()=>config.pickerAction==='add'?quantity(food.id,1,false):toggle(food.id));picker.append(b);buttons.set(food.id,b);}
  function render(){
   if(cafe){renderCafe();return;}
   tray.replaceChildren();receipt.replaceChildren();section.querySelector('.oral-empty').hidden=selection.size>0;
   for(const [id,b]of buttons){b.setAttribute('aria-pressed',String(selection.has(id)));if(config.pickerAction==='add')b.querySelector('.oral-check').textContent=selection.get(id)||'';}
+  for(const [id,choices] of portionButtons)for(const choice of choices){
+   choice.setAttribute('aria-pressed',String(selection.get(id)===Number(choice.dataset.portion)));
+  }
   tray.dataset.count=selection.size;
   let visualIndex=0;const marketSlots=config.scene?.type==='market'?marketBasketLayout(basketUnits().length):null;
-  for(const [id,count]of selection){const food=foods.get(id);const copies=config.scene&&config.scene.type==='market'?count:1;for(let copy=0;copy<copies;copy++){const onTray=document.createElement('button');onTray.type='button';onTray.className='oral-on-tray';onTray.dataset.trayFood=id;onTray.setAttribute('aria-label','Retirer '+food.label);onTray.append(picture(food,true));if(count>1&&copies===1){const badge=document.createElement('span');badge.className='oral-quantity-badge';badge.textContent=count;onTray.append(badge);}onTray.addEventListener('click',()=>copies>1?quantity(id,-1):toggle(id));positionItem(onTray,visualIndex++,marketSlots);tray.append(onTray);}
+  for(const [id,count]of selection){const food=foods.get(id);const copies=config.scene&&config.scene.type==='market'?count:1;for(let copy=0;copy<copies;copy++){const onTray=document.createElement('button');onTray.type='button';onTray.className='oral-on-tray';onTray.dataset.trayFood=id;onTray.setAttribute('aria-label','Retirer '+food.label);if(portions){
+    onTray.dataset.portion=String(count);
+    onTray.setAttribute('aria-label','Retirer '+(count===1?'un peu ':'beaucoup ')+food.of);
+    for(let piece=0;piece<count;piece++)onTray.append(picture(food,true));
+   }else onTray.append(picture(food,true));if(!portions&&count>1&&copies===1){const badge=document.createElement('span');badge.className='oral-quantity-badge';badge.textContent=count;onTray.append(badge);}onTray.addEventListener('click',()=>portions?setPortion(food,count):copies>1?quantity(id,-1):toggle(id));positionItem(onTray,visualIndex++,marketSlots);tray.append(onTray);}
    const item=document.createElement('div');item.className='oral-receipt-item';item.dataset.receipt=id;
-   const remove=document.createElement('button');remove.type='button';remove.className='oral-receipt-remove';remove.setAttribute('aria-label','Retirer '+food.label);const label=document.createElement('span');label.textContent=food.quantityLabel?food.quantityLabel(count):food.label;label.hidden=!!config.hideNames;remove.append(picture(food),label);remove.addEventListener('click',()=>toggle(id));item.append(remove);
+   const remove=document.createElement('button');remove.type='button';remove.className='oral-receipt-remove';remove.setAttribute('aria-label','Retirer '+food.label);const label=document.createElement('span');label.textContent=food.quantityLabel?food.quantityLabel(count):food.label;label.hidden=!!config.hideNames;remove.append(picture(food),label);remove.addEventListener('click',()=>portions?setPortion(food,count):toggle(id));item.append(remove);
    if((food.max||1)>1){const controls=document.createElement('div');controls.className='oral-quantity';for(const delta of [-1,1]){const b=document.createElement('button');b.type='button';b.dataset.delta=delta;b.textContent=delta<0?'−':'+';b.setAttribute('aria-label',`${delta<0?'Retirer':'Ajouter'} un : ${food.label}`);b.disabled=delta>0&&count>=food.max;b.addEventListener('click',()=>quantity(id,delta));if(delta>0){const n=document.createElement('span');n.className='oral-quantity-count';n.textContent=count;controls.append(n);}controls.append(b);}item.append(controls);}
    receipt.append(item);
   }
