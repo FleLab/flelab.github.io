@@ -44,6 +44,8 @@
     'atelier-visages': 'atelier-des-visages'
   };
   const configs = {
+    'les-metiers': list('Les métiers', activity('Découvrir','[data-mode="discover"]'),
+      [activity('Trouve le portrait','[data-mode="portraits"]'),activity('Change le genre','[data-mode="gender"]')]),
     'les-lieux-de-la-ville': list('Les lieux de la ville', activity('Découvrir','[data-mode="discover"]'),
       [activity('Trouve le lieu','[data-mode="places"]'),activity('Que fais-tu ?','[data-mode="actions"]')]),
     'les-drapeaux': list('Les pays', activity('Découvrir','#show-discovery'),
