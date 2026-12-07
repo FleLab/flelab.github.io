@@ -5,7 +5,7 @@
 <header><h1>Aller en ville</h1><a href="./en-ville.html">← En ville</a><span data-fullscreen-slot></span></header>
 <nav aria-label="Activités"><button data-mode="discover">Découvrir</button><button data-mode="guided">Suis l’itinéraire</button><button data-mode="peer">Guide ton camarade</button></nav>
 <div class="map"><canvas aria-label="Carte de la ville. Touche un point bleu pour prendre une rue."></canvas></div>
-<footer><div class="controls"><span id="departure" hidden></span><button id="model" hidden>J’ai répondu · Écouter le modèle</button><select id="routes" aria-label="Itinéraire"></select><button id="secret">Destination secrète</button><button id="listen">🔊 Réécouter</button><button id="restart">Recommencer</button></div><ol class="steps"></ol><div class="controls" id="moves"></div><p id="status" role="status"></p></footer>
+<footer><div class="controls"><span id="departure" hidden></span><select id="routes" aria-label="Itinéraire"></select><button id="secret">Destination secrète</button><button id="listen">🔊 Réécouter</button><button id="restart">Recommencer</button></div><ol class="steps"></ol><div class="controls" id="moves"></div><div class="controls" id="answers" role="group" aria-label="Tu es où ?" hidden></div><p id="status" role="status"></p></footer>
 <dialog><p id="destination"></p><button id="hide">Cacher et jouer</button></dialog>
 <script>
 'use strict';
@@ -84,16 +84,16 @@ function randomRoute(){
  const path=series[++roundIndex];
  return {path,heading:heading(path[0],path[1])};
 }
-function instructions(route){let h=route.heading;const lines=route.path.slice(1).map((b,i)=>{const a=route.path[i],turn=relative(a,b,h);h=heading(a,b);let line=['Continue tout droit.','Tourne à droite.','Fais demi-tour.','Tourne à gauche.'][turn];if(!i&&!turn)line='Va tout droit.';const crossing=[a,b].sort().join('/');if(crossing==='gate/parkS'||bridges.has(crossing)){const sentence=crossing==='gate/parkS'?'Traverse le parc.':'Traverse le pont.';line=turn?line+' '+sentence:sentence}else if(places[a]&&!turn&&i)line='Passe devant '+places[a]+'. Continue tout droit.';return line});return [...lines,'Arrête-toi ici.','Où es-tu ?']}
+function instructions(route){let h=route.heading;const lines=route.path.slice(1).map((b,i)=>{const a=route.path[i],turn=relative(a,b,h);h=heading(a,b);let line=['Continue tout droit.','Tourne à droite.','Fais demi-tour.','Tourne à gauche.'][turn];if(!i&&!turn)line='Va tout droit.';const crossing=[a,b].sort().join('/');if(crossing==='gate/parkS'||bridges.has(crossing)){const sentence=crossing==='gate/parkS'?'Traverse le parc.':'Traverse le pont.';line=turn?line+' '+sentence:sentence}else if(places[a]&&!turn&&i)line='Passe devant '+places[a]+'. Continue tout droit.';return line});return [...lines,'Arrête-toi ici.','Tu es où ?']}
 let mode='discover',route=routes[0],node,face,step,lines=[],target,busy=false,epoch=0,finished=false,xy,angle,scale=1,ox=0,oy=0,markers=[];
 function say(s){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='fr-FR';u.rate=.87;speechSynthesis.speak(u)}
 function message(s){el('status').textContent=s}
-function reset(){epoch++;busy=false;finished=false;window.speechSynthesis?.cancel();route=mode==='guided'?randomRoute():routes[Number(el('routes').value)||0];node=route.path[0];face=route.heading;xy=points[node];angle=face*Math.PI/2;step=0;lines=instructions(route);target=mode==='peer'?Object.keys(places).filter(k=>k!==node)[Math.floor(Math.random()*(Object.keys(places).length-(places[node]?1:0)))]:route.path.at(-1);message(mode==='discover'?'Touche un lieu pour écouter son nom.':mode==='peer'?'Le guide regarde la destination, puis la cache.':'Touche une rue ou choisis une direction.');render();if(mode==='guided')say('Tu pars '+atPlace[node]+'. '+lines[0])}
+function reset(){el("answers").hidden=true;el("answers").replaceChildren();el("restart").disabled=false;epoch++;busy=false;finished=false;window.speechSynthesis?.cancel();route=mode==='guided'?randomRoute():routes[Number(el('routes').value)||0];node=route.path[0];face=route.heading;xy=points[node];angle=face*Math.PI/2;step=0;lines=instructions(route);target=mode==='peer'?Object.keys(places).filter(k=>k!==node)[Math.floor(Math.random()*(Object.keys(places).length-(places[node]?1:0)))]:route.path.at(-1);message(mode==='discover'?'Touche un lieu pour écouter son nom.':mode==='peer'?'Le guide regarde la destination, puis la cache.':'Touche une rue ou choisis une direction.');render();if(mode==='guided')say('Tu pars '+atPlace[node]+'. '+lines[0])}
 function btn(text,action){const b=document.createElement('button');b.textContent=text;b.onclick=action;return b}
 function render(){const list=document.querySelector('.steps');list.replaceChildren();if(mode==='guided')lines.forEach((s,i)=>{const b=btn((i<step?'✓ ':'')+s,()=>say(s));b.className=i===step?'current':i<step?'done':'';const li=document.createElement('li');li.append(b);list.append(li)});
  const moves=el('moves');moves.replaceChildren();if(mode!=='discover'&&!finished){const counts={};for(const e of graph[node]){const d=relative(node,e.to,face);counts[d]=(counts[d]||0)+1;const b=btn(['↑ Tout droit','↱ À droite','↶ Demi-tour','↰ À gauche'][d]+(counts[d]>1?' (2)':''),()=>move(e));b.disabled=busy;moves.append(b)}const stop=btn('Arrêter le personnage',arrive);stop.disabled=busy;moves.append(stop)}
- el('departure').hidden=mode!=='guided';el('departure').textContent='Trajet '+(roundIndex+1)+' / '+seriesLength+' · Départ : '+places[route.path[0]];el('model').hidden=mode!=='guided'||!finished;el('restart').textContent=mode==='guided'?(roundIndex===seriesLength-1?'Nouvelle série':'Trajet suivant'):'Recommencer';el('routes').hidden=mode!=='peer';el('secret').hidden=mode!=='peer'||finished;el('listen').hidden=mode!=='guided';el('restart').hidden=mode==='discover';draw()}
-function arrive(){if(busy||finished)return;if(node!==target||(mode==='guided'&&step!==route.path.length-1)){message('Continue ton chemin.');say('Continue ton chemin.');return}finished=true;if(mode==='guided'){step++;message('Où es-tu ? Réponds à voix haute : « Je suis… »');say('Tu es arrivé ! Où es-tu ? Réponds à voix haute. Je suis…');render();return}message('Tu es arrivé ! Destination : '+places[target]+'.');say('Tu es arrivé !');render()}
+ el('departure').hidden=mode!=='guided';el('departure').textContent='Trajet '+(roundIndex+1)+' / '+seriesLength+' · Départ : '+places[route.path[0]];el('restart').textContent=mode==='guided'?(roundIndex===seriesLength-1?'Nouvelle série':'Trajet suivant'):'Recommencer';el('routes').hidden=mode!=='peer';el('secret').hidden=mode!=='peer'||finished;el('listen').hidden=mode!=='guided';el('restart').hidden=mode==='discover';draw()}
+function arrive(){if(busy||finished)return;if(node!==target||(mode==='guided'&&step!==route.path.length-1)){message('Continue ton chemin.');say('Continue ton chemin.');return}finished=true;if(mode==='guided'){step++;render();showChoices();return}message('Tu es arrivé ! Destination : '+places[target]+'.');say('Tu es arrivé !');render()}
 function move(e){if(busy||finished)return;if(mode==='guided'&&e.to!==route.path[step+1]){message('Essaie encore. '+lines[step]);say(lines[step]);return}busy=true;message('');const from=node,token=epoch,path=[points[from],...e.via,points[e.to]],lengths=path.slice(1).map((p,i)=>Math.hypot(p[0]-path[i][0],p[1]-path[i][1])),total=lengths.reduce((a,b)=>a+b,0),start=performance.now();render();
  function tick(t){if(epoch!==token)return;const progress=Math.min(1,(t-start)/Math.max(430,total*3));let dist=progress*total,i=0;while(i<lengths.length-1&&dist>lengths[i])dist-=lengths[i++];const a=path[i],b=path[i+1],f=dist/lengths[i];xy=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];angle=Math.atan2(b[1]-a[1],b[0]-a[0]);draw();if(progress<1){requestAnimationFrame(tick);return}node=e.to;face=heading(from,node);angle=face*Math.PI/2;busy=false;if(mode==='guided'){step++;say(lines[step])}render()}requestAnimationFrame(tick)}
 function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const d=devicePixelRatio||1;if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);scale=Math.min(w/1536,h/1024);ox=(w-1536*scale)/2;oy=(h-1024*scale)/2;ctx.translate(ox,oy);ctx.scale(scale,scale);if(map.naturalWidth)ctx.drawImage(map,0,0,1536,1024);
@@ -108,6 +108,41 @@ function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)retur
 const labels={station:[250,144],bakery:[470,231],parkN:[718,232],museum:[920,219],flowers:[1090,236],hospital:[1371,119],rest:[275,473],butcher:[538,580],parkS:[717,419],book:[887,572],chinese:[1058,569],cinema:[1188,569],school:[326,735],hair:[523,726],fountain:[715,694],market:[895,725],airport:[1320,886]};
 canvas.onclick=event=>{const box=canvas.getBoundingClientRect(),x=(event.clientX-box.left-ox)/scale,y=(event.clientY-box.top-oy)/scale;if(mode==='discover'){const k=Object.keys(labels).find(k=>Math.abs(labels[k][0]-x)<65&&Math.abs(labels[k][1]-y)<55);if(k){message(places[k]);say(places[k])}return}const m=markers.map(m=>({...m,dist:Math.hypot(x-m.x,y-m.y)})).sort((a,b)=>a.dist-b.dist)[0];if(m&&m.dist*scale<22)move(m.e)};
 function setMode(value){mode=value;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===value)));reset()}
-el('model').onclick=()=>{const answer='Je suis '+atPlace[target]+'.';message(answer);say(answer)};
+function arrivalOptions(correct){
+ const others=Object.keys(atPlace).filter(id=>id!==correct);
+ const take=()=>others.splice(Math.floor(Math.random()*others.length),1)[0];
+ const choices=[take(),take()];
+ choices.splice(Math.floor(Math.random()*3),0,correct);
+ return choices;
+}
+function showChoices(){
+ const group=el('answers');
+ group.hidden=false;
+ el('restart').disabled=true;
+ message('Tu es où ? Choisis ta réponse.');
+ say('Tu es où ? Choisis ta réponse.');
+ for(const [index,id] of arrivalOptions(target).entries()){
+   const sentence='Je suis '+atPlace[id]+'.';
+   const pair=document.createElement('span');
+   const listen=btn('🔊',()=>say(sentence));
+   listen.setAttribute('aria-label','Écouter la réponse '+(index+1));
+   const answer=btn(sentence,()=>{
+     if(id!==target){
+       answer.disabled=true;
+       message('Regarde où se trouve le personnage et essaie encore.');
+       say(el('status').textContent);
+       return;
+     }
+     for(const choice of group.querySelectorAll('button[data-answer]'))choice.disabled=true;
+     answer.style.background='#d7efda';
+     message('✓ Bonne réponse ! '+sentence);
+     say(el('status').textContent.slice(2));
+     el('restart').disabled=false;
+   });
+   answer.dataset.answer=id;
+   pair.append(listen,answer);
+   group.append(pair);
+ }
+}
 routes.forEach((r,i)=>el('routes').add(new Option(r.title,i)));el('routes').onchange=reset;el('restart').onclick=reset;el('listen').onclick=()=>say(lines[step]);el('secret').onclick=()=>{el('destination').textContent='Guide ton camarade jusqu’à ce lieu : '+places[target]+'.';document.querySelector('dialog').showModal()};el('hide').onclick=()=>document.querySelector('dialog').close();document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));map.onload=draw;new ResizeObserver(draw).observe(canvas);setMode('discover');
 </script></body></html>
