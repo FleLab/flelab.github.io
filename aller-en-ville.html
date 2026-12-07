@@ -57,11 +57,29 @@ function collectRoutes(path,h,turns){
  }
 }
 for(const origin of Object.keys(places))collectRoutes([origin],null,0);
-let previousPath;
+const seriesLength=20;
+let series=[], roundIndex=-1;
+function makeSeries(){
+ const selected=[], pairs=new Set(), starts=new Map(), ends=new Map();
+ while(selected.length<seriesLength){
+   const last=selected.at(-1);
+   const eligible=guidedPaths.filter(path=>{
+     const a=path[0], b=path.at(-1);
+     return a!==last?.[0] && b!==last?.at(-1) && !pairs.has([a,b].sort().join('/'));
+   });
+   const weight=path=>(starts.get(path[0])||0)+(ends.get(path.at(-1))||0);
+   const lowest=Math.min(...eligible.map(weight));
+   const pool=eligible.filter(path=>weight(path)===lowest);
+   const path=pool[Math.floor(Math.random()*pool.length)];
+   const a=path[0], b=path.at(-1);
+   pairs.add([a,b].sort().join('/'));starts.set(a,(starts.get(a)||0)+1);ends.set(b,(ends.get(b)||0)+1);
+   selected.push(path);
+ }
+ return selected;
+}
 function randomRoute(){
- const pool=guidedPaths.filter(path=>path[0]!==previousPath?.[0] && path.at(-1)!==previousPath?.at(-1));
- const path=pool[Math.floor(Math.random()*pool.length)];
- previousPath=path;
+ if(roundIndex<0||roundIndex===seriesLength-1){series=makeSeries();roundIndex=-1}
+ const path=series[++roundIndex];
  return {path,heading:heading(path[0],path[1])};
 }
 function instructions(route){let h=route.heading;const lines=route.path.slice(1).map((b,i)=>{const a=route.path[i],turn=relative(a,b,h);h=heading(a,b);let line=['Continue tout droit.','Tourne à droite.','Fais demi-tour.','Tourne à gauche.'][turn];if(!i&&!turn)line='Va tout droit.';const crossing=[a,b].sort().join('/');if(crossing==='parkN/parkS'||crossing==='bridge/west'){const sentence=crossing==='parkN/parkS'?'Traverse le parc.':'Traverse le pont.';line=turn?line+' '+sentence:sentence}else if(places[a]&&!turn&&i)line='Passe devant '+places[a]+'. Continue tout droit.';return line});return [...lines,'Arrête-toi ici.','Où es-tu ?']}
@@ -72,7 +90,7 @@ function reset(){epoch++;busy=false;finished=false;window.speechSynthesis?.cance
 function btn(text,action){const b=document.createElement('button');b.textContent=text;b.onclick=action;return b}
 function render(){const list=document.querySelector('.steps');list.replaceChildren();if(mode==='guided')lines.forEach((s,i)=>{const b=btn((i<step?'✓ ':'')+s,()=>say(s));b.className=i===step?'current':i<step?'done':'';const li=document.createElement('li');li.append(b);list.append(li)});
  const moves=el('moves');moves.replaceChildren();if(mode!=='discover'&&!finished){const counts={};for(const e of graph[node]){const d=relative(node,e.to,face);counts[d]=(counts[d]||0)+1;const b=btn(['↑ Tout droit','↱ À droite','↶ Demi-tour','↰ À gauche'][d]+(counts[d]>1?' (2)':''),()=>move(e));b.disabled=busy;moves.append(b)}const stop=btn('Arrêter le personnage',arrive);stop.disabled=busy;moves.append(stop)}
- el('departure').hidden=mode!=='guided';el('departure').textContent='Départ : '+places[route.path[0]];el('model').hidden=mode!=='guided'||!finished;el('restart').textContent=mode==='guided'?'Nouvel itinéraire':'Recommencer';el('routes').hidden=mode!=='peer';el('secret').hidden=mode!=='peer'||finished;el('listen').hidden=mode!=='guided';el('restart').hidden=mode==='discover';draw()}
+ el('departure').hidden=mode!=='guided';el('departure').textContent='Trajet '+(roundIndex+1)+' / '+seriesLength+' · Départ : '+places[route.path[0]];el('model').hidden=mode!=='guided'||!finished;el('restart').textContent=mode==='guided'?(roundIndex===seriesLength-1?'Nouvelle série':'Trajet suivant'):'Recommencer';el('routes').hidden=mode!=='peer';el('secret').hidden=mode!=='peer'||finished;el('listen').hidden=mode!=='guided';el('restart').hidden=mode==='discover';draw()}
 function arrive(){if(busy||finished)return;if(node!==target||(mode==='guided'&&step!==route.path.length-1)){message('Continue ton chemin.');say('Continue ton chemin.');return}finished=true;if(mode==='guided'){step++;message('Où es-tu ? Réponds à voix haute : « Je suis… »');say('Tu es arrivé ! Où es-tu ? Réponds à voix haute. Je suis…');render();return}message('Tu es arrivé ! Destination : '+places[target]+'.');say('Tu es arrivé !');render()}
 function move(e){if(busy||finished)return;if(mode==='guided'&&e.to!==route.path[step+1]){message('Essaie encore. '+lines[step]);say(lines[step]);return}busy=true;message('');const from=node,token=epoch,path=[points[from],...e.via,points[e.to]],lengths=path.slice(1).map((p,i)=>Math.hypot(p[0]-path[i][0],p[1]-path[i][1])),total=lengths.reduce((a,b)=>a+b,0),start=performance.now();render();
  function tick(t){if(epoch!==token)return;const progress=Math.min(1,(t-start)/Math.max(430,total*3));let dist=progress*total,i=0;while(i<lengths.length-1&&dist>lengths[i])dist-=lengths[i++];const a=path[i],b=path[i+1],f=dist/lengths[i];xy=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];angle=Math.atan2(b[1]-a[1],b[0]-a[0]);draw();if(progress<1){requestAnimationFrame(tick);return}node=e.to;face=heading(from,node);angle=face*Math.PI/2;busy=false;if(mode==='guided'){step++;say(lines[step])}render()}requestAnimationFrame(tick)}
