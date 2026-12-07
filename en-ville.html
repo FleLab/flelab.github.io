@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b4e">
+  <title>En ville · FLE Lab</title>
+  <style>
+    :root{color-scheme:light;background:#eef5fb;color:#102b4e;font-family:"Avenir Next",Avenir,system-ui,sans-serif}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit}button{font:inherit;font-weight:750;cursor:pointer}
+    a:focus-visible,button:focus-visible{outline:3px solid #b57616;outline-offset:4px}
+    header,main{width:min(100% - 28px,1000px);margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px}
+    header a{text-decoration:none;font-weight:800}
+    .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;border-radius:24px;background:#102b4e;color:white}
+    .hero h1{font-size:clamp(2rem,6vw,4rem);margin:0;padding:clamp(14px,5vw,48px)}
+    .hero img{width:100%;max-height:200px;aspect-ratio:16/9;object-fit:cover;display:block}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,18px);padding:18px 0}
+    .card{overflow:hidden;border:2px solid #cadae8;border-radius:18px;background:white;text-decoration:none}
+    .card:hover{border-color:#255e91}
+    .card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+    .card h2{font-size:clamp(1rem,3vw,1.42rem);margin:12px 12px 4px}
+    .card p{margin:0 12px 14px;color:#365977}
+    #player[hidden]{display:none}
+    #player{position:fixed;inset:0;display:flex;flex-direction:column;height:100dvh;background:#eef5fb}
+    .playerbar{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 12px;border-bottom:1px solid #cadae8}
+    .playerbar button:not(.fle-fullscreen-button){border:0;background:#1b537d;color:#fff;border-radius:9px;padding:8px}
+    .playerbar a{font-weight:750;font-size:.87rem}
+    iframe{flex:1;width:100%;border:0;min-height:0}
+    @media(max-width:500px){.card p{font-size:.84rem}.playerbar span{display:none}}
+  </style>
+  <script defer src="./fullscreen.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <a href="./">FLE Lab</a>
+    <a data-fle-portal-back href="./">← Tous les jeux</a>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>En ville</h1>
+      <img src="./miniatures/en-ville.jpg" width="720" height="405" alt="">
+    </section>
+    <nav class="cards" aria-label="Jeux sur la ville">
+      <a class="card" href="./les-lieux-de-la-ville.html">
+        <img src="./miniatures/les-lieux-de-la-ville.jpg" width="720" height="405" alt="" loading="lazy">
+        <h2>Les lieux de la ville</h2>
+        <p>Retrouve les lieux et ce qu’on y fait.</p>
+      </a>
+      <a class="card" href="./les-metiers.html">
+        <img src="./miniatures/les-metiers.jpg" width="720" height="405" alt="" loading="lazy">
+        <h2>Les métiers</h2>
+        <p>Écoute et retrouve les métiers au masculin et au féminin.</p>
+      </a>
+    </nav>
+  </main>
+  <div id="player" aria-label="Jeu en cours" hidden>
+    <div class="playerbar">
+      <button type="button" id="back">← En ville</button>
+      <span id="playing"></span>
+      <a id="standalone" target="_blank" rel="noopener">Ouvrir le jeu ↗</a>
+    </div>
+    <iframe id="frame" title="Jeu interactif" allow="fullscreen" allowfullscreen></iframe>
+  </div>
+  <script>
+    const player = document.getElementById('player');
+    const frame = document.getElementById('frame');
+    const back = document.getElementById('back');
+    let launcher;
+
+    function closeGame() {
+      if (player.hidden) return;
+      player.classList.remove('open');
+      player.hidden = true;
+      frame.removeAttribute('src');
+      launcher?.focus();
+    }
+
+    for (const card of document.querySelectorAll('.card')) {
+      card.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        launcher = card;
+        const title = card.querySelector('h2').textContent;
+        document.getElementById('playing').textContent = title;
+        document.getElementById('standalone').href = card.href;
+        frame.title = title;
+        frame.src = card.href;
+        player.hidden = false;
+        player.classList.add('open');
+        history.pushState({}, '', '#jeu');
+        back.focus();
+      });
+    }
+    back.addEventListener('click', () => {
+      closeGame();
+      history.back();
+    });
+    window.addEventListener('popstate', closeGame);
+  </script>
+</body>
+</html>
