@@ -1,10 +1,10 @@
 const asset = name => 'assets/' + name + '.png';
 const profiles = {
-  velo: [57, 7, 25, 0], voiture: [65, 28, 13, 0], train: [69, 24, 11, 1],
-  avion: [83, 23, 11, 0], bateau: [60, 24, 15, 0], pied: [48, 9, 35, 0],
-  fusee: [50, 42, 20, 0], moto: [57, 10, 24, 0], bus: [85, 33, 10, 0],
-  camion: [82, 26, 12, 0], 'sous-marin': [78, 61, 11, 0],
-  montgolfiere: [50, 82, 26, 0], trottinette: [52, 2, 28, 0], ski: [51, 10, 29, 0],
+  velo: [52, 0, 25, 0], voiture: [58, 26, 14, 0], train: [27, 49, 9, 1],
+  avion: [90, 15, 9, 0], bateau: [52, 33, 15, 0], pied: [58, 5, 59, 0],
+  fusee: [50, 35, 27, 0], moto: [53, 1, 24, 0], bus: [90, 39, 9, 0],
+  camion: [77, 28, 13, 0], 'sous-marin': [76, 66, 12, 0],
+  montgolfiere: [50, 83, 31, 0], trottinette: [62, 3, 28, 0], ski: [51, 10, 29, 0],
 };
 const walkingAndRiding = ['velo', 'moto', 'trottinette', 'ski'];
 const air = ['avion', 'montgolfiere', 'fusee'];
