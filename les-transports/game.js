@@ -1,6 +1,6 @@
 import { shuffleVocabulary } from '../word-order.js';
 import { makeTrajets, places, series, shuffle, transports } from './trajets.js';
-import { createScene } from './scene.js?v=2';
+import { createScene } from './scene.js?v=3';
 
 const app = document.querySelector('#app');
 const navigation = [

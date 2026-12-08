@@ -4,7 +4,7 @@ const profiles = {
   avion: [90, 15, 9, 0], bateau: [52, 33, 15, 0], pied: [58, 5, 59, 0],
   fusee: [50, 35, 27, 0], moto: [53, 1, 24, 0], bus: [90, 39, 9, 0],
   camion: [77, 28, 13, 0], 'sous-marin': [76, 66, 12, 0],
-  montgolfiere: [50, 83, 31, 0], trottinette: [62, 3, 28, 0], ski: [51, 10, 29, 0],
+  montgolfiere: [50, 83, 31, 0], trottinette: [38, 3, 28, 1], ski: [51, 10, 29, 0],
 };
 const walkingAndRiding = ['velo', 'moto', 'trottinette', 'ski'];
 const air = ['avion', 'montgolfiere', 'fusee'];
