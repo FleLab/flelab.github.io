@@ -1,4 +1,4 @@
-import {FOODS,GROUPS,foodById,foodImage} from './data.js?v=2';
+import {FOODS,ORAL_FOODS,GROUPS,foodById,foodImage} from './data.js?v=3';
 import {emptyTray,choose,describe,audioKeys,matches,newMenus} from './logic.js?v=2';
 import {SpeechPlayer} from './audio.js?v=1';
 const $=id=>document.getElementById(id);
@@ -76,43 +76,68 @@ function showFruitGallery(){
  for(const id of fruitIds){const button=document.createElement('button');button.type='button';button.className='fruit-choice';button.append(picture(id));const label=document.createElement('span');label.textContent=fruitSpeech[id];button.append(label);button.onclick=()=>sayFrench(fruitSpeech[id],button);$('fruit-choices').append(button);}
 }
 
+function addFoodChoices(grid,foods){
+ for(const f of foods){
+  const b=document.createElement('button');b.className='food-choice';b.type='button';b.dataset.id=f.id;b.dataset.group=f.group;
+  b.setAttribute('aria-label',f.phrase);b.setAttribute('aria-pressed','false');
+  const img=document.createElement('img');img.src=foodImage(f.id);img.alt='';img.draggable=false;b.append(img);
+  b.onclick=()=>pick(f.id);grid.append(b);buttons.set(f.id,b);
+ }
+}
 function buildMenu(){
  buttons.clear();$('menu').replaceChildren();
  for(const [group,title] of [['plat','Le plat'],['dessert','Le dessert'],['boisson','Pour boire']]){
   const section=document.createElement('section');section.className='food-group';section.dataset.group=group;
   const h=document.createElement('h3');h.textContent=title;section.append(h);
-  if(group==='plat'){
-   const legend=document.createElement('div');legend.className='plate-legend';
-   for(const [key,text] of [['proteine','1 viande ou poisson'],['feculent','1 féculent'],['legume','1 légume']]){
-    const chip=document.createElement('span');chip.className='legend-'+key;chip.textContent=text;legend.append(chip);
+  if(group==='plat'&&activityMode==='oral'){
+   section.classList.add('oral-main-course');
+   for(const [key,label] of [
+    ['proteine','Viande, poisson ou œufs (facultatif)'],
+    ['feculent','Un féculent'],
+    ['legume','Un ou deux légumes']
+   ]){
+    const subgroup=document.createElement('div');subgroup.className='food-subgroup';subgroup.dataset.group=key;
+    const heading=document.createElement('h4');heading.textContent=label;subgroup.append(heading);
+    const row=document.createElement('div');row.className='food-grid food-row';
+    addFoodChoices(row,[...FOODS,...ORAL_FOODS].filter(f=>f.group===key));
+    subgroup.append(row);section.append(subgroup);
    }
-   section.append(legend);
+  }else{
+   if(group==='plat'){
+    const legend=document.createElement('div');legend.className='plate-legend';
+    for(const [key,text] of [['proteine','1 viande ou poisson'],['feculent','1 féculent'],['legume','1 légume']]){
+     const chip=document.createElement('span');chip.className='legend-'+key;chip.textContent=text;legend.append(chip);
+    }
+    section.append(legend);
+   }
+   const grid=document.createElement('div');grid.className='food-grid';
+   addFoodChoices(grid,FOODS.filter(f=>group==='plat'?['proteine','feculent','legume'].includes(f.group):f.group===group));
+   section.append(grid);
   }
-  const grid=document.createElement('div');grid.className='food-grid';
-  FOODS.filter(f=>group==='plat'?['proteine','feculent','legume'].includes(f.group):f.group===group).forEach(f=>{
-   const b=document.createElement('button');b.className='food-choice';b.type='button';b.dataset.id=f.id;b.dataset.group=f.group;
-   b.setAttribute('aria-label',f.phrase);b.setAttribute('aria-pressed','false');
-   const img=document.createElement('img');img.src=foodImage(f.id);img.alt='';img.draggable=false;b.append(img);
-   b.onclick=()=>pick(f.id);grid.append(b);buttons.set(f.id,b);
-  });
-  section.append(grid);$('menu').append(section);
+  $('menu').append(section);
  }
 }
 function renderCommand(sentences){
  $('commandText').replaceChildren(...sentences.map(text=>{const span=document.createElement('span');span.textContent=text;return span;}));
  $('command').setAttribute('aria-label','Écouter : '+sentences.join(' '));
 }
-function selectionComplete(){return GROUPS.every(group=>Boolean(selection[group]));}
+function selectionComplete(){
+ if(activityMode==='oral')return ['feculent','legume','dessert','boisson'].every(group=>Boolean(selection[group]));
+ return GROUPS.every(group=>Boolean(selection[group]));
+}
 function oralDescription(){
- const word=(group)=>selection[group]?foodById(selection[group]).phrase:'…';
+ const word=group=>selection[group]?foodById(selection[group]).phrase:'…';
+ // Protéine facultative et possibilité de choisir deux légumes.
+ const ingredients=[selection.proteine?word('proteine'):null,word('feculent'),word('legume'),selection.legume2?word('legume2'):null].filter(Boolean);
+ const plat=ingredients.length>1?ingredients.slice(0,-1).join(', ')+' et '+ingredients.at(-1):ingredients[0];
  return [
-  'Bonjour, je voudrais '+word('proteine')+' avec '+word('feculent')+' et '+word('legume')+'.',
+  'Bonjour, je voudrais '+plat+'.',
   'Pour le dessert, je voudrais '+word('dessert')+'.',
   'Et pour boire, je voudrais '+word('boisson')+'.'
  ];
 }
 function renderOralRound(){
- stopAudio();selection=emptyTray();locked=false;playing=true;
+ stopAudio();selection={...emptyTray(),legume2:null};locked=false;playing=true;
  $('next').hidden=true;$('verify').hidden=false;$('verify').textContent='Ma commande est prête ✓';
  $('progress').textContent='Et toi ? · Ma commande '+(round+1);
  $('character-title').textContent=round%2?'La fille commande':'Le garçon commande';
@@ -120,8 +145,8 @@ function renderOralRound(){
  $('character').alt=child==='garcon'?'Le garçon présente son plateau.':'La fille présente son plateau.';
  $('scene').dataset.avatar=child;
  $('listen-child').setAttribute('aria-label','Écouter ma commande');
- $('stage-hint').textContent='Choisis ton repas puis dis ta commande à ton camarade.';
- renderSelection();message('Choisis une viande ou un poisson, un féculent, un légume, un dessert et une boisson.');
+ $('stage-hint').textContent='Compose ton plat : un féculent, un ou deux légumes, et des produits animaux si tu veux.';
+ renderSelection();message('Choisis un féculent, un ou deux légumes, un dessert et une boisson. La viande, le poisson et les œufs sont facultatifs.');
 }
 function startOral(){
  activityMode='oral';stopAudio();playing=true;round=0;
@@ -135,15 +160,48 @@ function renderRound(){
  const sentences=describe(menus[round]);renderCommand(sentences);$('listen-child').setAttribute('aria-label',child==='garcon'?'Écouter la commande du garçon':'Écouter la commande de la fille');
  renderSelection();message('Écoute la commande, puis choisis les cinq éléments du plateau.');
 }
-function pick(id,fromTray=false){if(!playing||locked)return;selection=choose(selection,id);renderSelection();message(activityMode==='oral'?(selectionComplete()?'Ton plateau est complet. Dis ta commande à ton camarade !':'Continue : choisis cinq éléments, un de chaque catégorie.'):'Tu peux réécouter la commande avant de vérifier.');if(fromTray)buttons.get(id)?.focus({preventScroll:true});}
+function pick(id,fromTray=false){
+ if(!playing||locked)return;
+ if(activityMode==='oral'&&foodById(id)?.group==='legume'){
+  const vegetables=[selection.legume,selection.legume2].filter(Boolean);
+  if(vegetables.includes(id))vegetables.splice(vegetables.indexOf(id),1);
+  else if(vegetables.length<2)vegetables.push(id);
+  else {message('Tu peux choisir deux légumes maximum. Retire un légume pour en changer.');return;}
+  selection={...selection,legume:vegetables[0]||null,legume2:vegetables[1]||null};
+ }else selection=choose(selection,id);
+ renderSelection();
+ message(activityMode==='oral'?
+  (selectionComplete()?'Ta commande est prête ! Tu peux aussi ajouter un produit animal ou un deuxième légume.':'Continue : choisis un féculent, au moins un légume, un dessert et une boisson.') :
+  'Tu peux réécouter la commande avant de vérifier.');
+ if(fromTray)buttons.get(id)?.focus({preventScroll:true});
+}
 function renderSelection(){
  for(const zone of ['plate-foods','dessert-zone','drink-zone'])$(zone).replaceChildren();
- for(const group of GROUPS){const id=selection[group];if(!id)continue;const food=foodById(id),button=document.createElement('button');button.type='button';button.className='tray-item';button.dataset.id=id;button.dataset.group=group;button.setAttribute('aria-label','Retirer '+food.phrase);button.disabled=locked;const img=document.createElement('img');img.src=foodImage(id);img.alt='';button.append(img);button.onclick=()=>pick(id,true);$(group==='dessert'?'dessert-zone':group==='boisson'?'drink-zone':'plate-foods').append(button);}
- const count=Object.values(selection).filter(Boolean).length;$('tray-count').textContent=`${count} / 5 éléments`;$('clear').disabled=locked||count===0;
- for(const [id,b]of buttons){b.setAttribute('aria-pressed',String(selection[foodById(id).group]===id));b.disabled=locked;}
- if(activityMode==='oral'){renderCommand(oralDescription());$('verify').disabled=locked||!selectionComplete();}
+ const oral=activityMode==='oral';
+ $('plate-foods').classList.toggle('oral-plate',oral);
+ $('plate-foods').classList.toggle('without-protein',oral&&!selection.proteine);
+ $('plate-foods').classList.toggle('one-vegetable',oral&&!selection.legume2);
+ const selected=oral?[...GROUPS,'legume2']:GROUPS;
+ for(const group of selected){
+  const id=selection[group];if(!id)continue;
+  const food=foodById(id),button=document.createElement('button');button.type='button';
+  button.className='tray-item';button.dataset.id=id;button.dataset.group=group;
+  button.setAttribute('aria-label','Retirer '+food.phrase);button.disabled=locked;
+  const img=document.createElement('img');img.src=foodImage(id);img.alt='';button.append(img);
+  button.onclick=()=>pick(id,true);
+  $(group==='dessert'?'dessert-zone':group==='boisson'?'drink-zone':'plate-foods').append(button);
+ }
+ const count=Object.values(selection).filter(Boolean).length;
+ $('tray-count').textContent=oral?(count+' éléments choisis · 6 maximum'):(count+' / 5 éléments');
+ $('clear').disabled=locked||count===0;
+ for(const [id,b]of buttons){
+  const food=foodById(id);
+  const active=oral&&food.group==='legume'?(selection.legume===id||selection.legume2===id):selection[food.group]===id;
+  b.setAttribute('aria-pressed',String(active));b.disabled=locked;
+ }
+ if(oral){renderCommand(oralDescription());$('verify').disabled=locked||!selectionComplete();}
 }
-function listen(){if(!playing)return;if(activityMode==='oral'){if(!selectionComplete()){message('Complète d’abord ton plateau avant de réécouter ta commande.');return;}sayFrench(describe(selection).join(' '),$('command'));return;}const menu=menus[round];if(menu.feculent==='riz'||synthFoods.has(menu.dessert))sayFrench(describe(menu).join(' '),$('command'));else speech.play(audioKeys(menu,avatar()),$('command'));}
+function listen(){if(!playing)return;if(activityMode==='oral'){if(!selectionComplete()){message('Complète d’abord ton plateau avant de réécouter ta commande.');return;}sayFrench(oralDescription().join(' '),$('command'));return;}const menu=menus[round];if(menu.feculent==='riz'||synthFoods.has(menu.dessert))sayFrench(describe(menu).join(' '),$('command'));else speech.play(audioKeys(menu,avatar()),$('command'));}
 $('discover').onclick=()=>openDiscovery();
 $('discover-back').onclick=()=>{stopAudio();$('discovery').hidden=true;$('home').hidden=false;};
 $('tab-plats').onclick=()=>{vocabStage='plats1';renderVocabulary();};
@@ -152,13 +210,13 @@ $('vocab-fruits').onclick=showFruitGallery;
 $('vocab-next').onclick=()=>{if(vocabStage==='plats1'){vocabStage='plats2';renderVocabulary();}else if(vocabStage==='plats2'){vocabStage='desserts';renderVocabulary();}else startGame();};
 $('start').onclick=startGame;$('start-oral').onclick=startOral;$('command').onclick=listen;$('listen-child').onclick=listen;
 $('back').onclick=()=>{stopAudio();playing=false;$('play').hidden=true;$('home').hidden=false;};
-$('clear').onclick=()=>{if(!locked){selection=emptyTray();renderSelection();message('Le plateau est vide. Tu peux recommencer.');}};
+$('clear').onclick=()=>{if(!locked){selection=activityMode==='oral'?{...emptyTray(),legume2:null}:emptyTray();renderSelection();message('Le plateau est vide. Tu peux recommencer.');}};
 $('verify').onclick=()=>{
  if(activityMode==='oral'){
-  if(!selectionComplete()){message('Choisis les cinq éléments du repas.');return;}
+  if(!selectionComplete()){message('Choisis un féculent, au moins un légume, un dessert et une boisson.');return;}
   locked=true;stopAudio();renderSelection();$('verify').hidden=true;$('next').hidden=false;
   $('next').textContent='Nouvelle commande ↻';
-  message('Commande prête ! Dis-la à ton camarade : un plat, un dessert et une boisson.',true);
+  message('Commande prête ! Présente ton plat, ton dessert et ta boisson à ton camarade.',true);
   return;
  }
  if(matches(selection,menus[round])){
