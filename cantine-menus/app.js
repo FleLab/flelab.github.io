@@ -1,5 +1,5 @@
 import {FOODS,ORAL_FOODS,GROUPS,foodById,foodImage} from './data.js?v=3';
-import {emptyTray,choose,describe,audioKeys,matches,newMenus} from './logic.js?v=2';
+import {emptyTray,choose,describe,audioKeys,matches,newMenus} from './logic.js?v=3';
 import {SpeechPlayer} from './audio.js?v=1';
 const $=id=>document.getElementById(id);
 const speech=new SpeechPlayer(text=>message(text,false));
