@@ -119,39 +119,13 @@ a.button { display: inline-flex; align-items: center; justify-content: center; t
 .pair-image span { position: absolute; right: 5px; bottom: 0; background: #e5f7e9; border-radius: 5px; padding-inline: 4px; font-size: .75rem; }
 .pair-word { line-height: 1.1; padding: 4px; }
 .scene {
+  display: block;
   width: min(100%, 880px);
   aspect-ratio: 8 / 3;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  object-fit: cover;
   border-radius: 15px;
   background: #dbeef8;
 }
-.scene canvas { display: block; width: 100%; height: 100%; }
-.destination { position: absolute; width: 27%; height: 60%; left: 64%; bottom: 26%; object-fit: contain; object-position: center bottom; }
-.destination.montagne { width: 36%; left: 58%; bottom: 24%; height: 73%; }
-.destination.campagne { width: 30%; left: 62%; bottom: 26%; }
-.vehicle { position: absolute; left: 17%; bottom: 10%; width: 27%; }
-.vehicle.air { bottom: 25%; }
-.vehicle.water { bottom: 12%; left: 12%; }
-.vehicle-fusee { left: 30%; width: 9%; transform: rotate(31deg); }
-.vehicle-montgolfiere { left: 26%; width: 14%; }
-.vehicle-pied { left: 25%; bottom: 10%; width: 12%; }
-.vehicle-ski { left: 28%; width: 16%; transform: rotate(18deg); }
-.vehicle-trottinette { width: 21%; }
-.vehicle .model { width: 100%; display: block; }
-.vehicle .flip { transform: scaleX(-1); }
-.face, .rider-shirt {
-  position: absolute;
-  left: var(--face-x);
-  top: var(--face-y);
-  width: var(--face-size);
-  transform: translate(-50%, -54%);
-}
-.vehicle-fusee .face { transform: translate(-50%, -54%) rotate(-31deg); }
-.vehicle-ski .face { transform: translate(-50%, -54%) rotate(-18deg); }
-.rider-shirt { transform: translate(-50%, 9%) rotate(12deg); height: 31%; border-radius: 48% 40% 24% 26%; background: #477c96; border: 1px solid #365c73; }
-.rider-shirt.girl { background: #bc728d; border-color: #9c546b; }
 .phrase-form { width: min(100%, 880px); display: grid; justify-items: center; gap: clamp(4px, .9vh, 9px); }
 .sentence-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
 .sentence-row select, .fixed-word {

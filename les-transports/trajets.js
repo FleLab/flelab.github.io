@@ -30,16 +30,42 @@ export const series = [
 
 export const transports = series.flatMap(set => set.items);
 const transportsById = new Map(transports.map(item => [item.id, item]));
-export const places = [
-  ['ecole', 'à l’école', ['pied', 'velo', 'voiture', 'train', 'bus', 'trottinette']],
-  ['montagne', 'à la montagne', ['ski', 'montgolfiere', 'train', 'voiture', 'pied', 'bus']],
-  ['mer', 'à la mer', ['bateau', 'sous-marin', 'train', 'voiture', 'velo', 'bus']],
-  ['campagne', 'à la campagne', ['velo', 'pied', 'moto', 'camion', 'montgolfiere', 'voiture']],
-  ['ville', 'en ville', ['train', 'voiture', 'bus', 'velo', 'moto', 'trottinette', 'camion', 'pied']],
-  ['lune', 'sur la Lune', ['fusee']],
-  ['france', 'en France', ['avion', 'train', 'voiture', 'bus', 'bateau']],
-  ['malaisie', 'en Malaisie', ['avion', 'train', 'voiture', 'bus', 'bateau']],
-].map(([id, label, allowed]) => ({ id, label, allowed }));
+const destinations = [
+  ['ecole', 'à l’école', [
+    ['pied', 'Elle'], ['velo', 'Il'], ['voiture', 'Il'], ['train', 'Il'], ['bus', 'Elle'], ['trottinette', 'Il'],
+  ]],
+  ['montagne', 'à la montagne', [
+    ['ski', 'Elle'], ['montgolfiere', 'Elle'], ['train', 'Il'],
+  ]],
+  ['mer', 'à la mer', [
+    ['bateau', 'Elle'], ['sous-marin', 'Il'], ['voiture', 'Elle'], ['train', 'Elle'],
+  ]],
+  ['campagne', 'à la campagne', [
+    ['velo', 'Elle'], ['moto', 'Elle'], ['camion', 'Il'],
+  ]],
+  ['ville', 'en ville', [
+    ['train', 'Elle'], ['bus', 'Il'], ['trottinette', 'Elle'], ['pied', 'Il'],
+  ]],
+  ['lune', 'sur la Lune', [
+    ['fusee', 'Il'], ['fusee', 'Elle'],
+  ]],
+  ['france', 'en France', [
+    ['avion', 'Elle'], ['train', 'Il'], ['voiture', 'Elle'],
+  ]],
+  ['malaisie', 'en Malaisie', [
+    ['avion', 'Il'], ['train', 'Elle'], ['voiture', 'Il'],
+  ]],
+];
+
+const scenesByPlace = new Map();
+export const places = destinations.map(([id, label, entries]) => {
+  const place = { id, label };
+  scenesByPlace.set(place, entries.map(([transportId, pronoun]) => ({
+    place, transport: transportsById.get(transportId), pronoun,
+    artwork: id + '-' + transportId + '-' + pronoun.toLowerCase(),
+  })));
+  return place;
+});
 
 export function shuffle(items) {
   const result = [...items];
@@ -51,16 +77,26 @@ export function shuffle(items) {
 }
 
 export function makeTrajets() {
-  const destinations = shuffle(places);
-  const queues = new Map(destinations.map(place => [place, shuffle(place.allowed)]));
-  const cast = shuffle(Array.from({ length: 10 }, (_, index) => index % 2 ? 'Elle' : 'Il'));
-  const rounds = [...destinations, ...shuffle(destinations.filter(place => place.allowed.length > 1)).slice(0, 2)];
-  const used = new Set();
-  return shuffle(rounds.map((place, index) => {
-    const choices = queues.get(place);
-    const id = choices.find(option => !used.has(option)) ?? choices[0];
-    choices.splice(choices.indexOf(id), 1);
-    used.add(id);
-    return { place, transport: transportsById.get(id), pronoun: cast[index] };
-  }));
+  const extraPlaces = shuffle(places.filter(place => place.id !== 'lune')).slice(0, 2);
+  const rounds = shuffle([...places, ...extraPlaces]);
+
+  function pick(index, boysLeft, chosen) {
+    if (boysLeft < 0 || boysLeft > rounds.length - index) return null;
+    if (index === rounds.length) return chosen;
+
+    const usedTransports = new Set(chosen.map(scene => scene.transport));
+    const usedRank = scene => Number(usedTransports.has(scene.transport));
+    const options = shuffle(scenesByPlace.get(rounds[index]))
+      .filter(scene => !chosen.includes(scene))
+      .sort((a, b) => usedRank(a) - usedRank(b));
+
+    for (const scene of options) {
+      const remaining = boysLeft - Number(scene.pronoun === 'Il');
+      const result = pick(index + 1, remaining, [...chosen, scene]);
+      if (result) return result;
+    }
+    return null;
+  }
+
+  return pick(0, 5, []);
 }

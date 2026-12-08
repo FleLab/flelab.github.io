@@ -1,6 +1,5 @@
 import { shuffleVocabulary } from '../word-order.js';
-import { makeTrajets, places, series, shuffle, transports } from './trajets.js';
-import { createScene } from './scene.js?v=3';
+import { makeTrajets, places, series, shuffle, transports } from './trajets.js?v=2';
 
 const app = document.querySelector('#app');
 const navigation = [
@@ -251,7 +250,7 @@ function phrases(title, key) {
       finish(title, null, key, 'Bravo, tu as construit les 10 phrases !');
       return;
     }
-    const { place, transport, pronoun } = scenes[index];
+    const { place, transport, pronoun, artwork } = scenes[index];
     const panel = activity(title, null, 'phrases', element('span', 'progress', (index + 1) + ' / 10'));
     const form = element('form', 'phrase-form');
     const row = element('div', 'sentence-row');
@@ -293,7 +292,11 @@ function phrases(title, key) {
       next.hidden = false;
       next.focus();
     });
-    panel.append(createScene(place.id, transport.id, pronoun), form);
+    const scene = element('img', 'scene');
+    scene.src = 'assets/trajets/' + artwork + '.webp';
+    scene.alt = 'Scène du trajet à décrire';
+    scene.draggable = false;
+    panel.append(scene, form);
   }
   round();
 }
