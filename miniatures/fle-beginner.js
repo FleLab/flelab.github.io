@@ -44,6 +44,16 @@
     'atelier-visages': 'atelier-des-visages'
   };
   const configs = {
+    'les-transports': list('Les moyens de transport',
+      activity('Découvrir · Série 1', 'a[href="#discover-1"]'), [
+        activity('Découvrir · Série 2', 'a[href="#discover-2"]'),
+        activity('Trouve le transport · Série 1', 'a[href="#quiz-1"]'),
+        activity('Trouve le transport · Série 2', 'a[href="#quiz-2"]'),
+        activity('Associe le mot et l’image · Série 1', 'a[href="#pairs-1"]'),
+        activity('Associe le mot et l’image · Série 2', 'a[href="#pairs-2"]'),
+        activity('Construis la phrase', 'a[href="#phrase-1"]'),
+        activity('Choisis aussi à ou en', 'a[href="#phrase-2"]')
+      ], { nativeMenu: true }),
     'les-metiers': list('Les métiers', activity('Découvrir','[data-mode="discover"]'),
       [activity('Trouve le portrait','[data-mode="portraits"]'),activity('Change le genre','[data-mode="gender"]')]),
     'les-lieux-de-la-ville': list('Les lieux de la ville', activity('Découvrir','[data-mode="discover"]'),
@@ -131,7 +141,7 @@
   }
 
   function init() {
-    if (document.querySelector('#fle-game-menu')) return;
+    if (document.querySelector('#fle-game-menu') || (game.nativeMenu && document.querySelector('[data-fle-native-menu]'))) return;
     const available = item => !item.optional || [...document.querySelectorAll(item.selector)].some(el => !el.hidden && !el.disabled);
     const discovery = Array.isArray(game.discovery) ? { title: 'Découvrir', vocabulary: game.discovery } : game.discovery;
     const choices = [discovery, ...game.games.filter(available)];

@@ -13,7 +13,7 @@
     'familles-aliments', 'jeu-de-loie-quatre-verbes', 'jeu-de-loie-verbes-et-mots-interrogatifs',
     'la-cuisine', 'la-maison', 'la-meteo-du-jour', 'la-meteo', 'la-nourriture',
     'la-routine-quotidienne', 'le-bulletin-meteo', 'le-corps-humain', 'les-detectives-des-questions',
-    'les-drapeaux', 'les-matieres-a-lecole', 'les-mots-de-noel', 'les-nationalites',
+    'les-drapeaux', 'les-matieres-a-lecole', 'les-mots-de-noel', 'les-nationalites', 'les-transports',
     'les-lieux-de-la-ville', 'les-prepositions-de-lieu', 'les-vetements', 'marche-fruits', 'pique-nique-famille', 'quiestcevetements',
     'tour-du-monde-des-verbes', 'vacances-et-fetes'
   ]);
