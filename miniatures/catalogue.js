@@ -11,7 +11,7 @@
     'atelier-des-verbes', 'atelier-habillage', 'atelier-repas', 'au-restaurant', 'cafe-boissons',
     'cantine-menus', 'compose-salade', 'dans-la-classe', 'dire-voir-prendre-venir', 'en-ville',
     'familles-aliments', 'jeu-de-loie-quatre-verbes', 'jeu-de-loie-verbes-et-mots-interrogatifs',
-    'la-cuisine', 'la-maison', 'la-meteo-du-jour', 'la-meteo', 'la-nourriture',
+    'les-repas-de-la-journee', 'la-cuisine', 'la-maison', 'la-meteo-du-jour', 'la-meteo', 'la-nourriture',
     'la-routine-quotidienne', 'le-bulletin-meteo', 'le-corps-humain', 'les-detectives-des-questions',
     'les-drapeaux', 'les-matieres-a-lecole', 'les-mots-de-noel', 'les-nationalites', 'les-transports',
     'les-lieux-de-la-ville', 'les-prepositions-de-lieu', 'les-vetements', 'marche-fruits', 'pique-nique-famille', 'quiestcevetements',

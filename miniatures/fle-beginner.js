@@ -91,6 +91,8 @@
       [activity('Servir les boissons','#serving'),oral()]),
     'cantine-menus': list('À la cantine', activity('Découvrir','#discover'),
       [activity('Préparer les plateaux','#start'),oral('#start-oral')]),
+    'les-repas-de-la-journee': list('Les repas de la journée', activity('Découvrir','#start-discover'),
+      [activity('Préparer les repas','#start-play')]),
     'au-restaurant': list('Au restaurant', activity('Découvrir','#start-discover'),
       [activity('Prendre les commandes','#start-play')], { levels: ['images','mots'] }),
     'atelier-repas': list('À table', foods,

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19345c">
+  <title>Les repas de la journée · FLE Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../fullscreen.js?v=1" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a href="../" target="_top" data-fle-portal-back>← Tous les jeux</a>
+    <h1>Les repas de la journée</h1>
+    <div data-fullscreen-slot></div>
+  </header>
+  <main>
+    <nav class="tabs" aria-label="Activités">
+      <button id="start-discover" type="button" aria-controls="discover" aria-pressed="true">1 · Découvrir</button>
+      <button id="start-play" type="button" aria-controls="play" aria-pressed="false">2 · Jouer</button>
+    </nav>
+    <section id="discover" aria-label="Découvrir les repas et les aliments">
+      <div id="moments"></div>
+      <h2>Les nouveaux aliments</h2>
+      <div id="vocabulary"></div>
+    </section>
+    <section id="play" hidden aria-label="Préparer les repas">
+      <div id="round">
+        <div class="round-heading"><h2 id="meal-title"></h2><span id="progress"></span></div>
+        <div class="play-layout">
+          <div class="stage">
+            <div id="scene" class="scene">
+              <img id="child" alt="" width="800" height="800">
+              <div id="setting" class="setting" aria-label="Assiettes et boisson de l’enfant"></div>
+            </div>
+            <div class="order">
+              <button id="listen" class="sound" type="button" aria-label="Écouter toute la commande">🔊</button>
+              <div>
+                <h3 id="speaker"></h3>
+                <ul id="lines"></ul>
+              </div>
+            </div>
+          </div>
+          <div id="choices" aria-label="Choisir les aliments"></div>
+        </div>
+        <div class="actions">
+          <p id="feedback" role="status"></p>
+          <button id="check" class="primary" type="button" disabled>Vérifier le repas</button>
+          <button id="next" class="primary" type="button" hidden>Repas suivant →</button>
+        </div>
+      </div>
+      <section id="results" hidden aria-labelledby="final-title">
+        <img src="assets/cuisine.jpg" alt="">
+        <h2 id="final-title" tabindex="-1">Les huit repas sont prêts !</h2>
+        <p id="score"></p>
+        <button id="replay" class="primary" type="button">Rejouer</button>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

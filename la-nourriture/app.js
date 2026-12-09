@@ -95,6 +95,15 @@ const JEUX = [
         emoji: '🍽️',
         couleur: 'vest',
         url: '../au-restaurant/'
+      },
+      {
+        titre: 'Les repas de la journée',
+        description: 'Découvre les quatre repas et prépare les assiettes de Léo et de Lina.',
+        categorie: 'Jeu 10',
+        niveau: 'Débutant',
+        emoji: '🍽️',
+        couleur: 'vest',
+        url: '../les-repas-de-la-journee/'
       }
  ];
 const games=document.getElementById('games'),player=document.getElementById('player'),frame=document.getElementById('frame'),playertitle=document.getElementById('playertitle'),extern=document.getElementById('extern');
