@@ -60,49 +60,80 @@ h2, h3 { margin: 0; }
 .scene {
   position: relative;
   isolation: isolate;
-  height: clamp(160px, 42dvh, 388px);
+  width: min(100%, 63dvh, 582px);
+  aspect-ratio: 3 / 2;
+  margin-inline: auto;
   border-radius: 16px;
   overflow: hidden;
-  background: #eee0d3 center 52% / cover no-repeat;
-  container-type: size;
+  background: #eee0d3;
 }
-#child, .setting {
+.table-scene {
   position: absolute;
-  left: 50%;
-  bottom: -2%;
-  transform: translateX(-50%);
-  width: min(78cqw, 99cqh);
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-#child { height: auto; display: block; }
-.setting { aspect-ratio: 1; }
+.setting {
+  position: absolute;
+  inset: 81% 19% 4%;
+}
+.with-tray .setting {
+  inset: 83% 18% 3%;
+}
+.scene[data-room="salon"] .setting {
+  inset: 66% 26% 22% 28%;
+}
+.scene[data-room="salon"][data-child="lina"] .setting {
+  inset: 75% 28% 12% 26%;
+}
+.with-tray .setting::before {
+  content: "";
+  position: absolute;
+  inset: -9% -2% -6%;
+  background: linear-gradient(170deg, #7f9f91, #506f64);
+  border: 3px solid #afc7ad;
+  border-radius: 13% 13% 9% 9% / 19% 19% 13% 13%;
+  box-shadow: inset 0 0 0 1px #496c60, inset 0 -4px 0 #3e5d52, 0 4px 5px #44301f60;
+  transform: perspective(390px) rotateX(22deg);
+}
 .plate, .cup {
   position: absolute;
-  bottom: 4%;
-  height: 18%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .plate {
+  bottom: 2%;
+  height: 73%;
+  width: 42%;
+  left: 29%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #fffdf5 53%, #d9d5ca 56%, #f9f5ec 62%);
-  box-shadow: 0 2px 2px #3c2c2348;
-  width: 47%;
-  left: 23%;
+  background: radial-gradient(ellipse at 48% 37%, #fffdf5 44%, #e3dbca 50%, #f7f2e9 56%, #fffaf0 64%, #d4cdc0 78%);
+  box-shadow: 0 2px 0 #c4b5a0, 0 4px 5px #49301d65;
 }
 .cup {
-  left: 70%;
-  width: 17%;
-  border-bottom: 3px solid #c0b4a0;
-  border-radius: 50%;
+  left: 72%;
+  bottom: 37%;
+  width: 19%;
+  height: 106%;
 }
-.complete-menu .plate[data-position="0"] { left: 11%; width: 23%; height: 14%; }
-.complete-menu .plate[data-position="1"] { left: 33%; width: 34%; }
-.complete-menu .plate[data-position="2"] { left: 64%; width: 23%; height: 14%; }
-.complete-menu .cup { bottom: 15%; left: 76%; width: 15%; height: 19%; }
-.plate img, .cup img { min-width: 0; width: 85%; max-height: 140%; object-fit: contain; filter: drop-shadow(0 2px 1px #6c4a4324); }
-.plate img:only-child { width: 78%; }
-.complete-menu .plate[data-position="1"] img { max-height: 127%; }
+.complete-menu .plate[data-position="0"] { left: 5%; bottom: 25%; width: 23%; height: 54%; }
+.complete-menu .plate[data-position="1"] { left: 28%; width: 36%; }
+.complete-menu .plate[data-position="2"] { left: 64%; bottom: 8%; width: 21%; height: 54%; }
+.complete-menu .cup { left: 84%; bottom: 37%; width: 15%; height: 92%; }
+.plate img, .cup img {
+  min-width: 0;
+  width: 48%;
+  height: 132%;
+  object-fit: contain;
+  object-position: center bottom;
+  align-self: end;
+  margin-bottom: 5%;
+  filter: drop-shadow(0 2px 1px #45302048);
+}
+.plate img:only-child, .cup img { width: 83%; }
+.cup img { height: 100%; margin-bottom: 0; }
 .order { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 7px; padding: 7px; }
 .order h3 { font-size: .88rem; padding-left: 3px; }
 .sound { padding: 4px 6px; min-width: 34px; border: 1px solid var(--border); border-radius: 9px; background: #edf3ff; }
@@ -134,7 +165,7 @@ h2, h3 { margin: 0; }
   .top { grid-template-columns: auto 1fr auto; padding-inline: 6px; }
   .top a { font-size: .7rem; }
   .play-layout { grid-template-columns: 1fr; gap: 5px; }
-  .scene { height: clamp(105px, 24dvh, 235px); }
+  .scene { width: min(100%, 36dvh, 352px); }
   .food { height: clamp(34px, 5.2dvh, 52px); }
   .category { padding: 2px 4px 3px; }
   .category h3 { margin-bottom: 1px; }
@@ -149,7 +180,7 @@ h2, h3 { margin: 0; }
   .tabs { margin-bottom: 5px; }
   .tabs button, .primary { padding-block: 5px; }
   .round-heading { margin-bottom: 4px; }
-  .scene { height: clamp(110px, 35dvh, 240px); }
+  .scene { width: min(100%, 54dvh, 360px); }
   .food { height: clamp(29px, 8.9dvh, 60px); }
   .category { padding-block: 2px 3px; }
   .actions { margin-top: 3px; min-height: 30px; }

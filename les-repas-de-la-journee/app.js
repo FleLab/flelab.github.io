@@ -1,10 +1,11 @@
 const byId = id => document.getElementById(id);
 const characters = [
-  { name: 'Léo', image: 'garcon-plateau.webp' },
-  { name: 'Lina', image: 'fille-plateau.webp' }
+  { name: 'Léo', id: 'leo' },
+  { name: 'Lina', id: 'lina' }
 ];
 const cantineAssets = '../cantine-menus/assets/';
 const imagePath = id => foods[id].image || cantineAssets + id + '.webp';
+const scenePath = (meal, character) => 'assets/' + meal.scene + '-' + character.id + '.jpg';
 
 function element(tag, className, label) {
   const node = document.createElement(tag);
@@ -107,10 +108,19 @@ function showRound() {
   optionButtons = [];
   byId('meal-title').textContent = meal.moment + ' · ' + meal.name;
   byId('progress').textContent = (turn + 1) + ' / ' + rounds.length;
-  byId('child').src = cantineAssets + character.image;
-  byId('child').alt = character.name;
-  byId('scene').style.backgroundImage = 'url("assets/' + meal.scene + '.jpg")';
-  byId('scene').setAttribute('aria-label', character.name + ' ' + meal.room);
+  const scene = byId('scene');
+  const illustration = byId('table-scene');
+  illustration.src = scenePath(meal, character);
+  illustration.alt = character.name + ' à table ' + meal.room;
+  const hasTray = meal.scene === 'cantine';
+  scene.dataset.room = meal.scene;
+  scene.dataset.child = character.id;
+  scene.classList.toggle('with-tray', hasTray);
+  const nextRound = rounds[turn + 1];
+  if (nextRound) new Image().src = scenePath(nextRound.meal, characters[(turn + 1) % characters.length]);
+  const setting = byId('setting');
+  setting.classList.toggle('complete-menu', wanted.length === 4);
+  setting.setAttribute('aria-label', hasTray ? 'Plateau de ' + character.name : 'Couvert de ' + character.name);
   byId('speaker').textContent = character.name + ' dit…';
   byId('feedback').textContent = '';
   byId('check').hidden = false;
@@ -172,7 +182,6 @@ function updateSelection() {
     button.setAttribute('aria-pressed', selected[index].includes(id));
   }
   const setting = byId('setting');
-  setting.classList.toggle('complete-menu', wanted.length === 4);
   setting.replaceChildren(...selected.map((ids, index) => {
     const dish = element('div', index === selected.length - 1 ? 'cup' : 'plate');
     dish.dataset.position = index;
