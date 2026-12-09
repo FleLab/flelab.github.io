@@ -42,7 +42,8 @@ function shuffled(values) {
 
 function foodList(ids) {
   const labels = ids.map(id => foods[id].name);
-  return labels.length === 1 ? labels[0] : labels.join(' et ');
+  if (labels.length === 1) return labels[0];
+  return labels.slice(0, -1).join(', ') + ' et ' + labels.at(-1);
 }
 
 function buildDiscovery() {
@@ -68,46 +69,62 @@ function buildDiscovery() {
   }
 }
 
-let rounds = [];
-let turn = 0;
-let firstTry = 0;
-let missed = false;
-let locked = false;
-let selected = [];
+const tabs = { discover: 'start-discover', play: 'start-play', free: 'start-free' };
+const games = {};
+let mode;
+let game;
 let command = [];
 let optionButtons = [];
 
 function newGame() {
-  const orderPairs = meals.map(meal => shuffled(meal.orders).slice(0, 2));
-  rounds = [0, 1].flatMap(cycle => {
-    const indices = cycle === 0 ? [0, 1, 2, 3] : [1, 2, 3, 0];
-    return indices.map(index => ({ meal: meals[index], wanted: orderPairs[index][cycle] }));
-  });
-  turn = 0;
-  firstTry = 0;
-  byId('round').hidden = false;
-  byId('results').hidden = true;
-  showRound();
+  let rounds;
+  if (mode === 'free') {
+    rounds = meals.map(meal => ({ meal }));
+  } else {
+    const orderPairs = meals.map(meal => shuffled(meal.orders).slice(0, 2));
+    rounds = [0, 1].flatMap(cycle => {
+      const indices = cycle === 0 ? [0, 1, 2, 3] : [1, 2, 3, 0];
+      return indices.map(index => ({ meal: meals[index], wanted: orderPairs[index][cycle] }));
+    });
+  }
+  game = games[mode] = { rounds, turn: 0, firstTry: 0 };
+  beginRound();
+  showGame();
+}
+
+function beginRound() {
+  const { meal } = game.rounds[game.turn];
+  game.selected = meal.groups.map(() => []);
+  game.missed = false;
+  game.locked = false;
+  game.feedback = '';
 }
 
 function showPanel(panel) {
-  const playing = panel === 'play';
-  byId('discover').hidden = playing;
-  byId('play').hidden = !playing;
-  byId('start-play').setAttribute('aria-pressed', playing);
-  byId('start-discover').setAttribute('aria-pressed', !playing);
-  if (playing && rounds.length === 0) newGame();
+  mode = panel;
+  byId('discover').hidden = panel !== 'discover';
+  byId('play').hidden = panel === 'discover';
+  for (const [name, id] of Object.entries(tabs)) byId(id).setAttribute('aria-pressed', name === panel);
+  if (panel === 'discover') return;
+  game = games[panel];
+  if (game) showGame();
+  else newGame();
+}
+
+function showGame() {
+  byId('round').hidden = Boolean(game.finished);
+  byId('results').hidden = !game.finished;
+  if (game.finished) showResults();
+  else showRound();
 }
 
 function showRound() {
-  const { meal, wanted } = rounds[turn];
-  const character = characters[turn % characters.length];
-  missed = false;
-  locked = false;
-  selected = wanted.map(() => []);
+  const { meal, wanted } = game.rounds[game.turn];
+  const character = characters[game.turn % characters.length];
+  const free = !wanted;
   optionButtons = [];
   byId('meal-title').textContent = meal.moment + ' · ' + meal.name;
-  byId('progress').textContent = (turn + 1) + ' / ' + rounds.length;
+  byId('progress').textContent = (game.turn + 1) + ' / ' + game.rounds.length;
   const scene = byId('scene');
   const illustration = byId('table-scene');
   illustration.src = scenePath(meal, character);
@@ -116,22 +133,83 @@ function showRound() {
   scene.dataset.room = meal.scene;
   scene.dataset.child = character.id;
   scene.classList.toggle('with-tray', hasTray);
-  const nextRound = rounds[turn + 1];
-  if (nextRound) new Image().src = scenePath(nextRound.meal, characters[(turn + 1) % characters.length]);
+  const nextRound = game.rounds[game.turn + 1];
+  if (nextRound) new Image().src = scenePath(nextRound.meal, characters[(game.turn + 1) % characters.length]);
   const setting = byId('setting');
-  setting.classList.toggle('complete-menu', wanted.length === 4);
-  setting.setAttribute('aria-label', hasTray ? 'Plateau de ' + character.name : 'Couvert de ' + character.name);
-  byId('speaker').textContent = character.name + ' dit…';
-  byId('feedback').textContent = '';
-  byId('check').hidden = false;
-  byId('next').hidden = true;
-  byId('next').textContent = turn === rounds.length - 1 ? 'Voir mon résultat →' : 'Repas suivant →';
+  setting.classList.toggle('complete-menu', meal.groups.length === 4);
+  setting.setAttribute('aria-label', free ? 'Mon couvert' : (hasTray ? 'Plateau de ' : 'Couvert de ') + character.name);
+  byId('speaker').textContent = free ? 'Et toi, que veux-tu manger ?' : character.name + ' dit…';
+  byId('listen').setAttribute('aria-label', free ? 'Écouter mon menu' : 'Écouter toute la commande');
+  byId('check').textContent = free ? 'Mon menu est prêt' : 'Vérifier le repas';
+  byId('next').textContent = game.turn < game.rounds.length - 1
+    ? 'Repas suivant →'
+    : free ? 'Terminer →' : 'Voir mon résultat →';
 
-  const starts = wanted.length === 4
+  byId('choices').replaceChildren(...meal.groups.map(([name, items], index) => {
+    const section = element('section', 'category');
+    const label = element('h3', '', name);
+    label.id = 'category-' + index;
+    section.setAttribute('aria-labelledby', label.id);
+    section.append(label);
+    if (name === 'Plat') {
+      const parts = element('div', 'main-options');
+      for (const [part, ids] of items) {
+        const subgroup = element('div', 'main-part');
+        subgroup.setAttribute('role', 'group');
+        subgroup.setAttribute('aria-label', part);
+        subgroup.append(element('h4', '', part), optionRow(ids, index, ids));
+        parts.append(subgroup);
+      }
+      section.append(parts);
+    } else {
+      section.append(optionRow(items, index));
+    }
+    return section;
+  }));
+  updateSelection();
+}
+
+function optionRow(ids, index, slot) {
+  const row = element('div', 'options');
+  row.style.setProperty('--columns', ids.length);
+  row.append(...shuffled(ids).map(id => {
+    const button = element('button', 'food');
+    button.setAttribute('aria-label', foods[id].name);
+    button.append(picture(imagePath(id)));
+    button.addEventListener('click', () => choose(index, id, slot));
+    optionButtons.push({ button, id, index });
+    return button;
+  }));
+  return row;
+}
+
+function choose(index, id, slot) {
+  if (game.locked) return;
+  const { wanted } = game.rounds[game.turn];
+  const list = game.selected[index];
+  const found = list.indexOf(id);
+  if (found !== -1) {
+    list.splice(found, 1);
+  } else {
+    const capacity = wanted?.[index].length ?? (index === 0 && game.selected.length === 2 ? 2 : 1);
+    const replaced = slot ? list.findIndex(food => slot.includes(food)) : list.length === capacity ? 0 : -1;
+    if (replaced >= 0) list.splice(replaced, 1);
+    list.push(id);
+  }
+  game.feedback = '';
+  updateSelection();
+}
+
+function updateCommand(menu, free) {
+  const starts = menu.length === 4
     ? ['En entrée, je voudrais ', 'Comme plat, je voudrais ', 'En dessert, je voudrais ', 'À boire, je voudrais ']
     : ['Je voudrais ', 'À boire, je voudrais '];
-  command = wanted.map((ids, index) => starts[index] + foodList(ids) + '.');
-
+  command = menu.flatMap((ids, index) => ids.length ? [starts[index] + foodList(ids) + '.'] : []);
+  if (free && command.length === 0) {
+    command = [menu.length === 4
+      ? 'Choisis une entrée, une protéine, un féculent, un légume, un dessert et une boisson.'
+      : 'Choisis un ou deux aliments et une boisson.'];
+  }
   byId('lines').replaceChildren(...command.map(line => {
     const item = element('li');
     const button = element('button', 'line', line);
@@ -139,106 +217,90 @@ function showRound() {
     item.append(button);
     return item;
   }));
-
-  byId('choices').replaceChildren(...meal.groups.map(([name, ids], index) => {
-    const section = element('section', 'category');
-    const choices = element('div', 'options');
-    const label = element('h3', '', name);
-    label.id = 'category-' + index;
-    section.setAttribute('aria-labelledby', label.id);
-    choices.style.setProperty('--columns', ids.length);
-    choices.append(...shuffled(ids).map(id => {
-      const button = element('button', 'food');
-      button.setAttribute('aria-label', foods[id].name);
-      button.append(picture(imagePath(id)));
-      button.addEventListener('click', () => choose(index, id));
-      optionButtons.push({ button, id, index });
-      return button;
-    }));
-    section.append(label, choices);
-    return section;
-  }));
-  updateSelection();
-}
-
-function choose(index, id) {
-  if (locked) return;
-  const list = selected[index];
-  const found = list.indexOf(id);
-  if (found !== -1) {
-    list.splice(found, 1);
-  } else {
-    const capacity = rounds[turn].wanted[index].length;
-    if (list.length === capacity) list.shift();
-    list.push(id);
-  }
-  byId('feedback').textContent = '';
-  updateSelection();
 }
 
 function updateSelection() {
-  const { meal, wanted } = rounds[turn];
+  const { meal, wanted } = game.rounds[game.turn];
   for (const { button, id, index } of optionButtons) {
-    button.setAttribute('aria-pressed', selected[index].includes(id));
+    button.setAttribute('aria-pressed', game.selected[index].includes(id));
+    button.disabled = game.locked;
   }
-  const setting = byId('setting');
-  setting.replaceChildren(...selected.map((ids, index) => {
-    const dish = element('div', index === selected.length - 1 ? 'cup' : 'plate');
+
+  const menu = game.selected.map((ids, index) => {
+    const [label, options] = meal.groups[index];
+    if (label !== 'Plat') return ids;
+    return options.flatMap(([, choices]) => ids.filter(id => choices.includes(id)));
+  });
+
+  byId('setting').replaceChildren(...menu.map((ids, index) => {
+    const dish = element('div', index === menu.length - 1 ? 'cup' : 'plate');
     dish.dataset.position = index;
     dish.setAttribute('role', 'group');
     dish.setAttribute('aria-label', meal.groups[index][0]);
     dish.append(...ids.map(id => picture(imagePath(id), foods[id].name)));
     return dish;
   }));
-
-  byId('check').disabled = selected.some((ids, index) => ids.length !== wanted[index].length);
+  updateCommand(wanted || menu, !wanted);
+  byId('feedback').textContent = game.feedback;
+  byId('check').hidden = game.locked;
+  byId('next').hidden = !game.locked;
+  byId('check').disabled = menu.some((ids, index) => {
+    const needed = wanted?.[index].length ?? (meal.groups[index][0] === 'Plat' ? meal.groups[index][1].length : 1);
+    return ids.length < needed;
+  });
 }
 
 function check() {
-  if (locked || byId('check').disabled) return;
-  const { wanted } = rounds[turn];
-  const correct = selected.every((ids, index) => ids.every(id => wanted[index].includes(id)));
-  if (!correct) {
-    missed = true;
-    selected = selected.map((ids, index) => ids.filter(id => wanted[index].includes(id)));
-    updateSelection();
-    byId('feedback').textContent = 'Écoute ou relis la commande, puis complète le repas.';
-    byId('choices').querySelector('[aria-pressed="false"]')?.focus();
-    return;
+  if (game.locked || byId('check').disabled) return;
+  const { wanted } = game.rounds[game.turn];
+  if (wanted) {
+    const correct = game.selected.every((ids, index) => ids.every(id => wanted[index].includes(id)));
+    if (!correct) {
+      game.missed = true;
+      game.selected = game.selected.map((ids, index) => ids.filter(id => wanted[index].includes(id)));
+      game.feedback = 'Écoute ou relis la commande, puis complète le repas.';
+      updateSelection();
+      byId('choices').querySelector('[aria-pressed="false"]')?.focus();
+      return;
+    }
+    if (!game.missed) game.firstTry++;
   }
-  if (!missed) firstTry++;
-  locked = true;
-  for (const { button } of optionButtons) button.disabled = true;
-  byId('feedback').textContent = 'Bravo, le repas est prêt !';
-  byId('check').hidden = true;
-  byId('next').hidden = false;
+  game.locked = true;
+  game.feedback = wanted ? 'Bravo, le repas est prêt !' : 'À toi de dire ce que tu veux manger !';
+  updateSelection();
   byId('next').focus();
 }
 
 function next() {
-  if (!locked) return;
-  if (turn + 1 < rounds.length) {
-    turn++;
+  if (!game.locked) return;
+  if (game.turn + 1 < game.rounds.length) {
+    game.turn++;
+    beginRound();
     showRound();
     byId('meal-title').tabIndex = -1;
     byId('meal-title').focus();
     return;
   }
-  byId('round').hidden = true;
-  byId('results').hidden = false;
-  const result = firstTry + ' / ' + rounds.length + ' repas réussis du premier coup.';
-  byId('score').textContent = result;
+  game.finished = true;
+  showGame();
   byId('final-title').focus();
 }
 
+function showResults() {
+  const free = mode === 'free';
+  byId('final-title').textContent = free ? 'Tes quatre menus sont prêts !' : 'Les huit repas sont prêts !';
+  byId('score').hidden = free;
+  byId('score').textContent = free ? '' : game.firstTry + ' / ' + game.rounds.length + ' repas réussis du premier coup.';
+}
+
 buildDiscovery();
-byId('start-discover').addEventListener('click', () => showPanel('discover'));
-byId('start-play').addEventListener('click', () => showPanel('play'));
+for (const [name, id] of Object.entries(tabs)) byId(id).addEventListener('click', () => showPanel(name));
 byId('listen').addEventListener('click', () => speak(command.join(' ')));
 byId('check').addEventListener('click', check);
 byId('next').addEventListener('click', next);
 byId('replay').addEventListener('click', () => {
   newGame();
-  byId('start-play').focus();
+  byId(tabs[mode]).focus();
 });
-showPanel(location.hash === '#jouer' ? 'play' : 'discover');
+const initialTab = { '#jouer': 'play', '#et-toi': 'free' };
+showPanel(initialTab[location.hash] || 'discover');

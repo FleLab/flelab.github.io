@@ -32,6 +32,7 @@ const foods = {
 };
 
 const drinks = ['chocolat', 'lait', 'eau', 'jus-pomme', 'jus-orange'];
+const vegetables = ['brocoli', 'carottes', 'tomates'];
 const meals = [
   {
     name: 'Le petit déjeuner',
@@ -58,15 +59,19 @@ const meals = [
     room: 'à la cantine',
     groups: [
       ['Entrée', ['salade', 'tomates', 'carottes']],
-      ['Plat', ['poisson', 'poulet', 'steak', 'pates', 'riz', 'frites', 'brocoli']],
+      ['Plat', [
+        ['Protéine', ['poisson', 'poulet', 'steak']],
+        ['Féculent', ['pates', 'riz', 'frites']],
+        ['Légume', vegetables]
+      ]],
       ['Dessert', ['glace', 'yaourt', 'pomme', 'gateau']],
       ['Boisson', ['eau', 'jus-pomme', 'jus-orange']]
     ],
     orders: [
-      [['salade'], ['poisson', 'riz'], ['yaourt'], ['eau']],
-      [['tomates'], ['poulet', 'frites'], ['pomme'], ['jus-pomme']],
-      [['carottes'], ['steak', 'brocoli'], ['glace'], ['eau']],
-      [['salade'], ['pates'], ['gateau'], ['jus-orange']]
+      [['salade'], ['poisson', 'riz', 'brocoli'], ['yaourt'], ['eau']],
+      [['tomates'], ['poulet', 'frites', 'carottes'], ['pomme'], ['jus-pomme']],
+      [['carottes'], ['steak', 'pates', 'brocoli'], ['glace'], ['eau']],
+      [['salade'], ['poulet', 'pates', 'tomates'], ['gateau'], ['jus-orange']]
     ]
   },
   {
@@ -94,15 +99,19 @@ const meals = [
     room: 'dans la salle à manger, avec les parents',
     groups: [
       ['Entrée', ['salade', 'tomates', 'carottes']],
-      ['Plat', ['poulet', 'poisson', 'oeufs', 'pommes-de-terre', 'brocoli', 'riz', 'pates']],
+      ['Plat', [
+        ['Protéine', ['poulet', 'poisson', 'oeufs']],
+        ['Féculent', ['pommes-de-terre', 'riz', 'pates']],
+        ['Légume', vegetables]
+      ]],
       ['Dessert', ['yaourt', 'kiwi', 'orange', 'glace']],
       ['Boisson', ['eau', 'lait', 'jus-orange']]
     ],
     orders: [
-      [['tomates'], ['poulet', 'pommes-de-terre'], ['kiwi'], ['eau']],
-      [['salade'], ['poisson', 'brocoli'], ['yaourt'], ['eau']],
-      [['carottes'], ['oeufs', 'riz'], ['orange'], ['lait']],
-      [['salade'], ['pates'], ['glace'], ['jus-orange']]
+      [['tomates'], ['poulet', 'pommes-de-terre', 'carottes'], ['kiwi'], ['eau']],
+      [['salade'], ['poisson', 'riz', 'brocoli'], ['yaourt'], ['eau']],
+      [['carottes'], ['oeufs', 'riz', 'tomates'], ['orange'], ['lait']],
+      [['salade'], ['poisson', 'pates', 'carottes'], ['glace'], ['jus-orange']]
     ]
   }
 ];

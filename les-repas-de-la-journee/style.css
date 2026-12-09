@@ -27,7 +27,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #b07625; outline-offs
 .top h1 { margin: 0; font-size: clamp(1rem, 2.6vw, 1.7rem); text-align: center; }
 .top [data-fullscreen-slot] { justify-self: end; }
 main { max-width: 1280px; margin: auto; padding: 10px clamp(9px, 2.4vw, 26px); }
-.tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .tabs button, .primary {
   padding: 8px 14px;
   border: 1px solid var(--border);
@@ -153,6 +153,9 @@ h2, h3 { margin: 0; }
 #choices { display: grid; gap: 5px; }
 .category { padding: 4px 7px 6px; }
 .category h3 { margin-bottom: 3px; font-size: clamp(.77rem, 1.65vw, .97rem); }
+.main-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.main-part + .main-part { border-left: 1px solid var(--border); padding-left: 5px; }
+.main-part h4 { margin: 0 0 3px; font-size: .74rem; font-weight: 650; }
 .options { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 4px; }
 .food {
   display: grid;
@@ -174,6 +177,8 @@ h2, h3 { margin: 0; }
 @media (max-width: 650px) and (orientation: portrait) {
   .top { grid-template-columns: auto 1fr auto; padding-inline: 6px; }
   .top a { font-size: .7rem; }
+  .tabs { gap: 4px; }
+  .tabs button { padding-inline: 6px; font-size: .77rem; }
   .play-layout { grid-template-columns: 1fr; gap: 5px; }
   .scene { width: min(100%, 36dvh, 352px); }
   .food { height: clamp(34px, 5.2dvh, 52px); }

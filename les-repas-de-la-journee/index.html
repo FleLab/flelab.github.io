@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19345c">
   <title>Les repas de la journée · FLE Lab</title>
-  <link rel="stylesheet" href="style.css?v=couverts">
+  <link rel="stylesheet" href="style.css?v=menus-libres">
   <script src="../fullscreen.js?v=1" defer></script>
-  <script src="data.js" defer></script>
-  <script src="app.js?v=scenes-table" defer></script>
+  <script src="data.js?v=menus-libres" defer></script>
+  <script src="app.js?v=menus-libres" defer></script>
+  <script src="../miniatures/fle-beginner.js?v=menus-libres" defer></script>
 </head>
 <body>
   <header class="top">
@@ -20,6 +21,7 @@
     <nav class="tabs" aria-label="Activités">
       <button id="start-discover" type="button" aria-controls="discover" aria-pressed="true">1 · Découvrir</button>
       <button id="start-play" type="button" aria-controls="play" aria-pressed="false">2 · Jouer</button>
+      <button id="start-free" type="button" aria-controls="play" aria-pressed="false">3 · Et toi, que veux-tu manger ?</button>
     </nav>
     <section id="discover" aria-label="Découvrir les repas et les aliments">
       <div id="moments"></div>
