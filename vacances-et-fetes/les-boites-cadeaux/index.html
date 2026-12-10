@@ -26,6 +26,7 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
 .box{--box:#30769b;min-width:0;padding:4px 5px 5px;border:3px solid transparent;border-radius:12px;background:#fff6df;color:var(--ink);display:grid;justify-items:center;gap:3px;text-align:center}
 .box:nth-child(2){--box:#357d54}.box:nth-child(3){--box:#a84846}
 .box.active{border-color:var(--gold)}
+.box.drop-target{border-color:#df8e23;background:#ffe5ae}
 .box.error{border-color:#a12828}
 .box.done{border-color:#73a581}
 .box strong{font-size:.86em;color:var(--box)}
@@ -42,7 +43,10 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
 .bank{display:grid;grid-template-columns:repeat(var(--columns,9),minmax(0,1fr));gap:4px;align-items:stretch}
 .toy{height:clamp(46px,11vmin,108px);padding:1px;min-width:0;background:#fff;border:3px solid transparent;border-radius:10px;display:grid;place-items:center}
 .toy[aria-pressed=true]{border-color:#ff9c28;box-shadow:inset 0 0 0 2px #975818}
+.toy{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .toy.used{visibility:hidden}
+.toy.drag-source{opacity:.35}
+.toy.drag-copy{position:fixed;z-index:10;pointer-events:none;border-color:var(--gold);transform:translate(-50%,-50%);box-shadow:0 5px 14px #172b45aa;cursor:grabbing}
 .action{border:0;border-radius:12px;background:var(--gold);color:#2f251a;padding:9px 17px;font-weight:750;min-height:44px}
 .transition{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:9px;text-align:center;padding-bottom:3px}
 .transition{position:relative;overflow:hidden;border-radius:14px}
@@ -124,10 +128,11 @@ const boxArea = document.getElementById('boxes');
 const bank = document.getElementById('bank');
 const prompt = document.getElementById('prompt');
 const progress = document.getElementById('progress');
-const instruction = 'Lis les listes. Touche un cadeau, puis sa boîte.';
+const instruction = 'Lis les listes. Fais glisser chaque cadeau dans sa boîte.';
 let selected = null;
 let round = 0;
 let packed = new Set();
+let gesture = null;
 
 function icon(toy) {
   const art = document.createElement('span');
@@ -165,6 +170,7 @@ function showRound() {
     const box = document.createElement('button');
     box.type = 'button';
     box.className = 'box';
+    box.dataset.index = index;
     const title = document.createElement('strong');
     title.textContent = 'Boîte ' + (index + 1);
     const list = document.createElement('span');
@@ -197,11 +203,89 @@ function showRound() {
     token.setAttribute('aria-label', toys[toy][0]);
     token.setAttribute('aria-pressed', 'false');
     token.append(icon(toy));
-    token.addEventListener('click', () => select(token));
+    token.addEventListener('click', event => {
+      if (!token.dataset.dragged || event.detail === 0) select(token);
+    });
+    token.addEventListener('pointerdown', beginDrag);
+    token.addEventListener('pointermove', moveDrag);
+    token.addEventListener('pointerup', drop);
+    token.addEventListener('pointercancel', cancelDrag);
+    token.addEventListener('lostpointercapture', cancelDrag);
     bank.append(token);
   }
   updateProgress();
   bank.querySelector('button').focus({preventScroll: true});
+}
+
+function beginDrag(event) {
+  if (!event.isPrimary || event.button !== 0 || gesture) return;
+  const token = event.currentTarget;
+  delete token.dataset.dragged;
+  gesture = { token, id: event.pointerId, x: event.clientX, y: event.clientY, copy: null, target: null };
+  token.setPointerCapture(event.pointerId);
+}
+
+function dropTarget(event) {
+  const box = document.elementFromPoint(event.clientX, event.clientY)?.closest('.box');
+  return boxArea.contains(box) ? box : null;
+}
+
+function moveDrag(event) {
+  if (gesture?.id !== event.pointerId) return;
+  const { token, x, y } = gesture;
+  if (!gesture.copy) {
+    if (Math.hypot(event.clientX - x, event.clientY - y) < 9) return;
+    token.dataset.dragged = 'true';
+    if (selected !== token) select(token);
+    prompt.textContent = 'Dépose le cadeau dans la bonne boîte.';
+    const ghost = token.cloneNode(true);
+    const { width, height } = token.getBoundingClientRect();
+    ghost.classList.add('drag-copy');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.tabIndex = -1;
+    ghost.style.width = Math.min(width, height * 1.4) + 'px';
+    ghost.style.height = height + 'px';
+    document.body.append(ghost);
+    gesture.copy = ghost;
+    token.classList.add('drag-source');
+  }
+  gesture.copy.style.left = event.clientX + 'px';
+  gesture.copy.style.top = event.clientY + 'px';
+  const target = dropTarget(event);
+  if (target !== gesture.target) {
+    gesture.target?.classList.remove('drop-target');
+    target?.classList.add('drop-target');
+    gesture.target = target;
+  }
+}
+
+function clearDrag() {
+  const active = gesture;
+  gesture = null;
+  active.copy?.remove();
+  active.target?.classList.remove('drop-target');
+  active.token.classList.remove('drag-source');
+  if (active.token.hasPointerCapture(active.id)) active.token.releasePointerCapture(active.id);
+}
+
+function drop(event) {
+  if (gesture?.id !== event.pointerId) return;
+  const target = gesture.copy ? dropTarget(event) : null;
+  const dragged = Boolean(gesture.copy);
+  clearDrag();
+  if (!dragged) return;
+  if (target) {
+    place(Number(target.dataset.index), target);
+    return;
+  }
+  if (selected) select(selected);
+}
+
+function cancelDrag(event) {
+  if (gesture?.id !== event.pointerId) return;
+  const dragged = Boolean(gesture.copy);
+  clearDrag();
+  if (dragged && selected) select(selected);
 }
 
 function select(token) {
