@@ -200,7 +200,7 @@ function sprite(item, food, className = '') {
   const art = element('span','art ' + className);
   const columns = food ? 6 : 4;
   const rows = 3;
-  art.style.setProperty('--sheet','url(' + (food ? 'gouter.jpg' : 'fournitures.jpg') + ')');
+  art.style.setProperty('--sheet','url(' + (food ? 'gouter.jpg' : 'fournitures-detourees.png') + ')');
   art.style.setProperty('--size',(columns*100) + '% ' + (rows*100) + '%');
   art.style.setProperty('--pos',((item%columns)/(columns-1)*100) + '% ' + (Math.floor(item/columns)/(rows-1)*100) + '%');
   art.style.setProperty('--art-ratio',food ? '.75' : '1');
@@ -354,7 +354,11 @@ function sorting(index, food) {
         word.dataset.word = item;
         list.append(word);
       }
-      destination.append(title,list,sprite(food ? 11 : i + 8,false,'case'),element('span','tray'));
+      const packet = element('span',food ? 'packet meal' : 'packet pencil-case');
+      const design = food ? 11 : i + 8;
+      packet.append(sprite(design,false,'case'),element('span','tray'));
+      if (!food) packet.append(sprite(design,false,'case front'));
+      destination.append(title,list,packet);
       containers.append(destination);
     }
 
