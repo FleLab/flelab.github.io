@@ -13,7 +13,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:3px solid #3d83d0;outline-offset:2px}
 .shell{height:100dvh;min-height:0;max-width:1400px;margin:auto;padding:clamp(6px,1.25vmin,14px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:7px}
-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.mast{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
 .back{color:var(--cream);font-size:.82em;text-decoration:none}
 h1,h2,p{margin:0}
 h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
@@ -45,8 +45,13 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
 .toy.used{visibility:hidden}
 .action{border:0;border-radius:12px;background:var(--gold);color:#2f251a;padding:9px 17px;font-weight:750;min-height:44px}
 .transition{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:9px;text-align:center;padding-bottom:3px}
-.transition img{width:100%;height:100%;min-height:0;object-fit:contain;border-radius:14px}
-.transition .caption{display:grid;justify-items:center;gap:5px}
+.transition{position:relative;overflow:hidden;border-radius:14px}
+.transition img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.transition .caption{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:6px;padding:22px 8px 9px;background:linear-gradient(transparent,#14232bea 62%)}
+.embedded .shell{padding-top:clamp(15px,3.5vh,25px);padding-bottom:clamp(30px,7vh,50px)}
+.embedded .back{visibility:hidden}
+.embedded .mast h1{font-size:clamp(16px,3.2vmin,34px)}
+@media(orientation:portrait){.transition img{object-fit:contain}}
 .transition h2{font-size:clamp(20px,3.8vmin,37px)}
 .transition p{max-width:52ch}
 @media (orientation:portrait) and (max-width:820px){
@@ -62,11 +67,11 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
 </head>
 <body>
 <main class="shell">
-<header>
+<div class="mast" role="banner">
   <a class="back" data-fle-portal-back href="https://flelab.github.io/" target="_top">← Tous les jeux</a>
   <h1>Les boîtes cadeaux des lutins</h1>
   <span data-fullscreen-slot></span>
-</header>
+</div>
 <section class="transition" id="intro">
   <img src="atelier-ouvert.jpg" alt="Le père Noël ouvre la porte de son atelier.">
   <div class="caption">
@@ -91,6 +96,7 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
   </div>
 </section>
 </main>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <script src="../../fullscreen.js"></script>
 <script>
 const toys = {
