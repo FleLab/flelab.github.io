@@ -33,13 +33,12 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
 .box .list{font-size:clamp(13px,2.15vmin,21px);line-height:1.18}
 .box .item.placed{text-decoration:line-through;color:#3b6547}
 .item{display:block}
-.slots{position:relative;isolation:isolate;width:min(100%,236px);height:clamp(54px,13.4vmin,117px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding-inline:clamp(14px,2.2vw,27px)}
+.slots{position:relative;isolation:isolate;width:min(100%,236px);height:clamp(54px,13.4vmin,117px);margin-top:clamp(15px,3.15vmin,27px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding-inline:clamp(14px,2.2vw,27px)}
 .slots::before,.slots::after{content:"";position:absolute;inset:0;background:url(paquets-cadeaux.png) no-repeat var(--paper) 67%/300% 138%;pointer-events:none}
 .slots::before{z-index:0}
 .slots::after{z-index:2;clip-path:inset(31.4% 0 0)}
-.slot{z-index:1;min-width:0;height:69%;align-self:start;display:grid;justify-items:center;align-items:end;pointer-events:none}
-.slot.filled .icon{mix-blend-mode:multiply;transform:translateY(-13%)}
-.slot.filled{mix-blend-mode:multiply}
+.slot{z-index:1;min-width:0;height:80%;align-self:start;display:grid;justify-items:center;align-items:end;pointer-events:none}
+.slot.filled .icon{background-image:url(jouets-detoures.png);transform:translateY(-30%)}
 .icon{display:block;background-image:url(jouets.jpg);background-repeat:no-repeat;background-size:400% 200%;background-position:var(--sprite);aspect-ratio:3/4;height:100%;max-width:100%;pointer-events:none}
 .instructions{min-height:2.5em;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:0 4px}
 #prompt{font-weight:650;line-height:1.15}
