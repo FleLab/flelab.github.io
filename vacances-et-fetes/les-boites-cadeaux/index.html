@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les boîtes cadeaux des lutins · FLE Lab</title>
+<style>
+:root{color-scheme:light;--navy:#142c45;--cream:#fff8e9;--ink:#243d51;--gold:#ffd48a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--navy);color:var(--cream);font:500 clamp(14px,2.15vmin,21px)/1.25 system-ui,sans-serif}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #3d83d0;outline-offset:2px}
+.shell{height:100dvh;min-height:0;max-width:1400px;margin:auto;padding:clamp(6px,1.25vmin,14px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:7px}
+header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.back{color:var(--cream);font-size:.82em;text-decoration:none}
+h1,h2,p{margin:0}
+h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
+[data-fullscreen-slot]{min-width:38px}
+.game{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:7px}
+.scene{min-height:0;border-radius:16px;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#81543d}
+.scenery{min-height:0;background:url(atelier.jpg) center 3%/cover no-repeat}
+.boxes{background:#805439;padding:5px clamp(5px,2vw,28px) 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,14px)}
+.boxes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{--box:#30769b;min-width:0;padding:4px 5px 5px;border:3px solid transparent;border-radius:12px;background:#fff6df;color:var(--ink);display:grid;justify-items:center;gap:3px;text-align:center}
+.box:nth-child(2){--box:#357d54}.box:nth-child(3){--box:#a84846}
+.box.active{border-color:var(--gold)}
+.box.error{border-color:#a12828}
+.box.done{border-color:#73a581}
+.box strong{font-size:.86em;color:var(--box)}
+.box .list{font-size:clamp(13px,2.15vmin,21px);line-height:1.18}
+.box .item.placed{text-decoration:line-through;color:#3b6547}
+.item{display:block}
+.slots{width:min(100%,210px);height:clamp(27px,6.5vmin,69px);padding:3px 7px 4px;background:var(--box);border-top:5px solid #5a3d2e;box-shadow:inset 0 2px 6px #26120755;border-radius:5px 5px 11px 11px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.slot{min-width:0;min-height:0;display:grid;place-items:center;border:1px dashed #fff9;border-radius:4px}
+.slot.filled{background:#fff;border:1px solid #fff}
+.icon{display:block;background-image:url(jouets.jpg);background-repeat:no-repeat;background-size:400% 200%;background-position:var(--sprite);aspect-ratio:3/4;height:100%;max-width:100%;pointer-events:none}
+.instructions{min-height:2.5em;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:0 4px}
+#prompt{font-weight:650;line-height:1.15}
+#progress{white-space:nowrap;color:var(--gold);font-size:.84em}
+.bank{display:grid;grid-template-columns:repeat(var(--columns,9),minmax(0,1fr));gap:4px;align-items:stretch}
+.toy{height:clamp(46px,11vmin,108px);padding:1px;min-width:0;background:#fff;border:3px solid transparent;border-radius:10px;display:grid;place-items:center}
+.toy[aria-pressed=true]{border-color:#ff9c28;box-shadow:inset 0 0 0 2px #975818}
+.toy.used{visibility:hidden}
+.action{border:0;border-radius:12px;background:var(--gold);color:#2f251a;padding:9px 17px;font-weight:750;min-height:44px}
+.transition{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:9px;text-align:center;padding-bottom:3px}
+.transition img{width:100%;height:100%;min-height:0;object-fit:contain;border-radius:14px}
+.transition .caption{display:grid;justify-items:center;gap:5px}
+.transition h2{font-size:clamp(20px,3.8vmin,37px)}
+.transition p{max-width:52ch}
+@media (orientation:portrait) and (max-width:820px){
+.bank{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.scenery{background-size:cover;background-position:center 12%}
+}
+@media(max-height:430px){
+.shell,.game{gap:3px}.shell{padding:4px}.box{gap:2px;padding:2px;border-width:2px}
+.boxes{padding-block:3px}.toy{height:clamp(37px,12vh,54px)}
+.instructions{min-height:2.2em}.box .list{font-size:clamp(11px,3.5vh,15px)}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+  <a class="back" data-fle-portal-back href="https://flelab.github.io/" target="_top">← Tous les jeux</a>
+  <h1>Les boîtes cadeaux des lutins</h1>
+  <span data-fullscreen-slot></span>
+</header>
+<section class="transition" id="intro">
+  <img src="atelier-ouvert.jpg" alt="Le père Noël ouvre la porte de son atelier.">
+  <div class="caption">
+    <h2>L’atelier est ouvert !</h2>
+    <p>Aide les lutins à préparer les cadeaux pour charger le traîneau.</p>
+    <button id="start" class="action" type="button">Préparer les cadeaux</button>
+  </div>
+</section>
+<section class="game" id="game" hidden aria-label="Préparer les boîtes cadeaux">
+  <div class="scene">
+    <div class="scenery" aria-hidden="true"></div>
+    <div class="boxes" id="boxes"></div>
+  </div>
+  <div class="instructions"><p id="prompt" role="status"></p><p id="progress"></p></div>
+  <div class="bank" id="bank" aria-label="Cadeaux à ranger"></div>
+</section>
+<section class="transition" id="end" hidden>
+  <img src="traineau-charge.jpg" alt="Le traîneau du père Noël est chargé de cadeaux.">
+  <div class="caption">
+    <h2 id="endTitle" tabindex="-1">Bravo ! Le traîneau est prêt à partir !</h2>
+    <button id="replay" class="action" type="button">Rejouer</button>
+  </div>
+</section>
+</main>
+<script src="../../fullscreen.js"></script>
+<script>
+const toys = {
+  ballon: ['un ballon', '0% 0%'],
+  poupee: ['une poupée', '33.333% 0%'],
+  livres: ['des livres', '66.667% 0%'],
+  ours: ['un ours en peluche', '100% 0%'],
+  train: ['un petit train', '0% 100%'],
+  bonbons: ['des bonbons', '33.333% 100%'],
+  voiture: ['une petite voiture', '66.667% 100%'],
+  jeux: ['des jeux vidéo', '100% 100%']
+};
+const lists = [
+  ['ballon', 'poupee', 'livres'],
+  ['ours', 'train', 'bonbons'],
+  ['voiture', 'jeux', 'ballon'],
+  ['poupee', 'train', 'jeux'],
+  ['ours', 'voiture', 'livres']
+];
+const rounds = [[0, 1, 2], [3, 4]];
+const intro = document.getElementById('intro');
+const game = document.getElementById('game');
+const end = document.getElementById('end');
+const boxArea = document.getElementById('boxes');
+const bank = document.getElementById('bank');
+const prompt = document.getElementById('prompt');
+const progress = document.getElementById('progress');
+const instruction = 'Lis les listes. Touche un cadeau, puis sa boîte.';
+let selected = null;
+let round = 0;
+let packed = new Set();
+
+function icon(toy) {
+  const art = document.createElement('span');
+  art.className = 'icon';
+  art.setAttribute('aria-hidden', 'true');
+  art.style.setProperty('--sprite', toys[toy][1]);
+  return art;
+}
+
+function shuffled(values) {
+  const copy = [...values];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[other]] = [copy[other], copy[index]];
+  }
+  return copy;
+}
+
+function updateProgress() {
+  const finished = lists.filter((list, box) =>
+    list.every(toy => packed.has(box + ':' + toy))).length;
+  progress.textContent = finished + ' / ' + lists.length + ' boîtes';
+}
+
+function showRound() {
+  const current = rounds[round];
+  selected = null;
+  bank.replaceChildren();
+  boxArea.replaceChildren();
+  boxArea.classList.toggle('two', current.length === 2);
+  bank.style.setProperty('--columns', current.length * 3);
+  prompt.textContent = instruction;
+
+  for (const index of current) {
+    const box = document.createElement('button');
+    box.type = 'button';
+    box.className = 'box';
+    const title = document.createElement('strong');
+    title.textContent = 'Boîte ' + (index + 1);
+    const list = document.createElement('span');
+    list.className = 'list';
+    const slots = document.createElement('span');
+    slots.className = 'slots';
+    slots.setAttribute('aria-hidden', 'true');
+
+    for (const toy of lists[index]) {
+      const item = document.createElement('span');
+      item.className = 'item';
+      item.textContent = toys[toy][0];
+      item.dataset.toy = toy;
+      list.append(item);
+      const slot = document.createElement('span');
+      slot.className = 'slot';
+      slot.dataset.toy = toy;
+      slots.append(slot);
+    }
+    box.append(title, list, slots);
+    box.addEventListener('click', () => place(index, box));
+    boxArea.append(box);
+  }
+
+  for (const toy of shuffled(current.flatMap(index => lists[index]))) {
+    const token = document.createElement('button');
+    token.type = 'button';
+    token.className = 'toy';
+    token.dataset.toy = toy;
+    token.setAttribute('aria-label', toys[toy][0]);
+    token.setAttribute('aria-pressed', 'false');
+    token.append(icon(toy));
+    token.addEventListener('click', () => select(token));
+    bank.append(token);
+  }
+  updateProgress();
+  bank.querySelector('button').focus({preventScroll: true});
+}
+
+function select(token) {
+  if (selected) selected.setAttribute('aria-pressed', 'false');
+  selected = token === selected ? null : token;
+  for (const box of boxArea.children) {
+    box.classList.remove('error');
+    box.classList.toggle('active', selected !== null && !box.classList.contains('done'));
+  }
+  if (selected) selected.setAttribute('aria-pressed', 'true');
+  prompt.textContent = selected ? 'Touche la bonne boîte.' : instruction;
+}
+
+function place(index, box) {
+  for (const candidate of boxArea.children) candidate.classList.remove('error');
+  if (!selected) {
+    prompt.textContent = 'Touche d’abord un cadeau.';
+    return;
+  }
+
+  const toy = selected.dataset.toy;
+  const key = index + ':' + toy;
+  if (!lists[index].includes(toy) || packed.has(key)) {
+    select(selected);
+    box.classList.add('error');
+    prompt.textContent = 'Essaie encore. Relis la liste de la boîte.';
+    return;
+  }
+
+  packed.add(key);
+  selected.setAttribute('aria-pressed', 'false');
+  selected.classList.add('used');
+  selected.disabled = true;
+  selected = null;
+  for (const candidate of boxArea.children) candidate.classList.remove('active');
+  const slot = box.querySelector('.slot[data-toy="' + toy + '"]');
+  slot.append(icon(toy));
+  slot.classList.add('filled');
+  box.querySelector('.item[data-toy="' + toy + '"]').classList.add('placed');
+  const boxComplete = lists[index].every(item => packed.has(index + ':' + item));
+  box.classList.toggle('done', boxComplete);
+  updateProgress();
+
+  if (bank.querySelector('.toy:not(.used)')) {
+    prompt.textContent = boxComplete ? 'Boîte prête ! Choisis un autre cadeau.' : 'Bien joué ! Choisis un autre cadeau.';
+    return;
+  }
+
+  if (round === rounds.length - 1) {
+    game.hidden = true;
+    end.hidden = false;
+    document.getElementById('endTitle').focus({preventScroll: true});
+    return;
+  }
+
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'action';
+  next.textContent = 'Préparer les deux dernières boîtes';
+  next.style.gridColumn = '1 / -1';
+  next.addEventListener('click', () => {
+    round += 1;
+    showRound();
+  });
+  bank.replaceChildren(next);
+  prompt.textContent = 'Les trois premières boîtes sont prêtes !';
+  next.focus({preventScroll: true});
+}
+
+function start() {
+  round = 0;
+  packed = new Set();
+  intro.hidden = true;
+  end.hidden = true;
+  game.hidden = false;
+  showRound();
+}
+document.getElementById('start').addEventListener('click', start);
+document.getElementById('replay').addEventListener('click', start);
+</script>
+</body>
+</html>
