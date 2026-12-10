@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ef">
+<title>Conjuguer au présent · FLE Lab</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#172840; --muted:#4e5c70; --paper:#f7f5ef; --white:#fff;
+  --brand:#203c68; --line:#d8dee5; --focus:#1364a3;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.45 system-ui,sans-serif }
+main { max-width:1000px; margin:auto; padding:clamp(14px,3vw,32px) clamp(14px,4vw,42px) }
+header { display:flex; align-items:center; justify-content:space-between; gap:.8rem; margin-bottom:clamp(15px,3vh,30px) }
+.brand { display:inline-flex; background:var(--brand); color:white; padding:.43rem .72rem; border-radius:.55rem; font-weight:800; letter-spacing:.045em }
+.kicker { color:var(--muted); font-weight:700; font-size:.88rem }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(2rem,5vw,3.4rem); line-height:1.05; letter-spacing:-.045em }
+h2 { font-size:clamp(1.35rem,3vw,1.85rem); letter-spacing:-.025em }
+.lead { margin-top:.55rem; color:var(--muted) }
+.toolbar,.settings,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem }
+.toolbar { margin:1rem 0 .7rem }
+.count { margin-right:auto; font-weight:700 }
+button,select,input { font:inherit }
+button,select { min-height:44px; border:1px solid var(--line); border-radius:.65rem; padding:.48rem .85rem; background:var(--white); color:var(--ink) }
+button { font-weight:700; cursor:pointer }
+button:disabled { opacity:.53; cursor:default }
+button:hover:not(:disabled) { border-color:var(--brand) }
+button.primary { background:var(--brand); color:white; border-color:var(--brand) }
+button.primary:hover:not(:disabled) { background:#142c4e }
+:focus-visible { outline:3px solid var(--focus); outline-offset:3px }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem }
+fieldset { min-width:0; margin:0; padding:0; border:0 }
+.group { min-width:0; padding:.66rem .75rem .75rem; border:1px solid var(--line); border-radius:.95rem; background:white }
+.group:nth-child(1) { --tint:#e7efff }
+.group:nth-child(2) { --tint:#e2f1e9 }
+.group:nth-child(3) { --tint:#fbefcf }
+.group:nth-child(4) { --tint:#f1e7fa }
+legend { float:left; width:100%; margin:0 0 .27rem; font-weight:750 }
+.group legend label,.chip { display:inline-flex; align-items:center; gap:.35rem; cursor:pointer; min-height:44px }
+.chips { clear:both; display:flex; flex-wrap:wrap; gap:.3rem }
+.chip { background:var(--tint); border:1px solid transparent; border-radius:.55rem; padding:.26rem .55rem; line-height:1.15 }
+.chip:has(:checked) { border-color:var(--brand); box-shadow:inset 0 0 0 1px var(--brand); font-weight:700 }
+input[type=checkbox],input[type=radio] { width:1.05rem; height:1.05rem; margin:0; accent-color:var(--brand); flex:none }
+.settings { margin-top:.75rem; padding:.77rem; background:#eaf0f8; border-radius:.85rem; justify-content:space-between }
+.settings fieldset { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .75rem }
+.settings legend { float:none; margin:0 0 .15rem }
+.settings fieldset label { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; cursor:pointer }
+.length { display:grid; gap:.15rem; font-weight:700 }
+.note { color:var(--muted); font-size:.9rem; margin-top:.4rem; min-height:1.3em }
+.card { max-width:760px; margin:auto; border:1px solid var(--line); border-radius:1.15rem; background:white; padding:clamp(16px,4vw,35px) }
+.topline { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:.5rem }
+progress { width:100%; height:.65rem; accent-color:var(--brand) }
+.prompt { margin:clamp(10px,3vh,24px) 0 1rem }
+.verb { display:inline-block; background:#e7efff; color:#203c68; padding:.23rem .55rem; border-radius:.4rem; font-weight:800; margin:.45rem 0 }
+.sentence { font-size:clamp(1.35rem,4vw,2.35rem); font-weight:760; line-height:1.22 }
+.blank { color:#4e6180 }
+.options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem }
+.options button { font-size:clamp(1rem,3vw,1.35rem); min-height:54px; padding-inline:.4rem }
+button.right,button.wrong { opacity:1 }
+.right { background:#e2f3e7; border-color:#417856 }
+.wrong { background:#fce9e6; border-color:#ae6059 }
+#entry { width:min(100%,16rem); min-height:48px; border:1px solid #8290a5; border-radius:.58rem; padding:.4rem .65rem; font-size:1.2rem; color:var(--ink) }
+.feedback { min-height:3.2rem; margin-top:.7rem; font-weight:730; overflow-wrap:anywhere }
+.good { color:#235d3a }
+.bad { color:#8c3634 }
+.next-row { display:flex; justify-content:flex-end }
+.result-score { font-size:clamp(2.8rem,9vw,4.6rem); letter-spacing:-.07em; font-weight:820; line-height:1.15; margin:.45rem 0 }
+.result-actions { margin-top:1.05rem }
+details { margin-top:.8rem }
+summary { cursor:pointer; font-weight:750; padding:.25rem 0 }
+#mistakes { margin:.35rem 0 0; padding-left:1.35rem }
+@media (max-width:610px) {
+  .grid { grid-template-columns:1fr }
+  .settings { justify-content:flex-start }
+  .settings .primary { flex:1 1 auto }
+}
+@media (min-width:750px) and (max-height:730px) {
+  main { padding-block:12px }
+  header { margin-bottom:10px }
+  .toolbar { margin:.55rem 0 }
+  .group { padding:.3rem .55rem .5rem }
+  .settings { margin-top:.55rem; padding:.45rem }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">FLE Lab</span><span class="kicker">Conjugaison · CE2</span></header>
+<section id="setup" aria-labelledby="title">
+  <h1 id="title" tabindex="-1">Conjuguer au présent</h1>
+  <p class="lead">Coche les verbes à travailler, puis lance une série.</p>
+  <form id="config">
+    <div class="toolbar">
+      <span class="count" id="count" role="status"></span>
+      <button id="selectAll" type="button">Tout cocher</button>
+      <button id="selectNone" type="button">Tout décocher</button>
+    </div>
+    <div id="groups" class="grid"></div>
+    <div class="settings">
+      <fieldset>
+        <legend>Comment répondre ?</legend>
+        <label><input type="radio" name="mode" value="choice" checked> Choisir la forme</label>
+        <label><input type="radio" name="mode" value="write"> Écrire la forme</label>
+      </fieldset>
+      <label class="length">Nombre de phrases
+        <select id="length" aria-describedby="setupNote">
+          <option value="10">10 phrases</option>
+          <option value="20">20 phrases</option>
+          <option value="30">30 phrases</option>
+        </select>
+      </label>
+      <button class="primary" id="start">Commencer</button>
+    </div>
+    <p class="note" id="setupNote" aria-live="polite"></p>
+  </form>
+</section>
+<section id="play" class="card" aria-label="Exercice" hidden>
+  <div class="topline">
+    <strong id="position"></strong>
+    <button id="back" type="button">Modifier les verbes</button>
+  </div>
+  <progress id="progress" aria-label="Phrases terminées"></progress>
+  <div class="prompt">
+    <h2 id="instruction" tabindex="-1"></h2>
+    <p class="verb">Verbe <span id="infinitive"></span></p>
+    <p class="sentence" id="sentence"></p>
+  </div>
+  <div class="options" id="options" role="group" aria-label="Réponses proposées"></div>
+  <form id="write" class="actions" hidden>
+    <input id="entry" aria-label="Écris seulement le verbe conjugué" aria-describedby="sentence" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <button class="primary" id="validate">Vérifier</button>
+  </form>
+  <p class="feedback" id="feedback" role="status"></p>
+  <div class="next-row"><button class="primary" type="button" id="next" hidden>Phrase suivante</button></div>
+</section>
+<section id="results" class="card" aria-labelledby="resultTitle" hidden>
+  <h2 id="resultTitle" tabindex="-1">Série terminée</h2>
+  <p id="score" class="result-score"></p>
+  <p id="resultText"></p>
+  <details id="review" hidden>
+    <summary>Phrases à revoir</summary>
+    <ul id="mistakes"></ul>
+  </details>
+  <div class="actions result-actions">
+    <button id="again" class="primary" type="button">Rejouer avec les mêmes verbes</button>
+    <button id="change" type="button">Modifier les verbes</button>
+  </div>
+</section>
+</main>
+<script>
+'use strict';
+const groups = [
+  ['Être et avoir', [
+    ['être', 'suis es est sommes êtes sont', 'dans la cour.'],
+    ['avoir', 'ai as a avons avez ont', 'un crayon bleu.']
+  ]],
+  ['1er groupe', [
+    ['jouer', 'joue joues joue jouons jouez jouent', 'au ballon.'],
+    ['parler', 'parle parles parle parlons parlez parlent', 'avec la maîtresse.'],
+    ['chanter', 'chante chantes chante chantons chantez chantent', 'une chanson.'],
+    ['manger', 'mange manges mange mangeons mangez mangent', 'une pomme.'],
+    ['danser', 'danse danses danse dansons dansez dansent', 'dans la salle.'],
+    ['écouter', 'écoute écoutes écoute écoutons écoutez écoutent', 'une histoire.'],
+    ['regarder', 'regarde regardes regarde regardons regardez regardent', 'un dessin animé.'],
+    ['dessiner', 'dessine dessines dessine dessinons dessinez dessinent', 'une maison.']
+  ]],
+  ['2e groupe', [
+    ['finir', 'finis finis finit finissons finissez finissent', 'le travail.'],
+    ['obéir', 'obéis obéis obéit obéissons obéissez obéissent', 'aux consignes.'],
+    ['choisir', 'choisis choisis choisit choisissons choisissez choisissent', 'un livre.'],
+    ['réussir', 'réussis réussis réussit réussissons réussissez réussissent', 'à lire le texte.'],
+    ['grandir', 'grandis grandis grandit grandissons grandissez grandissent', 'vite.']
+  ]],
+  ['3e groupe', [
+    ['aller', 'vais vas va allons allez vont', 'à la bibliothèque.'],
+    ['venir', 'viens viens vient venons venez viennent', 'à l’école à pied.'],
+    ['partir', 'pars pars part partons partez partent', 'à huit heures.'],
+    ['faire', 'fais fais fait faisons faites font', 'un dessin.'],
+    ['pouvoir', 'peux peux peut pouvons pouvez peuvent', 'ouvrir la fenêtre.'],
+    ['vouloir', 'veux veux veut voulons voulez veulent', 'écouter de la musique.'],
+    ['devoir', 'dois dois doit devons devez doivent', 'ranger les cahiers.'],
+    ['voir', 'vois vois voit voyons voyez voient', 'un chat dans le jardin.'],
+    ['prendre', 'prends prends prend prenons prenez prennent', 'le bus pour aller à l’école.'],
+    ['comprendre', 'comprends comprends comprend comprenons comprenez comprennent', 'la consigne.'],
+    ['apprendre', 'apprends apprends apprend apprenons apprenez apprennent', 'une nouvelle chanson.']
+  ]]
+];
+const pronouns = [['Je'], ['Tu'], ['Il', 'Elle', 'On'], ['Nous'], ['Vous'], ['Ils', 'Elles']];
+const byId = id => document.getElementById(id);
+const make = (tag, content) => {
+  const node = document.createElement(tag);
+  if (content !== undefined) node.textContent = content;
+  return node;
+};
+const pick = array => array[Math.floor(Math.random() * array.length)];
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+const controls = groups.map(([name, verbs], index) => {
+  const field = make('fieldset');
+  field.className = 'group';
+  const legend = make('legend');
+  const groupLabel = make('label', name);
+  const toggle = make('input');
+  toggle.type = 'checkbox';
+  toggle.setAttribute('aria-label', 'Sélectionner les verbes du bloc « ' + name + ' »');
+  groupLabel.prepend(toggle);
+  legend.append(groupLabel);
+  const chips = make('div');
+  chips.className = 'chips';
+  const entries = verbs.map(([infinitive, forms, tail]) => {
+    const label = make('label', infinitive);
+    label.className = 'chip';
+    const box = make('input');
+    box.type = 'checkbox';
+    box.checked = index === 0;
+    label.prepend(box);
+    chips.append(label);
+    box.addEventListener('change', refresh);
+    return { box, verb: { infinitive, forms: forms.split(' '), tail } };
+  });
+  toggle.addEventListener('change', () => {
+    entries.forEach(({ box }) => { box.checked = toggle.checked; });
+    refresh();
+  });
+  field.append(legend, chips);
+  byId('groups').append(field);
+  return { toggle, entries };
+});
+const entries = controls.flatMap(group => group.entries);
+const selected = () => entries.filter(({ box }) => box.checked).map(({ verb }) => verb);
+function refresh() {
+  for (const { toggle, entries } of controls) {
+    const n = entries.filter(({ box }) => box.checked).length;
+    toggle.checked = n === entries.length;
+    toggle.indeterminate = n > 0 && n < entries.length;
+  }
+  const n = selected().length;
+  byId('count').textContent = n + (n === 1 ? ' verbe sélectionné' : ' verbes sélectionnés');
+  byId('start').disabled = n === 0;
+  byId('selectNone').disabled = n === 0;
+  byId('selectAll').disabled = n === entries.length;
+  const length = byId('length');
+  const options = [...length.options];
+  options.forEach(option => { option.disabled = Number(option.value) < n; });
+  if (Number(length.value) < n) length.value = options.find(option => !option.disabled).value;
+  byId('setupNote').textContent = n === 0
+    ? 'Choisis au moins un verbe pour commencer.'
+    : 'Chaque verbe coché apparaît au moins une fois dans la série.';
+}
+function sentence(question, form) {
+  const { subject, tail } = question;
+  return subject + (subject === 'J’' ? '' : ' ') + form + ' ' + tail;
+}
+function makeQuestion(verb, person) {
+  const answer = verb.forms[person];
+  const pronoun = pick(pronouns[person]);
+  const subject = pronoun === 'Je' && /^[aàâeéèêëiîïoôuùûüœ]/u.test(answer) ? 'J’' : pronoun;
+  return {
+    ...verb, answer, subject,
+    choices: shuffle([...new Set(verb.forms)])
+  };
+}
+function buildSeries(verbs, length) {
+  const cases = verbs.map(verb => ({ verb, persons: shuffle([0, 1, 2, 3, 4, 5]) }));
+  const series = [];
+  // Each pass covers every selected verb before giving any verb another question.
+  const firstPassPersons = shuffle([0, 1, 2, 3, 4, 5]);
+  while (series.length < length) {
+    for (const [index, item] of shuffle(cases).entries()) {
+      if (series.length === length) break;
+      if (!item.persons.length) item.persons = shuffle([0, 1, 2, 3, 4, 5]);
+      if (series.length < cases.length) {
+        const person = firstPassPersons[index % 6];
+        item.persons.splice(item.persons.indexOf(person), 1);
+        series.push(makeQuestion(item.verb, person));
+      } else {
+        series.push(makeQuestion(item.verb, item.persons.pop()));
+      }
+    }
+  }
+  return shuffle(series);
+}
+let round;
+function show(view) {
+  for (const id of ['setup', 'play', 'results']) byId(id).hidden = id !== view;
+}
+function start(verbs, length, mode) {
+  round = { verbs, length, mode, series: buildSeries(verbs, length), index: 0, mistakes: [], answered: false };
+  show('play');
+  drawQuestion();
+}
+function drawQuestion() {
+  const question = round.series[round.index];
+  const writing = round.mode === 'write';
+  round.answered = false;
+  byId('position').textContent = 'Phrase ' + (round.index + 1) + ' sur ' + round.length;
+  byId('progress').max = round.length;
+  byId('progress').value = round.index;
+  byId('instruction').textContent = writing ? 'Écris le verbe conjugué.' : 'Choisis la bonne forme.';
+  byId('infinitive').textContent = question.infinitive;
+  const blank = make('span', '______');
+  blank.className = 'blank';
+  blank.setAttribute('aria-label', 'verbe manquant');
+  byId('sentence').replaceChildren(question.subject + (question.subject === 'J’' ? '' : ' '), blank, ' ' + question.tail);
+  byId('feedback').textContent = '';
+  byId('feedback').className = 'feedback';
+  byId('next').hidden = true;
+  byId('options').hidden = writing;
+  byId('options').replaceChildren();
+  byId('write').hidden = !writing;
+  byId('entry').value = '';
+  byId('entry').disabled = false;
+  byId('validate').disabled = false;
+  if (!writing) {
+    for (const option of question.choices) {
+      const button = make('button', option);
+      button.type = 'button';
+      button.addEventListener('click', () => check(option));
+      byId('options').append(button);
+    }
+  }
+  byId('instruction').focus();
+}
+function check(raw) {
+  if (round.answered) return;
+  const value = raw.trim().toLocaleLowerCase('fr').normalize('NFC');
+  const question = round.series[round.index];
+  if (!value) {
+    byId('feedback').textContent = 'Écris d’abord ta réponse.';
+    byId('entry').focus();
+    return;
+  }
+  round.answered = true;
+  const correct = value === question.answer;
+  if (!correct) round.mistakes.push({ question, given: raw.trim() });
+  for (const button of byId('options').children) {
+    button.classList.toggle('right', button.textContent === question.answer);
+    button.classList.toggle('wrong', !correct && button.textContent === value);
+    button.disabled = true;
+  }
+  byId('entry').disabled = true;
+  byId('validate').disabled = true;
+  byId('progress').value = round.index + 1;
+  byId('feedback').className = 'feedback ' + (correct ? 'good' : 'bad');
+  byId('feedback').textContent = (correct ? 'Bravo ! ' : 'Correction · ') + sentence(question, question.answer);
+  byId('next').textContent = round.index + 1 === round.length ? 'Voir le résultat' : 'Phrase suivante';
+  byId('next').hidden = false;
+  byId('next').focus();
+}
+function finish() {
+  const hits = round.length - round.mistakes.length;
+  const success = hits * 5 >= round.length * 4;
+  byId('score').textContent = hits + ' / ' + round.length;
+  byId('resultText').textContent = success ? 'Objectif atteint !' : 'Objectif de réussite : 80 % de bonnes réponses.';
+  byId('review').hidden = !round.mistakes.length;
+  byId('review').open = false;
+  byId('mistakes').replaceChildren(...round.mistakes.map(({ question, given }) =>
+    make('li', sentence(question, question.answer) + ' Ta réponse : « ' + given + ' ».')));
+  show('results');
+  byId('resultTitle').focus();
+}
+function configure() {
+  show('setup');
+  byId('title').focus();
+}
+byId('selectAll').onclick = () => { entries.forEach(({ box }) => { box.checked = true; }); refresh(); };
+byId('selectNone').onclick = () => { entries.forEach(({ box }) => { box.checked = false; }); refresh(); };
+byId('config').onsubmit = event => {
+  event.preventDefault();
+  const verbs = selected();
+  if (verbs.length) start(verbs, Number(byId('length').value), new FormData(event.currentTarget).get('mode'));
+};
+byId('write').onsubmit = event => { event.preventDefault(); check(byId('entry').value); };
+byId('next').onclick = () => {
+  if (!round.answered) return;
+  round.index++;
+  if (round.index < round.length) drawQuestion();
+  else finish();
+};
+byId('again').onclick = () => start(round.verbs, round.length, round.mode);
+byId('change').onclick = configure;
+byId('back').onclick = configure;
+refresh();
+</script>
+</body>
+</html>
