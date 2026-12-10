@@ -18,6 +18,10 @@ const missions = [
 ];
 const code = missions.map(mission => mission[2]).join('');
 
+function missionAvailable(index) {
+  return index === 0 || completed.has(index - 1);
+}
+
 function element(tag, className, label) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -58,29 +62,42 @@ function showHome() {
   setScreen(title,panel,false);
 }
 
-function showMenu() {
+function showMenu(focusNext = false) {
   const panel = element('div','menu');
   const cards = element('div','cards');
   missions.forEach(([name,src,digit],index) => {
-    const card = button(null,'card',() => openMission(index));
+    const done = completed.has(index);
+    const available = missionAvailable(index);
+    const status = done ? 'done' : available ? 'next' : 'locked';
+    const card = button(null,'card ' + status,() => openMission(index));
+    card.disabled = !available;
+    const caption = element('div','card-caption');
     const label = element('span',null,(index+1) + '. ' + name);
-    if (completed.has(index)) label.append(element('strong',null,' · Chiffre ' + digit));
-    card.append(image(src),label);
+    const detail = done ? '✓ Accomplie · Chiffre ' + digit : available ? '▶ À jouer' : 'Verrouillée';
+    caption.append(label,element('strong','card-status',detail));
+    card.append(image(src),caption);
     cards.append(card);
   });
   const footer = element('div','menu-footer');
-  footer.append(element('p',null,completed.size + ' / 6 épreuves réussies'));
+  footer.append(element('p',null,completed.size + ' / ' + missions.length + ' missions accomplies'));
   const lock = button('Ouvrir l’atelier','action',showLock);
   lock.disabled = completed.size < missions.length;
   footer.append(lock);
   panel.append(cards,footer);
   setScreen('Les missions',panel,false);
+  if (focusNext === true) (cards.querySelector('.next') || lock).focus();
 }
 
 function complete(index) {
+  const firstCompletion = !completed.has(index);
   completed.add(index);
   const panel = element('div','result');
-  panel.append(element('h2',null,'Épreuve réussie !'),element('p',null,'Le chiffre de cette épreuve'),element('p','digit',missions[index][2]),button('Retour aux missions','action',showMenu));
+  panel.append(element('h2',null,'Mission accomplie !'),element('p',null,'Le chiffre de cette mission'),element('p','digit',missions[index][2]));
+  if (firstCompletion) {
+    const next = missions[index + 1];
+    panel.append(element('p','unlock-note',next ? 'Mission débloquée · ' + next[0] : 'Tu peux maintenant ouvrir l’atelier.'));
+  }
+  panel.append(button('Voir les missions','action',() => showMenu(true)));
   setScreen(missions[index][0],panel);
 }
 
@@ -135,40 +152,57 @@ function hotspot(hit, width, height, activate) {
   return target;
 }
 
-function seek(index, src, width, height, targets, steps) {
+function seek(index, scenes) {
   const panel = element('div','scene-screen');
   const stage = element('div','plateau');
   const board = element('div','image-board');
   const instruction = instructionPanel();
-  board.style.setProperty('--ratio',width/height);
-  board.append(image(src));
   stage.append(board);
   panel.append(stage,instruction.box);
   setScreen(missions[index][0],panel);
+  const total = scenes.reduce((sum,scene) => sum + scene.steps.length,0);
+  let sceneIndex = 0;
   let step = 0;
+  let answered = 0;
+
+  for (const scene of scenes.slice(1)) {
+    const preload = new Image();
+    preload.src = scene.src;
+  }
 
   function update() {
-    instruction.prompt.textContent = steps[step][1];
-    instruction.progress.textContent = (step + 1) + ' / ' + steps.length;
+    instruction.prompt.textContent = scenes[sceneIndex].steps[step][1];
+    instruction.progress.textContent = (answered + 1) + ' / ' + total;
     instruction.feedback.textContent = '';
   }
 
-  for (const hit of targets) {
-    const target = hotspot(hit,width,height,() => {
-      for (const other of board.querySelectorAll('.wrong')) other.classList.remove('wrong');
-      if (hit.id !== steps[step][0]) {
-        target.classList.add('wrong');
-        instruction.feedback.textContent = 'Essaie encore. Observe bien l’image.';
-        return;
-      }
-      step += 1;
-      if (step === steps.length) complete(index);
-      else update();
-    });
-    board.append(target);
+  function draw() {
+    const {src,width,height,targets,steps} = scenes[sceneIndex];
+    board.style.setProperty('--ratio',width/height);
+    board.replaceChildren(image(src));
+    for (const hit of targets) {
+      const target = hotspot(hit,width,height,() => {
+        for (const other of board.querySelectorAll('.wrong')) other.classList.remove('wrong');
+        if (hit.id !== steps[step][0]) {
+          target.classList.add('wrong');
+          instruction.feedback.textContent = 'Essaie encore. Observe bien l’image.';
+          return;
+        }
+        answered += 1;
+        step += 1;
+        if (answered === total) complete(index);
+        else if (step === steps.length) {
+          sceneIndex += 1;
+          step = 0;
+          draw();
+        } else update();
+      });
+      board.append(target);
+    }
+    update();
   }
 
-  update();
+  draw();
 }
 
 const parcelRects = [
@@ -182,6 +216,10 @@ const parcelNumbers = [9,67,24,17,31,60,11,54,43,70,27,38,50,22,69,49,34,15,58,3
 const parcelTargets = parcelRects.map((coords,i) => ({
   id:parcelNumbers[i],name:'Colis numéro ' + parcelNumbers[i],number:parcelNumbers[i],rect:coords.slice(0,4),labelY:coords[4]
 }));
+const parcelSteps = [
+  [17,'dix-sept'],[31,'trente et un'],[9,'neuf'],[54,'cinquante-quatre'],[22,'vingt-deux'],
+  [60,'soixante'],[47,'quarante-sept'],[57,'cinquante-sept'],[69,'soixante-neuf'],[73,'soixante-treize']
+].map(([number,name]) => [number,'Trouve le colis numéro ' + name + '.']);
 
 const schoolNames = [
   'un crayon à papier','une gomme','une règle','des ciseaux',
@@ -406,18 +444,28 @@ function embedGame(label, src, mission = null) {
   });
 }
 
-const animals = [
-  {id:'chat',name:'Le chat',rect:[23,273,354,486]},
-  {id:'chien',name:'Le chien',rect:[436,532,809,735]},
-  {id:'lapin',name:'Le lapin',rect:[1151,340,1284,551]},
-  {id:'oiseau',name:'L’oiseau',rect:[1420,274,1580,424]}
-];
-const animalQuestions = [
-  ['chat','Quel animal est sur le tabouret ?'],
-  ['chien','Quel animal est sous la table ?'],
-  ['lapin','Quel animal est derrière la chaise ?'],
-  ['oiseau','Quel animal est à côté de la fenêtre ?']
-];
+const animalNames = ['Le chat','Le chien','Le lapin','L’oiseau'];
+const animalScenes = [
+  {
+    src:'animaux.jpg',width:1200,height:675,
+    positions:[[12,203,246,351],[309,381,583,533],[818,242,928,394],[1018,199,1134,305]],
+    steps:[[1,'sous la table'],[2,'derrière la chaise']]
+  },
+  {
+    src:'animaux-chambre.jpg',width:1672,height:941,
+    positions:[[169,310,474,489],[1236,565,1520,752],[810,310,1008,507],[53,711,268,886]],
+    steps:[[0,'sur le lit'],[2,'dans le coffre'],[1,'sous la chaise'],[3,'devant le lit']]
+  },
+  {
+    src:'animaux-salon.jpg',width:1672,height:941,
+    positions:[[211,444,424,741],[871,490,1172,864],[1405,326,1575,507],[807,304,964,464]],
+    steps:[[0,'entre les deux chaises'],[3,'sur la table'],[2,'derrière le coffre'],[1,'devant la table']]
+  }
+].map(({positions,steps,...scene}) => ({
+  ...scene,
+  targets:positions.map((rect,id) => ({id,name:animalNames[id],rect})),
+  steps:steps.map(([id,location]) => [id,'Quel animal est ' + location + ' ?'])
+}));
 
 const christmas = [
   {id:'hotte',name:'La hotte',rect:[8,228,119,366]},
@@ -428,18 +476,19 @@ const christmas = [
 ];
 
 function openMission(index) {
+  if (!missionAvailable(index)) return;
   switch (index) {
-    case 0: seek(0,'colis.jpg',1672,941,parcelTargets,[[17,'Trouve le colis numéro dix-sept.'],[57,'Trouve le colis numéro cinquante-sept.'],[69,'Trouve le colis numéro soixante-neuf.']]); break;
+    case 0: seek(0,[{src:'colis.jpg',width:1672,height:941,targets:parcelTargets,steps:parcelSteps}]); break;
     case 1: sorting(1,false); break;
     case 2: sorting(2,true); break;
     case 3: embedGame(missions[3][0],'../la-maison-des-lutins/?v=maison',3); break;
-    case 4: seek(4,'animaux.jpg',1672,941,animals,animalQuestions); break;
-    case 5: seek(5,'noel.jpg',720,405,christmas,[
+    case 4: seek(4,animalScenes); break;
+    case 5: seek(5,[{src:'noel.jpg',width:720,height:405,targets:christmas,steps:[
       ['hotte','Dans quoi le Père Noël met-il les cadeaux ?'],
       ['rennes','Quels animaux tirent le traîneau ?'],
       ['traineau','Trouve le traîneau du Père Noël.'],
       ['etoile','Trouve l’étoile en haut du sapin.']
-    ]); break;
+    ]}]); break;
   }
 }
 
