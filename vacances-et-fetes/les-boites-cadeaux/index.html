@@ -23,8 +23,8 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
 .scenery{min-height:0;background:url(atelier.jpg) center 3%/cover no-repeat}
 .boxes{background:#805439;padding:5px clamp(5px,2vw,28px) 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,14px)}
 .boxes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.box{--box:#30769b;min-width:0;padding:4px 5px 5px;border:3px solid transparent;border-radius:12px;background:#fff6df;color:var(--ink);display:grid;justify-items:center;gap:3px;text-align:center}
-.box:nth-child(2){--box:#357d54}.box:nth-child(3){--box:#a84846}
+.box{--box:#30769b;--paper:0%;min-width:0;padding:4px 5px 5px;border:3px solid transparent;border-radius:12px;background:#fff6df;color:var(--ink);display:grid;justify-items:center;gap:3px;text-align:center}
+.box:nth-child(2){--box:#357d54;--paper:50%}.box:nth-child(3){--box:#a84846;--paper:100%}
 .box.active{border-color:var(--gold)}
 .box.drop-target{border-color:#df8e23;background:#ffe5ae}
 .box.error{border-color:#a12828}
@@ -33,9 +33,13 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
 .box .list{font-size:clamp(13px,2.15vmin,21px);line-height:1.18}
 .box .item.placed{text-decoration:line-through;color:#3b6547}
 .item{display:block}
-.slots{width:min(100%,210px);height:clamp(27px,6.5vmin,69px);padding:3px 7px 4px;background:var(--box);border-top:5px solid #5a3d2e;box-shadow:inset 0 2px 6px #26120755;border-radius:5px 5px 11px 11px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.slot{min-width:0;min-height:0;display:grid;place-items:center;border:1px dashed #fff9;border-radius:4px}
-.slot.filled{background:#fff;border:1px solid #fff}
+.slots{position:relative;isolation:isolate;width:min(100%,236px);height:clamp(54px,13.4vmin,117px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding-inline:clamp(14px,2.2vw,27px)}
+.slots::before,.slots::after{content:"";position:absolute;inset:0;background:url(paquets-cadeaux.png) no-repeat var(--paper) 67%/300% 138%;pointer-events:none}
+.slots::before{z-index:0}
+.slots::after{z-index:2;clip-path:inset(31.4% 0 0)}
+.slot{z-index:1;min-width:0;height:69%;align-self:start;display:grid;justify-items:center;align-items:end;pointer-events:none}
+.slot.filled .icon{mix-blend-mode:multiply;transform:translateY(-13%)}
+.slot.filled{mix-blend-mode:multiply}
 .icon{display:block;background-image:url(jouets.jpg);background-repeat:no-repeat;background-size:400% 200%;background-position:var(--sprite);aspect-ratio:3/4;height:100%;max-width:100%;pointer-events:none}
 .instructions{min-height:2.5em;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:0 4px}
 #prompt{font-weight:650;line-height:1.15}
@@ -53,8 +57,10 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
 .transition img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .transition .caption{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:6px;padding:22px 8px 9px;background:linear-gradient(transparent,#14232bea 62%)}
 .embedded .shell{padding-top:clamp(15px,3.5vh,25px);padding-bottom:clamp(30px,7vh,50px)}
-.embedded .back{visibility:hidden}
+.embedded .back{display:none}
 .embedded .mast h1{font-size:clamp(16px,3.2vmin,34px)}
+.mast{grid-template-columns:auto auto minmax(0,1fr) auto}
+.mast>.back{grid-area:1/1}.mast>a:not(.back){grid-area:1/2}.mast>h1{grid-area:1/3}.mast>[data-fullscreen-slot]{grid-area:1/4}
 @media(orientation:portrait){.transition img{object-fit:contain}}
 .transition h2{font-size:clamp(20px,3.8vmin,37px)}
 .transition p{max-width:52ch}

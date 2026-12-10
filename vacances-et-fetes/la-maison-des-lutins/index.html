@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La maison des lutins · FLE Lab</title>
+<style>
+:root{color-scheme:light;--navy:#142c45;--cream:#fff8e9;--gold:#ffd48a;--ink:#20384a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--navy);color:var(--cream);font:600 clamp(14px,2.4vmin,21px)/1.2 system-ui,sans-serif}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #70b7ff;outline-offset:2px}
+.shell{height:100dvh;max-width:1500px;padding:clamp(5px,1.2vmin,12px);margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(4px,1.2vmin,10px)}
+.mast{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;gap:6px}
+.mast>.back{grid-area:1/1}
+.mast>a:not(.back){grid-area:1/2}
+.mast>h1{grid-area:1/3;text-align:center}
+.mast>[data-fullscreen-slot]{grid-area:1/4;min-width:38px}
+.back{color:var(--cream);font-size:.72em;text-decoration:none}
+h1,p{margin:0}
+h1{font-size:clamp(19px,3.7vmin,35px);line-height:1.05}
+.stage{min-height:0;container-type:size;display:grid;place-items:center}
+.house{position:relative;width:min(100cqw, calc(100cqh * 1.5));aspect-ratio:3/2;border-radius:12px;overflow:hidden;isolation:isolate;background:#795242}
+.house img{display:block;width:100%;height:100%}
+.room{position:absolute;left:var(--left);top:var(--top);width:var(--width);height:var(--height);background:transparent;border:3px solid transparent;border-radius:10px;touch-action:manipulation}
+.room[data-room="garage"] .elf{left:78%}
+.room:focus-visible{outline-offset:-4px}
+.room.over{border-color:#fff0a4;background:#f8d06427}
+.room.wrong{border-color:#ff9e90}
+.room .elf{position:absolute;bottom:6%;left:50%;height:53%;transform:translateX(-50%);filter:drop-shadow(0 2px 2px #241d1670)}
+.elf{display:block;aspect-ratio:1;background:url(lutins.png) no-repeat var(--position)/300% 200%;pointer-events:none;height:100%}
+.instructions{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;min-height:3.05em;padding:0 3px}
+#sentence{font-size:clamp(17px,3.3vmin,29px);font-weight:800}
+#progress{font-size:.8em;color:var(--gold);white-space:nowrap}
+#feedback{font-size:.8em;min-height:1.18em;color:#ffdda8}
+.bank{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(3px,1vw,10px);width:min(100%,830px);margin:auto}
+.token{display:grid;place-items:center;min-width:0;height:clamp(44px,11vmin,103px);padding:2px;border:3px solid transparent;border-radius:10px;background:#fffbef;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.token[aria-pressed=true]{border-color:#e2a345}
+.token.used{visibility:hidden}
+.token.drag-source{opacity:.45}
+.token .elf{max-width:100%}
+.drag-copy{position:fixed;z-index:99;transform:translate(-50%,-60%);pointer-events:none;isolation:isolate;filter:drop-shadow(1px 3px 4px #29231a70)}
+.action{min-height:46px;padding:8px 18px;border:0;border-radius:11px;background:var(--gold);color:#2e291d;font-weight:750;touch-action:manipulation}
+.bank.complete{display:flex;justify-content:center;align-items:center}
+.embedded .shell{padding-top:clamp(12px,2.5vh,24px);padding-bottom:clamp(23px,5.8vh,45px)}
+.embedded .back{display:none}
+@media(max-height:460px){
+  .shell{gap:3px;padding:4px}
+  .embedded .shell{padding-block:4px 17px}
+  #sentence{font-size:clamp(14px,4vh,19px)}
+  .token{height:clamp(36px,12vh,57px)}
+  .instructions{min-height:2.7em}
+  h1{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="mast" role="banner">
+    <a class="back" data-fle-portal-back href="https://flelab.github.io/" target="_top">← Tous les jeux</a>
+    <h1>La maison des lutins</h1>
+    <span data-fullscreen-slot></span>
+  </div>
+  <section class="stage" aria-label="La maison à six pièces">
+    <div class="house" id="house">
+      <img src="maison.jpg" alt="">
+    </div>
+  </section>
+  <div class="instructions">
+    <p id="sentence" aria-live="polite"></p><p id="progress"></p>
+    <p id="feedback" role="status">Fais glisser le bon lutin dans la pièce annoncée.</p>
+  </div>
+  <div class="bank" id="bank" aria-label="Lutins à placer"></div>
+</main>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
+<script src="../../fullscreen.js"></script>
+<script>
+const rooms = [
+  { id:'chambre', name:'la chambre' },
+  { id:'bains', name:'la salle de bains' },
+  { id:'salon', name:'le salon' },
+  { id:'garage', name:'le garage' },
+  { id:'cuisine', name:'la cuisine' },
+  { id:'repas', name:'la salle à manger' }
+];
+const elves = [
+  { color:'bleu', room:'cuisine', sprite:0 },
+  { color:'rouge', room:'salon', sprite:1 },
+  { color:'vert', room:'chambre', sprite:2 },
+  { color:'jaune', room:'bains', sprite:3 },
+  { color:'violet', room:'garage', sprite:4 },
+  { color:'orange', room:'repas', sprite:5 }
+];
+const house = document.getElementById('house');
+const bank = document.getElementById('bank');
+const sentence = document.getElementById('sentence');
+const progress = document.getElementById('progress');
+const feedback = document.getElementById('feedback');
+const help = 'Fais glisser le bon lutin dans la pièce annoncée.';
+const roomButtons = new Map();
+let step = 0;
+let selected = null;
+let gesture = null;
+
+function sprite(elf) {
+  const art = document.createElement('span');
+  art.className = 'elf';
+  art.setAttribute('aria-hidden','true');
+  art.style.setProperty('--position', (elf.sprite % 3 * 50) + '% ' + (elf.sprite < 3 ? '0%' : '100%'));
+  return art;
+}
+
+function placeRoom(room, index) {
+  const hit = document.createElement('button');
+  hit.className = 'room';
+  hit.type = 'button';
+  hit.dataset.room = room.id;
+  hit.setAttribute('aria-label', room.name);
+  hit.style.setProperty('--left', (index % 3 * 100 / 3) + '%');
+  hit.style.setProperty('--top', (index < 3 ? 0 : 50) + '%');
+  hit.style.setProperty('--width', '33.3333%');
+  hit.style.setProperty('--height', '50%');
+  hit.addEventListener('click', () => place(hit));
+  roomButtons.set(room.id, hit);
+  house.append(hit);
+}
+
+function choose(token) {
+  selected?.setAttribute('aria-pressed','false');
+  selected = token;
+  selected?.setAttribute('aria-pressed','true');
+  for (const room of roomButtons.values()) room.classList.remove('wrong');
+  feedback.textContent = selected ? 'Choisis la pièce annoncée.' : help;
+}
+
+function showPhrase() {
+  progress.textContent = step + ' / ' + elves.length + ' lutins';
+  const elf = elves[step];
+  if (elf) {
+    const room = rooms.find(item => item.id === elf.room);
+    sentence.textContent = 'Le lutin ' + elf.color + ' est dans ' + room.name + '.';
+    return;
+  }
+  sentence.textContent = 'Bravo ! Tous les lutins sont dans la bonne pièce.';
+  feedback.textContent = '';
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.className = 'action';
+  replay.textContent = 'Rejouer';
+  replay.addEventListener('click', start);
+  bank.replaceChildren(replay);
+  bank.classList.add('complete');
+  replay.focus({preventScroll:true});
+}
+
+function place(room) {
+  if (!elves[step]) return;
+  if (!selected) {
+    feedback.textContent = 'Choisis d’abord un lutin.';
+    return;
+  }
+  const elf = elves[step];
+  if (selected.dataset.color !== elf.color) {
+    choose(null);
+    feedback.textContent = 'Essaie encore. Relis la couleur du lutin.';
+    return;
+  }
+  if (room.dataset.room !== elf.room) {
+    choose(null);
+    room.classList.add('wrong');
+    feedback.textContent = 'Essaie encore. Relis le nom de la pièce.';
+    return;
+  }
+  const token = selected;
+  choose(null);
+  room.append(sprite(elf));
+  room.setAttribute('aria-label', rooms.find(item => item.id === elf.room).name + ', le lutin ' + elf.color);
+  token.classList.add('used');
+  token.disabled = true;
+  step += 1;
+  feedback.textContent = 'Bien joué !';
+  showPhrase();
+}
+
+function findRoom(event) {
+  return document.elementFromPoint(event.clientX,event.clientY)?.closest('.room') ?? null;
+}
+
+function beginDrag(event) {
+  if (!event.isPrimary || event.button !== 0 || gesture) return;
+  const token = event.currentTarget;
+  delete token.dataset.dragged;
+  gesture = { token, id:event.pointerId, x:event.clientX, y:event.clientY, ghost:null, room:null };
+  token.setPointerCapture(event.pointerId);
+}
+
+function moveDrag(event) {
+  if (gesture?.id !== event.pointerId) return;
+  const {token,x,y} = gesture;
+  if (!gesture.ghost) {
+    if (Math.hypot(event.clientX-x,event.clientY-y) < 8) return;
+    token.dataset.dragged = 'true';
+    choose(token);
+    const elf = elves.find(item => item.color === token.dataset.color);
+    const ghost = sprite(elf);
+    ghost.classList.add('drag-copy');
+    ghost.style.height = token.getBoundingClientRect().height + 'px';
+    document.body.append(ghost);
+    gesture.ghost = ghost;
+    token.classList.add('drag-source');
+  }
+  gesture.ghost.style.left = event.clientX + 'px';
+  gesture.ghost.style.top = event.clientY + 'px';
+  const room = findRoom(event);
+  if (room !== gesture.room) {
+    gesture.room?.classList.remove('over');
+    room?.classList.add('over');
+    gesture.room = room;
+  }
+}
+
+function finishDrag(event, cancelled) {
+  if (gesture?.id !== event.pointerId) return;
+  const {token,id,ghost,room} = gesture;
+  const target = !cancelled && ghost ? findRoom(event) : null;
+  gesture = null;
+  ghost?.remove();
+  room?.classList.remove('over');
+  token.classList.remove('drag-source');
+  if (token.hasPointerCapture(id)) token.releasePointerCapture(id);
+  if (target) place(target);
+  else if (ghost) choose(null);
+}
+
+function start() {
+  step = 0;
+  choose(null);
+  for (const room of rooms) {
+    const button = roomButtons.get(room.id);
+    button.replaceChildren();
+    button.setAttribute('aria-label',room.name);
+  }
+  bank.classList.remove('complete');
+  bank.replaceChildren();
+  const pool = [...elves];
+  for (let index=pool.length-1;index>0;index-=1) {
+    const other = Math.floor(Math.random() * (index+1));
+    [pool[index],pool[other]] = [pool[other],pool[index]];
+  }
+  for (const elf of pool) {
+    const token = document.createElement('button');
+    token.className = 'token';
+    token.type = 'button';
+    token.dataset.color = elf.color;
+    token.setAttribute('aria-label','Le lutin ' + elf.color);
+    token.setAttribute('aria-pressed','false');
+    token.append(sprite(elf));
+    token.addEventListener('click', event => {
+      if (!token.dataset.dragged || event.detail === 0) choose(token === selected ? null : token);
+    });
+    token.addEventListener('pointerdown',beginDrag);
+    token.addEventListener('pointermove',moveDrag);
+    token.addEventListener('pointerup',event => finishDrag(event,false));
+    token.addEventListener('pointercancel',event => finishDrag(event,true));
+    token.addEventListener('lostpointercapture',event => finishDrag(event,true));
+    bank.append(token);
+  }
+  showPhrase();
+}
+
+rooms.forEach(placeRoom);
+start();
+</script>
+</body>
+</html>
