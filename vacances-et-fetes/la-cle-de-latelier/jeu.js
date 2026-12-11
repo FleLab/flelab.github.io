@@ -119,7 +119,7 @@ function showLock() {
   form.addEventListener('submit',event => {
     event.preventDefault();
     if (input.value.trim() === code) {
-      embedGame('L’atelier est ouvert !','../les-boites-cadeaux/?v=paquets-ouverts');
+      embedGame('L’atelier est ouvert !','../les-boites-cadeaux/?v=joyeux-noel');
     } else msg.textContent = 'Vérifie les chiffres dans l’ordre des épreuves.';
   });
   panel.append(form);

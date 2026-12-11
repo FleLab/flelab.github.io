@@ -63,6 +63,11 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
 @media(orientation:portrait){.transition img{object-fit:contain}}
 .transition h2{font-size:clamp(20px,3.8vmin,37px)}
 .transition p{max-width:52ch}
+.end-stage{min-height:0;display:grid;place-items:center;container-type:size}
+.end-picture{position:relative;width:min(100cqw,177.777cqh);aspect-ratio:16/9;overflow:hidden;border-radius:14px}
+.end-picture img{object-fit:contain}
+.end-picture h2{position:absolute;top:10%;right:5%;font:italic 700 clamp(17px,6.2cqw,86px)/1.06 Georgia,serif;white-space:nowrap;color:#ffdc8a;text-shadow:0 2px 1px #582419,0 0 5px #582419,0 0 13px #271827}
+#end .caption{position:static;padding:0 8px 4px;background:none}
 @media (orientation:portrait) and (max-width:820px){
 .bank{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .scenery{background-size:cover;background-position:center 12%}
@@ -98,9 +103,14 @@ h1{text-align:center;font-size:clamp(20px,3.6vmin,38px);line-height:1.05}
   <div class="bank" id="bank" aria-label="Cadeaux à ranger"></div>
 </section>
 <section class="transition" id="end" hidden>
-  <img src="traineau-charge.jpg" alt="Le traîneau du père Noël est chargé de cadeaux.">
+  <div class="end-stage">
+    <div class="end-picture">
+      <img src="traineau-charge.jpg" alt="Le Père Noël et les lutins saluent à côté du traîneau chargé de cadeaux.">
+      <h2 id="endTitle" tabindex="-1">Joyeux Noël !</h2>
+    </div>
+  </div>
   <div class="caption">
-    <h2 id="endTitle" tabindex="-1">Bravo ! Le traîneau est prêt à partir !</h2>
+    <p>Bravo ! Le traîneau est prêt à partir !</p>
     <button id="replay" class="action" type="button">Rejouer</button>
   </div>
 </section>
