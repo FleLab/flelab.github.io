@@ -76,7 +76,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #62bf
 .reserve.food{grid-template-columns:repeat(9,minmax(0,1fr))}
 .token{height:clamp(35px,8.6vmin,81px);border:2px solid transparent;border-radius:8px;background:#fff;display:grid;place-items:center;padding:0;touch-action:none;user-select:none;cursor:grab;min-width:0}
 .token.selected{border-color:#df980f;box-shadow:inset 0 0 0 1px #b77b19}
-.token.used{visibility:hidden}
 .token.drag-source{opacity:.45}
 .art{display:block;height:100%;width:auto;max-width:100%;aspect-ratio:var(--art-ratio,1);background-image:var(--sheet);background-repeat:no-repeat;background-position:var(--pos);background-size:var(--size);pointer-events:none}
 .ghost{position:fixed;z-index:99;background-color:white;border-radius:7px;transform:translate(-50%,-58%);pointer-events:none;filter:drop-shadow(0 3px 5px #21252970)}
@@ -84,7 +83,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #62bf
 .result .digit{background:var(--gold);border-radius:12px;color:#432d24;padding:10px 25px;font-size:2.8em;font-weight:900}
 .code-form{display:grid;justify-items:center;gap:10px}
 .code-form input{width:min(100%,13rem);text-align:center;font:800 1.45em system-ui;border:2px solid #d4af58;border-radius:10px;letter-spacing:.2em;padding:6px;color:#20374c}
-.embedded-game{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:5px}
+.embedded-game{min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
 .embedded-game iframe{width:100%;height:100%;border:0;border-radius:12px}
 @media(orientation:portrait){.cover{grid-template-rows:minmax(0,1fr) auto;align-items:center}.cover img{position:relative;min-height:0;object-fit:contain;object-position:center}.cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.reserve,.reserve.food{grid-template-columns:repeat(6,minmax(0,1fr))}.container.single{grid-column:1/-1}}
 @media(max-height:445px){.shell,.embedded .shell{padding:4px;gap:3px}.token{height:clamp(29px,9.2vh,42px)}.instructions{min-height:2.35em}.container{padding:2px;gap:2px}.container .list{font-size:clamp(10px,3vh,14px)}.action{min-height:34px}.small{min-height:29px}.cover-copy{padding:6px}}

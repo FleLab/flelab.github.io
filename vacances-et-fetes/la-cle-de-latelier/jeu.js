@@ -264,7 +264,7 @@ function sorting(index, food) {
   const scene = element('div','sort-scene');
   const containers = element('div','containers');
   const bank = element('div',food ? 'reserve food' : 'reserve');
-  const pool = shuffled(orders.flat());
+  const pool = shuffled([...names.keys()]);
   const instruction = instructionPanel();
   scene.append(element('div','elf-picture'),containers);
   panel.append(scene,instruction.box,bank);
@@ -272,9 +272,17 @@ function sorting(index, food) {
   let round = 0;
   let selected = null;
   let dragging = null;
-  const advice = food ? 'Lis la commande du lutin. Sélectionne un aliment et touche son plateau, ou fais-le glisser.' :
-    'Lis les listes. Sélectionne une fourniture et touche la bonne trousse, ou fais-la glisser.';
-  instruction.prompt.textContent = advice;
+  instruction.prompt.textContent = food ? 'Fais glisser les aliments de la liste sur le plateau.' :
+    'Fais glisser les fournitures dans la bonne trousse.';
+  const next = food ? button('Servir le lutin suivant','action',() => {
+    choose(null);
+    round++;
+    draw();
+  }) : null;
+  if (next) {
+    next.hidden = true;
+    instruction.box.append(next);
+  }
 
   function update() {
     instruction.progress.textContent = used.reduce((sum,items) => sum + items.size,0) + ' / ' + expected;
@@ -296,16 +304,20 @@ function sorting(index, food) {
     }
     const item = Number(selected.dataset.item);
     const order = Number(target.dataset.order);
+    if (food && !next.hidden) {
+      choose(null);
+      instruction.feedback.textContent = 'Le plateau est prêt !';
+      return;
+    }
     for (const dropZone of containers.children) dropZone.classList.remove('wrong');
-    if (!orders[order].includes(item) || used[order].has(item)) {
+    const alreadyPlaced = used[order].has(item);
+    if (!orders[order].includes(item) || alreadyPlaced) {
       choose(null);
       target.classList.add('wrong');
-      instruction.feedback.textContent = 'Essaie encore. Relis la liste du lutin.';
+      instruction.feedback.textContent = alreadyPlaced ? 'Cet élément est déjà placé ici.' : 'Essaie encore. Relis la liste du lutin.';
       return;
     }
     used[order].add(item);
-    selected.classList.add('used');
-    selected.disabled = true;
     choose(null);
     target.querySelector('[data-word="' + item + '"]').classList.add('ok');
     target.querySelector('.tray').append(sprite(item,food));
@@ -313,12 +325,7 @@ function sorting(index, food) {
     instruction.feedback.textContent = 'Bien joué !';
 
     if (food && used[round].size === 6 && round<2) {
-      const next = button('Servir le lutin suivant','action',() => {
-        round++;
-        draw();
-      });
-      next.style.gridColumn = '1 / -1';
-      bank.replaceChildren(next);
+      next.hidden = false;
       instruction.feedback.textContent = 'Le plateau est prêt !';
       return;
     }
@@ -377,7 +384,7 @@ function sorting(index, food) {
 
   function draw() {
     containers.replaceChildren();
-    bank.replaceChildren();
+    if (next) next.hidden = true;
     instruction.feedback.textContent = '';
     const current = food ? [round] : [0,1,2];
     for (const i of current) {
@@ -399,21 +406,19 @@ function sorting(index, food) {
       destination.append(title,list,packet);
       containers.append(destination);
     }
-
-    const available = food ? pool.filter(item => !used.some(items => items.has(item))) : pool;
-    for (const item of available) {
-      let card;
-      card = button(null,'token',event => {
-        if (!card.dataset.dragged || event.detail === 0) choose(selected === card ? null : card);
-      });
-      card.setAttribute('aria-label',names[item]);
-      card.setAttribute('aria-pressed','false');
-      card.dataset.item = item;
-      card.append(sprite(item,food));
-      bindDrag(card,item);
-      bank.append(card);
-    }
     update();
+  }
+
+  for (const item of pool) {
+    const card = button(null,'token',event => {
+      if (!card.dataset.dragged || event.detail === 0) choose(selected === card ? null : card);
+    });
+    card.setAttribute('aria-label',names[item]);
+    card.setAttribute('aria-pressed','false');
+    card.dataset.item = item;
+    card.append(sprite(item,food));
+    bindDrag(card,item);
+    bank.append(card);
   }
 
   draw();
@@ -429,19 +434,12 @@ function embedGame(label, src, mission = null) {
   panel.append(frame);
   setScreen(label,panel);
   if (mission === null) return;
-  let observer = null;
-  closeScreen = () => observer?.disconnect();
-  frame.addEventListener('load',() => {
-    const progress = frame.contentDocument?.getElementById('progress');
-    if (!progress) return;
-    observer = new MutationObserver(() => {
-      if (progress.textContent.startsWith('6 / 6')) {
-        observer.disconnect();
-        panel.append(button('Voir le chiffre','action',() => complete(mission)));
-      }
-    });
-    observer.observe(progress,{childList:true,characterData:true,subtree:true});
-  });
+  const onComplete = event => {
+    if (event.origin === window.location.origin && event.source === frame.contentWindow &&
+        event.data === 'flelab:maison-terminee') complete(mission);
+  };
+  window.addEventListener('message',onComplete);
+  closeScreen = () => window.removeEventListener('message',onComplete);
 }
 
 const animalNames = ['Le chat','Le chien','Le lapin','L’oiseau'];
@@ -481,7 +479,7 @@ function openMission(index) {
     case 0: seek(0,[{src:'colis.jpg',width:1672,height:941,targets:parcelTargets,steps:parcelSteps}]); break;
     case 1: sorting(1,false); break;
     case 2: sorting(2,true); break;
-    case 3: embedGame(missions[3][0],'../la-maison-des-lutins/?v=maison',3); break;
+    case 3: embedGame(missions[3][0],'../la-maison-des-lutins/?v=suite&mission=maison',3); break;
     case 4: seek(4,animalScenes); break;
     case 5: seek(5,[{src:'noel.jpg',width:720,height:405,targets:christmas,steps:[
       ['hotte','Dans quoi le Père Noël met-il les cadeaux ?'],

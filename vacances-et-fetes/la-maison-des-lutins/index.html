@@ -99,6 +99,8 @@ const sentence = document.getElementById('sentence');
 const progress = document.getElementById('progress');
 const feedback = document.getElementById('feedback');
 const help = 'Fais glisser le bon lutin dans la pièce annoncée.';
+const inMission = window.parent !== window &&
+  new URLSearchParams(window.location.search).get('mission') === 'maison';
 const roomButtons = new Map();
 let step = 0;
 let selected = null;
@@ -145,14 +147,15 @@ function showPhrase() {
   }
   sentence.textContent = 'Bravo ! Tous les lutins sont dans la bonne pièce.';
   feedback.textContent = '';
-  const replay = document.createElement('button');
-  replay.type = 'button';
-  replay.className = 'action';
-  replay.textContent = 'Rejouer';
-  replay.addEventListener('click', start);
-  bank.replaceChildren(replay);
+  const action = document.createElement('button');
+  action.type = 'button';
+  action.className = 'action';
+  action.textContent = inMission ? 'Voir le chiffre et continuer' : 'Rejouer';
+  action.addEventListener('click', inMission ?
+    () => window.parent.postMessage('flelab:maison-terminee',window.location.origin) : start);
+  bank.replaceChildren(action);
   bank.classList.add('complete');
-  replay.focus({preventScroll:true});
+  action.focus({preventScroll:true});
 }
 
 function place(room) {
