@@ -1,0 +1,282 @@
+import { columns, rows, illustrations } from './illustrations.js';
+import { discovery, makeDeck, themes } from './questions.js';
+
+const route = [
+  [7,91], [13,92], [20,91], [25,84], [21,75], [17,67], [23,60],
+  [29,63], [35,69], [41,66], [46,59], [51,53], [56,54], [59,61], [57,70],
+  [54,80], [59,87], [65,90], [72,91], [79,90], [86,88], [93,83],
+  [92,73], [87,63], [89,54], [94,48], [92,40], [86,41], [81,36], [85,27], [89,17]
+];
+const summit = route.length - 1;
+const colors = ['#bb2939','#743c9b','#26834a','#be3c7a','#836000','#2069b3','#a84921','#18747b'];
+const $ = id => document.getElementById(id);
+const panel = $('turn-panel');
+const boardTokens = $('pawns');
+const roster = $('players');
+let game = null;
+let reviewing = 0;
+let discoveryIndex = 0;
+let utterance;
+
+function node(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function placeAt(element, [x,y]) {
+  element.style.left = x + '%';
+  element.style.top = y + '%';
+}
+
+function pawn(index) {
+  const icon = node('span','pawn');
+  icon.style.setProperty('--tint',colors[index]);
+  icon.style.setProperty('--face',(index * 100 / 7) + '%');
+  icon.setAttribute('aria-hidden','true');
+  return icon;
+}
+
+function prepareBoard() {
+  for (const kind of ['edge','inner']) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg','polyline');
+    line.setAttribute('class','trail-' + kind);
+    line.setAttribute('points',route.map(([x,y]) => `${x*10},${y*5}`).join(' '));
+    $('trail').append(line);
+  }
+  route.forEach((point,index) => {
+    const className = 'marker' + (index === 0 ? ' start' : index === summit ? ' end' : '');
+    const marker = node('span',className,index ? String(index) : 'Départ');
+    if (index) marker.dataset.case = index;
+    placeAt(marker,point);
+    $('board-markers').append(marker);
+  });
+}
+
+function playerLabel(index) {
+  return 'Joueur ' + (index + 1);
+}
+
+function updatePawns() {
+  const positions = game?.positions ?? [];
+  const occupied = new Map();
+  positions.forEach((position,index) => {
+    if (!occupied.has(position)) occupied.set(position,[]);
+    occupied.get(position).push(index);
+  });
+  positions.forEach((position,index) => {
+    const group = occupied.get(position);
+    const member = group.indexOf(index);
+    const columns = Math.min(group.length,4);
+    const row = Math.floor(member / columns);
+    const rowCount = Math.min(columns,group.length - row * columns);
+    const token = boardTokens.children[index];
+    token.style.setProperty('--dx',(member % columns - (rowCount - 1) / 2) * 1.05);
+    token.style.setProperty('--dy',position === 0 ? -1.55 - row * 1.05 : -.92 - row * 1.05);
+    placeAt(token,route[position]);
+    token.classList.toggle('current',index === game.turn);
+    token.dataset.position = position;
+    const chip = roster.children[index];
+    chip.classList.toggle('active',index === game.turn);
+    chip.lastChild.textContent = `${index + 1} · ${position || 'Départ'}`;
+    chip.setAttribute('aria-label',`${playerLabel(index)}, ${position ? 'case ' + position : 'départ'}`);
+  });
+}
+
+function visualFor(card) {
+  if (card.symbol) return node('div','symbol',card.symbol);
+  if (!card.picture) return null;
+  const index = illustrations[card.picture];
+  const image = node('div','art-card');
+  image.style.backgroundSize = `${columns * 100}% ${rows * 100}%`;
+  image.style.backgroundPosition = `${(index % columns) * 100 / (columns - 1)}% ${Math.floor(index / columns) * 100 / (rows - 1)}%`;
+  image.setAttribute('aria-hidden','true');
+  return image;
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function say(text) {
+  if (!('speechSynthesis' in window)) return;
+  stopSpeech();
+  utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'fr-FR';
+  utterance.rate = .9;
+  const voices = speechSynthesis.getVoices();
+  utterance.voice = voices.find(voice => voice.lang.toLowerCase() === 'fr-fr')
+    ?? voices.find(voice => voice.lang.startsWith('fr')) ?? null;
+  speechSynthesis.speak(utterance);
+}
+
+function displayDiscovery() {
+  const cards = discovery[reviewing];
+  const card = cards[discoveryIndex];
+  const visual = visualFor(card);
+  const listen = node('button','subtle','🔊 Écouter');
+  listen.type = 'button';
+  listen.addEventListener('click',() => say(card.answer));
+  const contents = [node('strong','',card.answer),listen];
+  if (visual) contents.unshift(visual);
+  $('discovery-card').replaceChildren(...contents);
+  $('card-counter').textContent = `${discoveryIndex + 1} / ${cards.length}`;
+}
+
+function changeCard(step) {
+  stopSpeech();
+  const total = discovery[reviewing].length;
+  discoveryIndex = (discoveryIndex + step + total) % total;
+  displayDiscovery();
+}
+
+function setTab(showDiscovery) {
+  stopSpeech();
+  $('discover-tab').setAttribute('aria-pressed',String(showDiscovery));
+  $('play-tab').setAttribute('aria-pressed',String(!showDiscovery));
+  $('play').hidden = showDiscovery;
+  $('discover').hidden = !showDiscovery;
+  if (showDiscovery) displayDiscovery();
+}
+
+function start(count) {
+  game = { deck:makeDeck(), positions:Array(count).fill(0), turn:0, phase:'roll', question:null, die:0 };
+  boardTokens.replaceChildren();
+  roster.replaceChildren();
+  game.positions.forEach((_,index) => {
+    boardTokens.append(pawn(index));
+    const item = node('li');
+    item.append(pawn(index),node('span'));
+    roster.append(item);
+  });
+  $('setup').hidden = true;
+  roster.hidden = false;
+  panel.hidden = false;
+  beginTurn();
+}
+
+function beginTurn() {
+  game.phase = 'roll';
+  game.question = null;
+  const number = game.positions[game.turn];
+  $('who').replaceChildren(pawn(game.turn),node('span','',`Au tour du joueur ${game.turn + 1}`));
+  $('who').lastChild.title = number ? 'Case ' + number : 'Départ';
+  $('die').hidden = true;
+  $('finish').hidden = true;
+  $('question-area').hidden = true;
+  $('roll-area').hidden = false;
+  updatePawns();
+  $('roll').focus({preventScroll:true});
+}
+
+function revealAnswer() {
+  $('answer').hidden = false;
+  $('show-answer').setAttribute('aria-expanded','true');
+}
+
+function finish(message) {
+  game.phase = 'finished';
+  $('roll-area').hidden = true;
+  $('question-area').hidden = true;
+  $('finish').textContent = message;
+  $('finish').hidden = false;
+  $('reset').focus({preventScroll:true});
+}
+
+function roll() {
+  if (game?.phase !== 'roll') return;
+  const question = game.deck.shift();
+  if (!question) {
+    finish('Toutes les questions ont été jouées. Lance une nouvelle partie pour rejouer.');
+    return;
+  }
+  game.question = question;
+  game.die = 1 + Math.floor(Math.random() * 6);
+  game.phase = 'answer';
+  $('die').textContent = 'Dé : ' + game.die;
+  $('die').hidden = false;
+  $('roll-area').hidden = true;
+  $('question-area').hidden = false;
+  $('question').textContent = question.prompt;
+  $('question-theme').textContent = themes[question.theme];
+  const visual = visualFor(question);
+  $('visual').replaceChildren(...(visual ? [visual] : []));
+  $('answer').textContent = question.answer;
+  $('answer').hidden = true;
+  $('show-answer').hidden = false;
+  $('show-answer').setAttribute('aria-expanded','false');
+  $('judge').hidden = false;
+  $('next-turn').hidden = true;
+  $('question').focus({preventScroll:true});
+}
+
+function judge(correct) {
+  if (game?.phase !== 'answer') return;
+  game.phase = 'feedback';
+  const { turn, positions, die } = game;
+  if (correct) positions[turn] = Math.min(summit,positions[turn] + die);
+  updatePawns();
+  if (positions[turn] === summit) {
+    finish(`🏁 Le joueur ${turn + 1} est arrivé au sommet !`);
+    return;
+  }
+  $('who').lastChild.textContent = correct
+    ? `Le joueur ${turn + 1} avance à la case ${positions[turn]}.`
+    : `Le joueur ${turn + 1} reste ${positions[turn] ? 'case ' + positions[turn] : 'au départ'}.`;
+  revealAnswer();
+  $('judge').hidden = true;
+  $('show-answer').hidden = true;
+  $('next-turn').hidden = false;
+  $('next-turn').focus({preventScroll:true});
+}
+
+function reset() {
+  if (game.phase !== 'finished' && !window.confirm('Recommencer la partie ?')) return;
+  stopSpeech();
+  game = null;
+  boardTokens.replaceChildren();
+  roster.hidden = true;
+  panel.hidden = true;
+  $('setup').hidden = false;
+  $('count').focus({preventScroll:true});
+}
+
+prepareBoard();
+themes.forEach((name,index) => {
+  const option = node('option','',name);
+  option.value = index;
+  $('theme').append(option);
+});
+$('discover-tab').addEventListener('click',() => setTab(true));
+$('play-tab').addEventListener('click',() => setTab(false));
+$('theme').addEventListener('change',event => {
+  stopSpeech();
+  reviewing = Number(event.target.value);
+  discoveryIndex = 0;
+  displayDiscovery();
+});
+$('prev-card').addEventListener('click',() => changeCard(-1));
+$('next-card').addEventListener('click',() => changeCard(1));
+$('setup').addEventListener('submit',event => {
+  event.preventDefault();
+  start(Number($('count').value));
+});
+$('roll').addEventListener('click',roll);
+$('read-question').addEventListener('click',() => say(game.question.prompt));
+$('show-answer').addEventListener('click',() => {
+  if ($('answer').hidden) revealAnswer();
+  else {
+    $('answer').hidden = true;
+    $('show-answer').setAttribute('aria-expanded','false');
+  }
+});
+$('wrong').addEventListener('click',() => judge(false));
+$('right').addEventListener('click',() => judge(true));
+$('next-turn').addEventListener('click',() => {
+  if (game.phase !== 'feedback') return;
+  stopSpeech();
+  game.turn = (game.turn + 1) % game.positions.length;
+  beginTurn();
+});
+$('reset').addEventListener('click',reset);

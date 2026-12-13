@@ -44,6 +44,8 @@
     'atelier-visages': 'atelier-des-visages'
   };
   const configs = {
+    'tous-au-sommet': list('Tous au sommet !', activity('Découvrir','#discover-tab'),
+      [activity('Jouer','#play-tab')], { nativeMenu: true }),
     'les-transports': list('Les moyens de transport',
       activity('Découvrir · Série 1', 'a[href="#discover-1"]'), [
         activity('Découvrir · Série 2', 'a[href="#discover-2"]'),

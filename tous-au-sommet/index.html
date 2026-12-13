@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102f53">
+  <meta name="description" content="Jeu de l’oie oral pour réviser le vocabulaire débutant en classe.">
+  <title>Tous au sommet ! · FLE Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../fullscreen.js?v=1"></script>
+  <script defer src="../miniatures/fle-beginner.js?v=4"></script>
+  <script type="module" src="jeu.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a href="../" class="back" target="_top" data-fle-portal-back>← Tous les jeux</a>
+      <h1>Tous au sommet !</h1>
+      <div class="header-actions" data-fullscreen-slot></div>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="Activités" class="tabs" data-fle-native-menu>
+      <button id="discover-tab" type="button" aria-controls="discover" aria-pressed="false">1 · Découvrir</button>
+      <button id="play-tab" type="button" aria-controls="play" aria-pressed="true">2 · Jouer</button>
+    </nav>
+    <section id="discover" class="discovery" aria-label="Découvrir le vocabulaire" hidden>
+      <div class="discovery-select"><label for="theme">Thème</label><select id="theme"></select></div>
+      <div class="discovery-card" id="discovery-card"></div>
+      <div class="discovery-controls">
+        <button id="prev-card" type="button" aria-label="Carte précédente">←</button>
+        <span id="card-counter"></span>
+        <button id="next-card" type="button" aria-label="Carte suivante">→</button>
+      </div>
+    </section>
+    <section id="play" class="play" aria-label="Jouer">
+      <div class="board-frame">
+        <div id="board" class="board" role="img" aria-label="Plateau de 30 cases, des collines au sommet de la montagne">
+          <svg id="trail" viewBox="0 0 1000 500" aria-hidden="true" preserveAspectRatio="none"></svg>
+          <div id="board-markers" aria-hidden="true"></div>
+          <div id="pawns" aria-hidden="true"></div>
+        </div>
+      </div>
+      <form id="setup" class="panel setup">
+        <label for="count">Joueurs ou équipes</label>
+        <select id="count">
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+        </select>
+        <button class="primary" type="submit">Commencer</button>
+        <p>Lance le dé, réponds à l’oral, puis l’enseignant valide ta réponse.</p>
+      </form>
+      <section id="turn-panel" class="panel turn-panel" aria-label="Tour de jeu" hidden>
+        <div class="turn-top">
+          <div id="who" class="who" role="status"></div>
+          <div id="die" class="die" hidden></div>
+          <button id="reset" class="subtle" type="button">Nouvelle partie</button>
+        </div>
+        <div id="roll-area" class="roll-area">
+          <button id="roll" class="primary" type="button">Lancer le dé</button>
+        </div>
+        <div id="question-area" class="question-area" hidden>
+          <div id="visual" class="question-visual"></div>
+          <div class="question-text">
+            <span id="question-theme" class="theme"></span>
+            <h2 id="question" tabindex="-1"></h2>
+            <div class="prompt-actions">
+              <button id="read-question" class="subtle" type="button">🔊 Écouter</button>
+              <button id="show-answer" class="subtle" type="button" aria-expanded="false" aria-controls="answer">Voir la réponse</button>
+            </div>
+            <p id="answer" class="answer" aria-live="polite" hidden></p>
+            <div id="judge" class="judge">
+              <button id="wrong" class="incorrect" type="button">À revoir</button>
+              <button id="right" class="correct" type="button">Correct</button>
+            </div>
+            <button id="next-turn" class="primary" type="button" hidden>Tour suivant</button>
+          </div>
+        </div>
+        <div id="finish" class="finish" role="status" hidden></div>
+      </section>
+      <ul id="players" class="players" aria-label="Positions des pions" hidden></ul>
+    </section>
+  </main>
+</body>
+</html>
