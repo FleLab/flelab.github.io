@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#102f53">
   <meta name="description" content="Jeu de l’oie oral pour réviser le vocabulaire débutant en classe.">
   <title>Tous au sommet ! · FLE Lab</title>
-  <link rel="stylesheet" href="styles.css?v=de-visible">
+  <link rel="stylesheet" href="styles.css?v=de-pions">
   <script defer src="../fullscreen.js?v=1"></script>
   <script defer src="../miniatures/fle-beginner.js?v=4"></script>
-  <script type="module" src="jeu.js?v=de-visible"></script>
+  <script type="module" src="jeu.js?v=de-pions"></script>
 </head>
 <body>
   <header class="top">
@@ -57,15 +57,12 @@
           <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
         </select>
         <button class="primary" type="submit">Commencer</button>
-        <p>Lance le dé et réponds à l’oral. Si ta réponse est juste, compte les cases et déplace ton pion.</p>
+        <p>Lance le dé en bas à droite. Si ta réponse orale est juste, fais glisser ton pion jusqu’à la bonne case.</p>
       </form>
       <section id="turn-panel" class="panel turn-panel" aria-label="Tour de jeu" hidden>
         <div class="turn-top">
           <div id="who" class="who" role="status"></div>
           <button id="reset" class="subtle" type="button">Nouvelle partie</button>
-        </div>
-        <div id="roll-area" class="roll-area">
-          <button id="roll" class="subtle" type="button">J’ai lancé un vrai dé</button>
         </div>
         <div id="question-area" class="question-area" hidden>
           <div id="visual" class="question-visual"></div>
@@ -81,7 +78,7 @@
               <button id="wrong" class="incorrect" type="button">À revoir</button>
               <button id="right" class="correct" type="button">Correct</button>
             </div>
-            <p id="move-instruction" class="move-instruction" role="status" hidden>Compte les cases selon ton dé, puis touche ta case d’arrivée.</p>
+            <p id="move-instruction" class="move-instruction" role="status" hidden></p>
             <button id="next-turn" class="primary" type="button" hidden>Tour suivant</button>
           </div>
         </div>

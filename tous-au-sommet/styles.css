@@ -28,7 +28,7 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 .play { display: grid; justify-items: center; gap: 5px; }
 .board-frame { width: 100%; display: grid; justify-items: center; }
 .board {
-  --board-height: max(185px,calc(100dvh - 350px));
+  --board-height: max(185px,calc(100dvh - 328px));
   width: min(100%,calc(2 * var(--board-height)),1250px);
   position: relative; aspect-ratio: 2; border-radius: 15px; overflow: hidden;
   background: #cae2c4 url('assets/plateau.jpg') center / 100% 100%;
@@ -36,18 +36,20 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 }
 #trail, #board-markers, #pawns { position: absolute; inset: 0; width: 100%; height: 100%; }
 #pawns { pointer-events: none; }
-.dice-tools { position: absolute; top: 4%; left: 4%; }
+.dice-tools { position: absolute; right: 1.4%; bottom: 2%; z-index: 2; }
 .dice {
-  display: flex; align-items: center; gap: 7px; min-height: 41px;
-  padding: 3px 8px 3px 4px; background: #fffaf0; border: 2px solid var(--blue);
+  display: grid; justify-items: center; gap: 1px; min-width: 45px;
+  padding: 3px; background: #fffaf0; border: 2px solid var(--blue);
   box-shadow: 0 2px 4px #14334e40; color: var(--dark-blue); font-size: clamp(10px,1.8cqw,15px);
 }
 .dice:disabled { opacity: 1; cursor: default; }
 .dice-face {
   flex: none; display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
-  width: clamp(27px,5cqw,42px); aspect-ratio: 1; padding: 5px;
+  width: clamp(25px,4.2cqw,40px); aspect-ratio: 1; padding: 5px;
   border-radius: 8px; background: var(--blue);
 }
+#dice-label { font-size: clamp(8px,1.1cqw,11px); line-height: 1; }
+.dice-face { transform-style: preserve-3d; backface-visibility: visible; }
 .dice-face i { border-radius: 50%; background: white; visibility: hidden; }
 .dice-face[data-value="1"] i:nth-child(5),
 .dice-face:is([data-value="2"],[data-value="3"],[data-value="4"],[data-value="5"],[data-value="6"]) i:is(:nth-child(1),:nth-child(9)),
@@ -55,6 +57,10 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 .dice-face:is([data-value="4"],[data-value="5"],[data-value="6"]) i:is(:nth-child(3),:nth-child(7)),
 .dice-face[data-value="6"] i:is(:nth-child(4),:nth-child(6)) { visibility: visible; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (max-width: 560px) {
+  .dice { min-width: 34px; padding: 2px; }
+  #dice-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 #trail polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .trail-edge { stroke: #795634; stroke-width: 9; opacity: .67; }
 .trail-inner { stroke: #fff3c6; stroke-width: 6; }
@@ -78,6 +84,7 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 .marker:enabled:hover, .marker:enabled:focus-visible {
   outline: 2px solid #b95a00; outline-offset: 2px;
 }
+.marker.drop-target { background: #ffd47b; outline: 3px solid var(--blue); }
 .pawn {
   --unit: clamp(11px,2.15cqw,26px);
   box-sizing: border-box; width: var(--unit); height: var(--unit); border-radius: 50%;
@@ -90,6 +97,12 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
   transition: left .25s ease-out,top .25s ease-out,transform .25s ease-out;
 }
 #pawns .pawn.current { z-index: 1; outline: 1px solid white; }
+#pawns .pawn.draggable { pointer-events: auto; cursor: grab; touch-action: none; }
+#pawns .pawn.draggable::before { content: ""; position: absolute; inset: -5px; }
+#pawns .pawn.dragging {
+  z-index: 3; pointer-events: none; transition: none;
+  transform: translate(-50%,-50%) scale(1.2);
+}
 .panel, .players { width: min(100%,1000px); }
 .panel {
   background: var(--paper); border: 1px solid #e0d6c0;
@@ -105,9 +118,9 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 .who .pawn { --unit: 24px; }
 #reset { margin-left: auto; }
 .subtle { min-height: 30px; padding: 3px 8px; font-size: .83rem; }
-.roll-area, .finish { text-align: center; padding: 7px 0; }
+.finish { text-align: center; padding: 7px 0; }
 .question-area { display: flex; align-items: center; justify-content: center; gap: clamp(7px,2vw,20px); }
-.question-visual { flex: 0 0 min(28%,235px); min-width: 0; }
+.question-visual { flex: 0 0 min(28%,205px); min-width: 0; }
 .question-visual:empty { display: none; }
 .question-text { width: min(100%,480px); }
 .question-area:has(.question-visual:empty) .question-text { text-align: center; }
@@ -158,7 +171,7 @@ h2 { margin: 0 0 3px; font-size: clamp(15px,2.8vw,22px); line-height: 1.15; }
 @media (max-height: 540px) and (min-width: 560px) {
   .top-inner { min-height: 39px; }
   .tabs { padding-block: 3px; }
-  .board { --board-height: max(100px,calc(100dvh - 292px)); }
+  .board { --board-height: max(100px,calc(100dvh - 274px)); }
   .question-visual { flex-basis: 140px; }
   .panel { padding-block: 2px; }
   .players li { min-height: 23px; }

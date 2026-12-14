@@ -4,8 +4,8 @@ import { discovery, makeDeck, themes } from './questions.js';
 const route = [
   [7,91], [13,92], [20,91], [25,84], [21,75], [17,67], [23,60],
   [29,63], [35,69], [41,66], [46,59], [51,53], [56,54], [59,61], [57,70],
-  [54,80], [59,87], [65,90], [72,91], [79,90], [86,88], [93,83],
-  [92,73], [87,63], [89,54], [94,48], [92,40], [86,41], [81,36], [85,27], [89,17]
+  [54,80], [59,87], [65,90], [72,91], [78,90], [84,86], [88,75],
+  [93,68], [87,62], [89,54], [94,48], [92,40], [86,41], [81,36], [85,27], [89,17]
 ];
 const summit = route.length - 1;
 const colors = ['#bb2939','#743c9b','#26834a','#be3c7a','#836000','#2069b3','#a84921','#18747b'];
@@ -17,6 +17,7 @@ let game = null;
 let reviewing = 0;
 let discoveryIndex = 0;
 let utterance;
+let drag = null;
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -93,10 +94,49 @@ function updatePawns() {
 function updateMoveChoices() {
   const position = game?.positions[game.turn];
   const moving = game?.phase === 'move';
+  boardTokens.querySelector('.draggable')?.classList.remove('draggable');
+  if (moving) boardTokens.children[game.turn].classList.add('draggable');
   for (const marker of $('board-markers').querySelectorAll('button')) {
     const distance = Number(marker.dataset.case) - position;
     marker.disabled = !moving || distance < 1 || distance > 6;
   }
+}
+
+function caseUnderPointer(event) {
+  return document.elementFromPoint(event.clientX,event.clientY)?.closest('#board-markers button:enabled');
+}
+
+function startDrag(event) {
+  const token = event.target.closest('.pawn.draggable');
+  if (!token || drag || !event.isPrimary || event.button !== 0) return;
+  event.preventDefault();
+  drag = { token, pointer:event.pointerId, target:null };
+  token.setPointerCapture(event.pointerId);
+  token.classList.add('dragging');
+  continueDrag(event);
+}
+
+function continueDrag(event) {
+  if (drag?.pointer !== event.pointerId) return;
+  const board = $('board').getBoundingClientRect();
+  const bounded = (value, length) => Math.max(0,Math.min(100,100 * value / length));
+  placeAt(drag.token,[bounded(event.clientX - board.left,board.width),bounded(event.clientY - board.top,board.height)]);
+  const target = caseUnderPointer(event);
+  if (target !== drag.target) {
+    drag.target?.classList.remove('drop-target');
+    target?.classList.add('drop-target');
+    drag.target = target;
+  }
+}
+
+function endDrag(event) {
+  if (drag?.pointer !== event.pointerId) return;
+  const target = event.type === 'pointerup' ? caseUnderPointer(event) : null;
+  drag.target?.classList.remove('drop-target');
+  drag.token.classList.remove('dragging');
+  drag = null;
+  if (target) movePawn(Number(target.dataset.case));
+  updatePawns();
 }
 
 function visualFor(card) {
@@ -185,7 +225,6 @@ function beginTurn() {
   $('who').lastChild.title = number ? 'Case ' + number : 'Départ';
   $('finish').hidden = true;
   $('question-area').hidden = true;
-  $('roll-area').hidden = false;
   updatePawns();
   $('dice').focus({preventScroll:true});
 }
@@ -198,42 +237,51 @@ function revealAnswer() {
 function finish(message) {
   game.phase = 'finished';
   updateMoveChoices();
-  $('roll-area').hidden = true;
   $('question-area').hidden = true;
   $('finish').textContent = message;
   $('finish').hidden = false;
   $('reset').focus({preventScroll:true});
 }
 
-function askQuestion(useDigitalDie) {
+async function rollDice() {
   if (game?.phase !== 'roll') return;
+  const turn = game;
   const question = game.deck.shift();
   if (!question) {
     finish('Toutes les questions ont été jouées. Lance une nouvelle partie pour rejouer.');
     return;
   }
+  game.phase = 'rolling';
+  $('dice').disabled = true;
+  const face = $('dice-face');
+  const value = 1 + Math.floor(Math.random() * 6);
+  $('dice-label').textContent = 'Dé en cours…';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let side = Number(face.dataset.value);
+    const cycle = window.setInterval(() => {
+      if (game !== turn) return;
+      side = side % 6 + 1;
+      face.dataset.value = side;
+    },85);
+    try {
+      await face.animate([
+        { transform:'perspective(120px) rotateX(0turn) rotateZ(0turn)' },
+        { transform:'perspective(120px) rotateX(1.5turn) rotateZ(1turn) translateY(-4px)' },
+        { transform:'perspective(120px) rotateX(3turn) rotateZ(2turn)' }
+      ],{ duration:880,easing:'cubic-bezier(.22,.55,.32,1)' }).finished;
+    } finally {
+      window.clearInterval(cycle);
+    }
+  }
+  if (game !== turn) return;
+  game.rollValue = value;
+  const label = 'Dé : ' + value;
+  face.dataset.value = value;
+  $('dice-label').textContent = label;
+  $('dice').setAttribute('aria-label',label);
+  $('dice-result').textContent = label;
   game.question = question;
   game.phase = 'answer';
-  $('dice').disabled = true;
-  if (useDigitalDie) {
-    game.rollValue = 1 + Math.floor(Math.random() * 6);
-    const label = 'Dé : ' + game.rollValue;
-    $('dice-face').dataset.value = game.rollValue;
-    $('dice-label').textContent = label;
-    $('dice').setAttribute('aria-label',label);
-    $('dice-result').textContent = label;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      $('dice-face').animate([
-        { transform:'rotate(-15deg)' },
-        { transform:'rotate(12deg)' },
-        { transform:'rotate(0deg)' }
-      ],{ duration:220 });
-    }
-  } else {
-    $('dice-label').textContent = 'Dé sur la table';
-    $('dice').setAttribute('aria-label','Dé sur la table');
-  }
-  $('roll-area').hidden = true;
   $('question-area').hidden = false;
   $('question').textContent = question.prompt;
   $('question-theme').textContent = themes[question.theme];
@@ -258,8 +306,8 @@ function judge(correct) {
     game.phase = 'move';
     updateMoveChoices();
     $('move-instruction').textContent = game.positions[game.turn] + 6 >= summit
-      ? 'Compte selon ton dé. Si tu atteins ou dépasses le sommet, touche la case 30.'
-      : 'Compte les cases selon ton dé, puis touche ta case d’arrivée.';
+      ? 'Compte les cases. Si tu atteins ou dépasses le sommet, fais glisser ton pion sur la case 30.'
+      : 'Compte les cases, puis fais glisser ton pion jusqu’à sa case d’arrivée.';
     $('move-instruction').hidden = false;
     $('board-markers').querySelector('button:not(:disabled)').focus({preventScroll:true});
     return;
@@ -301,6 +349,8 @@ function reset() {
   if (game.phase !== 'finished' && !window.confirm('Recommencer la partie ?')) return;
   stopSpeech();
   game = null;
+  drag?.target?.classList.remove('drop-target');
+  drag = null;
   $('dice').disabled = true;
   $('dice').setAttribute('aria-label','Lancer le dé');
   $('dice-label').textContent = 'Lancer le dé';
@@ -334,8 +384,12 @@ $('setup').addEventListener('submit',event => {
   event.preventDefault();
   start(Number($('count').value));
 });
-$('dice').addEventListener('click',() => askQuestion(true));
-$('roll').addEventListener('click',() => askQuestion(false));
+$('dice').addEventListener('click',rollDice);
+boardTokens.addEventListener('pointerdown',startDrag);
+boardTokens.addEventListener('pointermove',continueDrag);
+for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+  boardTokens.addEventListener(event,endDrag);
+}
 $('read-question').addEventListener('click',() => say(game.question.prompt));
 $('show-answer').addEventListener('click',() => {
   if ($('answer').hidden) revealAnswer();
