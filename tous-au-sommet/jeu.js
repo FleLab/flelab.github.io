@@ -174,6 +174,12 @@ function start(count) {
 function beginTurn() {
   game.phase = 'roll';
   game.question = null;
+  game.rollValue = null;
+  $('dice').disabled = false;
+  $('dice').setAttribute('aria-label','Lancer le dé');
+  $('dice-face').dataset.value = '5';
+  $('dice-label').textContent = 'Lancer le dé';
+  $('dice-result').textContent = '';
   const number = game.positions[game.turn];
   $('who').replaceChildren(pawn(game.turn),node('span','',`Au tour du joueur ${game.turn + 1}`));
   $('who').lastChild.title = number ? 'Case ' + number : 'Départ';
@@ -181,7 +187,7 @@ function beginTurn() {
   $('question-area').hidden = true;
   $('roll-area').hidden = false;
   updatePawns();
-  $('roll').focus({preventScroll:true});
+  $('dice').focus({preventScroll:true});
 }
 
 function revealAnswer() {
@@ -199,7 +205,7 @@ function finish(message) {
   $('reset').focus({preventScroll:true});
 }
 
-function askQuestion() {
+function askQuestion(useDigitalDie) {
   if (game?.phase !== 'roll') return;
   const question = game.deck.shift();
   if (!question) {
@@ -208,6 +214,25 @@ function askQuestion() {
   }
   game.question = question;
   game.phase = 'answer';
+  $('dice').disabled = true;
+  if (useDigitalDie) {
+    game.rollValue = 1 + Math.floor(Math.random() * 6);
+    const label = 'Dé : ' + game.rollValue;
+    $('dice-face').dataset.value = game.rollValue;
+    $('dice-label').textContent = label;
+    $('dice').setAttribute('aria-label',label);
+    $('dice-result').textContent = label;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      $('dice-face').animate([
+        { transform:'rotate(-15deg)' },
+        { transform:'rotate(12deg)' },
+        { transform:'rotate(0deg)' }
+      ],{ duration:220 });
+    }
+  } else {
+    $('dice-label').textContent = 'Dé sur la table';
+    $('dice').setAttribute('aria-label','Dé sur la table');
+  }
   $('roll-area').hidden = true;
   $('question-area').hidden = false;
   $('question').textContent = question.prompt;
@@ -249,6 +274,10 @@ function movePawn(destination) {
   const { turn, positions } = game;
   const distance = destination - positions[turn];
   if (distance < 1 || distance > 6) return;
+  if (game.rollValue && destination !== Math.min(summit,positions[turn] + game.rollValue)) {
+    $('move-instruction').textContent = `Le dé indique ${game.rollValue}. Recompte les cases à partir de ton pion.`;
+    return;
+  }
   positions[turn] = destination;
   updatePawns();
   if (destination === summit) {
@@ -272,6 +301,11 @@ function reset() {
   if (game.phase !== 'finished' && !window.confirm('Recommencer la partie ?')) return;
   stopSpeech();
   game = null;
+  $('dice').disabled = true;
+  $('dice').setAttribute('aria-label','Lancer le dé');
+  $('dice-label').textContent = 'Lancer le dé';
+  $('dice-face').dataset.value = '5';
+  $('dice-result').textContent = '';
   updateMoveChoices();
   boardTokens.replaceChildren();
   roster.hidden = true;
@@ -300,7 +334,8 @@ $('setup').addEventListener('submit',event => {
   event.preventDefault();
   start(Number($('count').value));
 });
-$('roll').addEventListener('click',askQuestion);
+$('dice').addEventListener('click',() => askQuestion(true));
+$('roll').addEventListener('click',() => askQuestion(false));
 $('read-question').addEventListener('click',() => say(game.question.prompt));
 $('show-answer').addEventListener('click',() => {
   if ($('answer').hidden) revealAnswer();

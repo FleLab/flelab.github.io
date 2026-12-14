@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#102f53">
   <meta name="description" content="Jeu de l’oie oral pour réviser le vocabulaire débutant en classe.">
   <title>Tous au sommet ! · FLE Lab</title>
-  <link rel="stylesheet" href="styles.css?v=de-physique">
+  <link rel="stylesheet" href="styles.css?v=de-visible">
   <script defer src="../fullscreen.js?v=1"></script>
   <script defer src="../miniatures/fle-beginner.js?v=4"></script>
-  <script type="module" src="jeu.js?v=de-physique"></script>
+  <script type="module" src="jeu.js?v=de-visible"></script>
 </head>
 <body>
   <header class="top">
@@ -39,6 +39,15 @@
           <svg id="trail" viewBox="0 0 1000 500" aria-hidden="true" preserveAspectRatio="none"></svg>
           <div id="board-markers"></div>
           <div id="pawns" aria-hidden="true"></div>
+          <div class="dice-tools">
+            <button id="dice" class="dice" type="button" aria-label="Lancer le dé" disabled>
+              <span id="dice-face" class="dice-face" data-value="5" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span id="dice-label">Lancer le dé</span>
+            </button>
+            <span id="dice-result" class="sr-only" role="status"></span>
+          </div>
         </div>
       </div>
       <form id="setup" class="panel setup">
@@ -48,7 +57,7 @@
           <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
         </select>
         <button class="primary" type="submit">Commencer</button>
-        <p>Lance le dé physique et réponds à l’oral. Si ta réponse est juste, compte les cases et déplace ton pion.</p>
+        <p>Lance le dé et réponds à l’oral. Si ta réponse est juste, compte les cases et déplace ton pion.</p>
       </form>
       <section id="turn-panel" class="panel turn-panel" aria-label="Tour de jeu" hidden>
         <div class="turn-top">
@@ -56,8 +65,7 @@
           <button id="reset" class="subtle" type="button">Nouvelle partie</button>
         </div>
         <div id="roll-area" class="roll-area">
-          <p>Lance ton dé et retiens le nombre obtenu.</p>
-          <button id="roll" class="primary" type="button">Voir la question</button>
+          <button id="roll" class="subtle" type="button">J’ai lancé un vrai dé</button>
         </div>
         <div id="question-area" class="question-area" hidden>
           <div id="visual" class="question-visual"></div>
