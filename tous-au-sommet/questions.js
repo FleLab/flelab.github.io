@@ -1,5 +1,7 @@
-const themes = ['Les nombres', 'Les jours de la semaine', 'Le corps', 'La trousse', 'La maison',
-  'La nourriture et les quantités', 'Le mobilier', 'Les positions'];
+import { descriptions } from './descriptions.js?v=oral';
+
+const themes = ['Les nombres', 'Les jours de la semaine', 'Le corps et le visage', 'La trousse', 'La maison',
+  'La nourriture et les quantités', 'Le mobilier et les positions'];
 
 const units = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf'];
 const teens = ['dix','onze','douze','treize','quatorze','quinze','seize'];
@@ -31,10 +33,6 @@ const house = {
   bains:'la salle de bains', salon:'le salon', manger:'la salle à manger',
   cuisine:'la cuisine', toilettes:'les toilettes', garage:'le garage'
 };
-const furniture = {
-  table:'la table', chaise:'la chaise', bibliotheque:'la bibliothèque', coffre:'le coffre',
-  'table-classe':'la table', 'chaise-classe':'la chaise'
-};
 const food = {
   tomates:['des tomates','de tomates'], carottes:['des carottes','de carottes'],
   concombre:['du concombre','de concombre'], oeufs:['des œufs','d’œufs'],
@@ -49,45 +47,36 @@ const positions = [
   ['droite-chaise','à droite de la chaise'], ['droite-bibliotheque','à droite de la bibliothèque'],
   ['sur-lit','sur le lit'], ['sur-chaise','sur la chaise']
 ];
-const pictures = (items, prompt) => Object.entries(items).map(([picture, answer]) => ({ picture, answer, prompt }));
+const pictures = items => Object.entries(items).map(([picture, answer]) => ({ picture, answer }));
 
-const numbers = Array.from({ length:70 }, (_,value) => ({
+const numbers = Array.from({ length:60 }, (_,index) => index + 10).map(value => ({
   prompt:'Quel nombre vois-tu ?', symbol:String(value), answer:numberWord(value)
 }));
 const dayQuestions = days.flatMap((day, index) => [
   { prompt:`Quel jour vient après ${day} ?`, answer:days[(index + 1) % 7] },
   { prompt:`Quel jour vient avant ${day} ?`, answer:days[(index + 6) % 7] }
 ]);
-const bodyQuestions = ['garcon','fille'].flatMap(model =>
-  Object.entries(body).map(([key,answer]) => ({
-    picture:`${model}-${key}`, answer, prompt:'Quelle partie du corps est indiquée ?'
-  }))
-);
-const foodQuestions = Object.entries(food).flatMap(([key, [name, part]]) => [
-  { picture:key, prompt:'Qu’est-ce que c’est ?', answer:name },
-  { picture:key + '-1', prompt:'Qu’est-ce qu’il y a dans l’assiette ? Dis la quantité et l’aliment.', answer:`Un peu ${part}.` },
-  { picture:key + '-5', prompt:'Qu’est-ce qu’il y a dans l’assiette ? Dis la quantité et l’aliment.', answer:`Beaucoup ${part}.` }
-]);
 const locationQuestions = positions.map(([key,answer]) => ({
-  picture:'pos-' + key, prompt:'Où est la souris ?', answer:`La souris est ${answer}.`
+  picture:'pos-' + key, prompt:'Où est la souris ? Nomme aussi le ou les meubles.', answer:`La souris est ${answer}.`
 }));
 
 const questions = [
-  numbers, dayQuestions, bodyQuestions, pictures(kit,'Qu’est-ce que c’est ?'),
-  pictures(house,'Quelle pièce de la maison vois-tu ?'),
-  foodQuestions, pictures(furniture,'Comment s’appelle ce meuble ?'), locationQuestions
+  numbers, dayQuestions, descriptions.body, descriptions.kit, descriptions.house,
+  descriptions.food, locationQuestions
 ].map((group, theme) => group.map((question, index) => ({ ...question, theme, id:`${theme}-${index}` })));
 
-const discovery = questions.map((group, theme) => {
-  switch (theme) {
-    case 1:
-      return days.map(answer => ({ answer }));
-    case 2:
-      return group.slice(0, Object.keys(body).length);
-    default:
-      return group;
-  }
-});
+const discovery = [
+  numbers,
+  days.map(answer => ({ answer })),
+  Object.entries(body).map(([key,answer]) => ({ picture:`garcon-${key}`,answer })),
+  pictures(kit),
+  [...pictures(house), ...descriptions.house],
+  Object.entries(food).flatMap(([picture,[name,part]]) => [
+    {picture,answer:name}, {picture:picture + '-1',answer:`Un peu ${part}.`},
+    {picture:picture + '-5',answer:`Beaucoup ${part}.`}
+  ]),
+  locationQuestions
+];
 
 function shuffle(items, random) {
   const result = [...items];

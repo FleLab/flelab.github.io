@@ -1,5 +1,6 @@
 import { columns, rows, illustrations } from './illustrations.js';
-import { discovery, makeDeck, themes } from './questions.js';
+import { descriptionArt } from './descriptions.js?v=oral';
+import { discovery, makeDeck, themes } from './questions.js?v=oral';
 
 const route = [
   [7,91], [13,92], [20,91], [25,84], [21,75], [17,67], [23,60],
@@ -151,10 +152,13 @@ function endDrag(event) {
 function visualFor(card) {
   if (card.symbol) return node('div','symbol',card.symbol);
   if (!card.picture) return null;
-  const index = illustrations[card.picture];
-  const image = node('div','art-card');
-  image.style.backgroundSize = `${columns * 100}% ${rows * 100}%`;
-  image.style.backgroundPosition = `${(index % columns) * 100 / (columns - 1)}% ${Math.floor(index / columns) * 100 / (rows - 1)}%`;
+  const description = descriptionArt.illustrations[card.picture];
+  const index = description ?? illustrations[card.picture];
+  const cols = description === undefined ? columns : descriptionArt.columns;
+  const lines = description === undefined ? rows : descriptionArt.rows;
+  const image = node('div',description === undefined ? 'art-card' : 'art-card description-art');
+  image.style.backgroundSize = `${cols * 100}% ${lines * 100}%`;
+  image.style.backgroundPosition = `${(index % cols) * 100 / (cols - 1)}% ${Math.floor(index / cols) * 100 / (lines - 1)}%`;
   image.setAttribute('aria-hidden','true');
   return image;
 }
@@ -296,7 +300,7 @@ async function rollDice() {
   $('question-theme').textContent = themes[question.theme];
   const visual = visualFor(question);
   $('visual').replaceChildren(...(visual ? [visual] : []));
-  $('answer').textContent = question.answer;
+  $('answer').textContent = `Exemple de réponse · ${question.answer}`;
   $('answer').hidden = true;
   $('show-answer').hidden = false;
   $('show-answer').setAttribute('aria-expanded','false');
