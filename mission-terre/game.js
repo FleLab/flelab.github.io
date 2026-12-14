@@ -12,9 +12,11 @@ const kids = [
   ["Orange", "#ffb174", "#724634", "#201d27"],
   ["Pistache", "#bce88e", "#c88762", "#4b352e"]
 ];
-const families = { verbs: "Verbes du 3ᵉ groupe", complements: "Compléments", questions: "Mots interrogatifs" };
-const groups = Object.fromEntries(Object.keys(families).map(family => [family, [...new Set(deck[family].map(card => card.group))]]));
-const storageKey = "flelab-mission-terre-questions";
+const challengeFamilies = typeof families === "undefined"
+  ? { verbs: "Verbes du 3ᵉ groupe", complements: "Compléments", questions: "Mots interrogatifs" }
+  : families;
+const groups = Object.fromEntries(Object.keys(challengeFamilies).map(family => [family, [...new Set(deck[family].map(card => card.group))]]));
+const storageKey = document.documentElement.dataset.questionHistory || "flelab-mission-terre-questions";
 const board = byId("board");
 const cardDialog = byId("card");
 const cells = [];
@@ -39,7 +41,7 @@ function shuffle(values) {
 }
 
 function drawQuestion(space) {
-  if (!familyBag.length) familyBag = shuffle(Object.keys(families));
+  if (!familyBag.length) familyBag = shuffle(Object.keys(challengeFamilies));
   const family = familyBag.pop();
   if (!groupBags[family].length) groupBags[family] = shuffle(groups[family]);
   const group = groupBags[family].pop();
@@ -182,10 +184,11 @@ function startGame(count) {
   positions = Array(count).fill(0);
   current = 0;
   target = null;
+  activeDrag = null;
   stage = "ready";
   turns = 0;
   familyBag = [];
-  groupBags = { verbs: [], complements: [], questions: [] };
+  groupBags = Object.fromEntries(Object.keys(challengeFamilies).map(family => [family, []]));
   seen = new Set();
   paintDie(1);
   status("Lance le dé pour quitter Nébula.");
@@ -273,7 +276,7 @@ function landOn(space) {
   stage = "challenge";
   render();
   const { family, question } = drawQuestion(space);
-  byId("category").textContent = families[family] + " · Case " + space;
+  byId("category").textContent = challengeFamilies[family] + " · Case " + space;
   byId("card-title").textContent = question.title;
   byId("direction").textContent = question.direction;
   formatPrompt(question.prompt);

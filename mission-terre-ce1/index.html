@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr" data-question-history="flelab-mission-terre-ce1-questions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1229">
+<title>Mission Terre CE1 · FLE Lab</title>
+<link rel="stylesheet" href="../mission-terre/style.css">
+<script src="questions.js" defer></script>
+<script src="../mission-terre/game.js?v=ce1" defer></script>
+<script src="../fullscreen.js?v=1" data-fle-fullscreen-script defer></script>
+<script src="decouvrir.js" defer></script>
+<style>
+  .level { color: #e2d9ff; font-size: .53em; white-space: nowrap; }
+  .steps { display: flex; gap: .35rem; }
+  .settings { flex-wrap: wrap; }
+  #discover-dialog ul { display: grid; gap: .5rem; padding: 0; list-style: none; }
+  #discover-dialog li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem; }
+  #discover-dialog li button { padding: .45rem .65rem; }
+  @media (max-width: 620px) { .masthead .heading h1 { font-size: 1.4rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="heading"><a href="../" target="_top" data-fle-portal-back>← Tous les jeux</a><h1>Mission <em>Terre</em> <span class="level">CE1</span></h1></div>
+    <div class="settings" data-fullscreen-slot>
+      <div class="steps" aria-label="Activités">
+        <button id="discover" class="muted" type="button">1 · Découvrir</button>
+        <button id="play" class="muted" type="button">2 · Jouer</button>
+      </div>
+      <label for="count">Cosmonautes</label>
+      <select id="count" aria-label="Nombre de cosmonautes">
+        <option>1</option><option selected>2</option><option>3</option><option>4</option>
+        <option>5</option><option>6</option><option>7</option><option>8</option>
+      </select>
+      <button id="rules" class="muted" type="button" aria-label="Règles du jeu">?</button>
+      <button id="reset" class="muted" type="button">Nouvelle partie</button>
+    </div>
+  </header>
+  <div class="layout">
+    <section class="board" id="board" aria-label="Plateau de 35 cases, de la planète Nébula à la Terre">
+      <div id="route" aria-hidden="true"></div>
+      <div id="cells"></div>
+      <div id="tokens"></div>
+      <div class="planet-label departure"><small>DÉPART</small>Nébula</div>
+      <div class="planet-label arrival"><small>ARRIVÉE</small>La Terre</div>
+    </section>
+    <aside aria-label="Tour de jeu">
+      <div class="panel-top">
+        <div id="roster" class="roster" aria-label="Positions des cosmonautes"></div>
+        <div class="turn" id="turn"></div>
+        <p id="status" role="status"></p>
+      </div>
+      <div class="roll-area">
+        <div id="die" class="die" role="img" aria-label="Dé, 1">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <button id="roll" class="primary" type="button">Lancer le dé</button>
+      </div>
+    </aside>
+  </div>
+</main>
+<dialog id="discover-dialog" aria-labelledby="discover-title">
+  <h2 id="discover-title">Découvrir</h2>
+  <p>Écoute les phrases et répète-les à voix haute.</p>
+  <ul>
+    <li><span>La <b>fusée</b> décolle.</span><button class="secondary" type="button" data-speak aria-label="Écouter la phrase sur la fusée">Écouter</button></li>
+    <li><span>Les <b>cosmonautes</b> marchent sur la Lune.</span><button class="secondary" type="button" data-speak aria-label="Écouter la phrase sur les cosmonautes">Écouter</button></li>
+    <li><span>Mila <b>regarde</b> la Terre. Mila <b>ne</b> regarde <b>pas</b> la Terre.</span><button class="secondary" type="button" data-speak aria-label="Écouter les phrases avec regarde">Écouter</button></li>
+    <li><span><b>Qui</b> joue au ballon ? Lina.</span><button class="secondary" type="button" data-speak aria-label="Écouter la question avec qui">Écouter</button></li>
+    <li><span><b>Quand</b> est-ce que Sami joue ? Après le goûter.</span><button class="secondary" type="button" data-speak aria-label="Écouter la question avec quand">Écouter</button></li>
+    <li><span><b>Où</b> est le chat ? Sous la table.</span><button class="secondary" type="button" data-speak aria-label="Écouter la question avec où">Écouter</button></li>
+  </ul>
+  <p id="audio-status" role="status" hidden></p>
+  <form method="dialog" class="dialog-actions"><button class="primary" type="submit">2 · Jouer</button></form>
+</dialog>
+<dialog id="card" aria-labelledby="card-title">
+  <p id="category" class="category"></p>
+  <h2 id="card-title"></h2>
+  <p id="direction"></p>
+  <p id="prompt" class="prompt"></p>
+  <div id="answer" class="answer" hidden>
+    <b id="answer-label"></b><p id="solution"></p>
+  </div>
+  <div class="dialog-actions">
+    <button class="primary" id="reveal" type="button">Voir une réponse</button>
+    <button class="secondary" id="wrong" type="button" hidden>À revoir</button>
+    <button class="primary" id="right" type="button" hidden>Réponse validée</button>
+  </div>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Comment jouer ?</h2>
+  <ol>
+    <li>Lance le dé. Glisse ton cosmonaute ou touche la case où il doit arriver.</li>
+    <li>Réponds à voix haute. Affiche la réponse pour vérifier avec le groupe.</li>
+    <li>Si la réponse est validée, ton pion reste sur la case. Sinon, il revient à sa position avant le lancer.</li>
+  </ol>
+  <p>Le premier cosmonaute qui réussit le défi de la case 35 gagne. Si le dé te ferait dépasser la Terre, arrête-toi sur la case 35.</p>
+  <form method="dialog"><button class="primary" type="submit">Reprendre</button></form>
+</dialog>
+<dialog id="restart" aria-labelledby="restart-title">
+  <h2 id="restart-title">Repartir de Nébula ?</h2>
+  <p>Les cosmonautes reviendront au départ et les défis seront mélangés.</p>
+  <form method="dialog" class="dialog-actions">
+    <button class="secondary" value="cancel">Continuer la partie</button>
+    <button class="primary" value="restart">Repartir</button>
+  </form>
+</dialog>
+<dialog id="victory" aria-labelledby="victory-title">
+  <h2 id="victory-title">Bienvenue sur Terre !</h2>
+  <p id="winner"></p>
+  <form method="dialog" class="dialog-actions">
+    <button class="secondary" value="board">Voir le plateau</button>
+    <button class="primary" value="restart">Rejouer</button>
+  </form>
+</dialog>
+</body>
+</html>
