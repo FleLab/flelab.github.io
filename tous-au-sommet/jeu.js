@@ -91,6 +91,15 @@ function updatePawns() {
   });
 }
 
+function fitBoard() {
+  if ($('play').hidden) return;
+  const board = $('board');
+  const content = $('play').getBoundingClientRect();
+  const otherHeight = content.bottom + window.scrollY - board.getBoundingClientRect().height;
+  const availableHeight = document.documentElement.clientHeight - otherHeight - 6;
+  board.style.setProperty('--fit-board-width', Math.max(190,Math.floor(availableHeight * 2)) + 'px');
+}
+
 function updateMoveChoices() {
   const position = game?.positions[game.turn];
   const moving = game?.phase === 'move';
@@ -365,6 +374,11 @@ function reset() {
 }
 
 prepareBoard();
+const layout = new ResizeObserver(fitBoard);
+for (const element of [document.querySelector('header'),document.querySelector('.tabs'),$('setup'),panel,roster]) {
+  layout.observe(element);
+}
+window.addEventListener('resize',fitBoard);
 themes.forEach((name,index) => {
   const option = node('option','',name);
   option.value = index;

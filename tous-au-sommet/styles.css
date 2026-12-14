@@ -29,7 +29,7 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 .board-frame { width: 100%; display: grid; justify-items: center; }
 .board {
   --board-height: max(185px,calc(100dvh - 328px));
-  width: min(100%,calc(2 * var(--board-height)),1250px);
+  width: min(100%,calc(2 * var(--board-height)),var(--fit-board-width,100%),1250px);
   position: relative; aspect-ratio: 2; border-radius: 15px; overflow: hidden;
   background: #cae2c4 url('assets/plateau.jpg') center / 100% 100%;
   box-shadow: 0 3px 10px #214a652c; container-type: inline-size;
