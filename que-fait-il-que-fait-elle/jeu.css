@@ -18,6 +18,11 @@ button:disabled { cursor: default; }
 button:not(:disabled):hover { filter: brightness(.96); }
 button:focus-visible { outline: 3px solid #bd671c; outline-offset: 2px; }
 [hidden] { display: none !important; }
+.portal-return {
+  color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 11px;
+  padding: 7px 9px; font-size: .79rem; font-weight: 750; text-decoration: none; white-space: nowrap;
+}
+.portal-return:focus-visible { outline: 3px solid #f8c486; outline-offset: 2px; }
 .banner {
   display: flex; align-items: center; gap: clamp(8px, 2vw, 24px); padding: 10px max(14px, 3vw);
   background: var(--navy); color: white;

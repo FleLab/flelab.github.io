@@ -12,6 +12,7 @@ const actions = {
 };
 const pronouns = ['Il', 'Elle'];
 const game = document.querySelector('#game');
+document.querySelector('[data-fle-portal-back]').hidden = window.self !== window.top;
 const speakerTemplate = document.querySelector('#speaker');
 const seriesButtons = [...document.querySelectorAll('[data-series]')];
 const modeButtons = [...document.querySelectorAll('[data-mode]')];

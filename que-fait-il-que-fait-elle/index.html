@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#142e56">
   <title>Que fait-il ? Que fait-elle ? · FLE Lab</title>
-  <link rel="stylesheet" href="jeu.css">
-  <script src="jeu.js" defer></script>
+  <link rel="stylesheet" href="jeu.css?v=2">
+  <script src="jeu.js?v=2" defer></script>
   <script src="../fullscreen.js" defer></script>
   <script src="../miniatures/fle-beginner.js?v=verbes" defer></script>
 </head>
@@ -14,7 +14,9 @@
   <header class="banner">
     <div class="brand" aria-label="FLE Lab">FLE <span>Lab</span></div>
     <h1>Que fait-il ? Que fait-elle ?</h1>
-    <div class="header-actions" data-fullscreen-slot></div>
+    <div class="header-actions" data-fullscreen-slot>
+      <a class="portal-return" data-fle-portal-back href="../" hidden>← Tous les jeux</a>
+    </div>
   </header>
   <nav class="series" aria-label="Séries">
     <button type="button" data-series="ecole" aria-pressed="true">À l’école</button>
