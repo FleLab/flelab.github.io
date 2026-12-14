@@ -15,7 +15,7 @@
     'la-routine-quotidienne', 'le-bulletin-meteo', 'le-corps-humain', 'les-detectives-des-questions',
     'les-drapeaux', 'les-matieres-a-lecole', 'les-mots-de-noel', 'les-nationalites', 'les-transports',
     'les-lieux-de-la-ville', 'les-prepositions-de-lieu', 'les-vetements', 'marche-fruits', 'pique-nique-famille', 'quiestcevetements',
-    'tour-du-monde-des-verbes', 'tous-au-sommet', 'vacances-et-fetes'
+    'que-fait-il-que-fait-elle', 'tour-du-monde-des-verbes', 'tous-au-sommet', 'vacances-et-fetes'
   ]);
   const clothingGame = 'https://thomasgorlier01-lgtm.github.io/quiestcevetements/';
 

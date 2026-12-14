@@ -66,6 +66,8 @@
       [activity('Jouer avec les nationalités','#jouer',null,true)]),
     'les-matieres-a-lecole': list('Les matières à l’école', activity('Découvrir','#open-subjects'),
       [activity('Associer les matières aux images','#subject-play-tab','#open-subjects'),activity('L’emploi du temps','#open-schedule')]),
+    'que-fait-il-que-fait-elle': list('Que fait-il ? Que fait-elle ?', activity('Découvrir','[data-mode="discover"]'),
+      [activity('Trouve l’action','[data-mode="quiz"]'),activity('Memory','[data-mode="memory"]')]),
     'la-routine-quotidienne': list('La routine quotidienne', activity('Découvrir','[data-start="discover"]'),
       [activity('Trouver l’image','[data-start="pictures"]'),activity('Trouver l’horloge','[data-start="clocks"]')]),
     'dans-la-classe': list('Dans la classe', activity('Découvrir','#mode-list .mode:nth-child(1)'),

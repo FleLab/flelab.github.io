@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142e56">
+  <title>Que fait-il ? Que fait-elle ? · FLE Lab</title>
+  <link rel="stylesheet" href="jeu.css">
+  <script src="jeu.js" defer></script>
+  <script src="../fullscreen.js" defer></script>
+  <script src="../miniatures/fle-beginner.js?v=verbes" defer></script>
+</head>
+<body>
+  <header class="banner">
+    <div class="brand" aria-label="FLE Lab">FLE <span>Lab</span></div>
+    <h1>Que fait-il ? Que fait-elle ?</h1>
+    <div class="header-actions" data-fullscreen-slot></div>
+  </header>
+  <nav class="series" aria-label="Séries">
+    <button type="button" data-series="ecole" aria-pressed="true">À l’école</button>
+    <button type="button" data-series="maison" aria-pressed="false">À la maison</button>
+  </nav>
+  <nav class="activities" aria-label="Activités">
+    <button type="button" data-mode="discover" aria-pressed="true">1 · Découvrir</button>
+    <button type="button" data-mode="quiz" aria-pressed="false">2 · Trouve l’action</button>
+    <button type="button" data-mode="memory" aria-pressed="false">3 · Memory</button>
+  </nav>
+  <main id="game" aria-label="Activité"></main>
+  <template id="speaker"><button type="button" class="speaker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button></template>
+</body>
+</html>
