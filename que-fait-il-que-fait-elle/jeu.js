@@ -201,7 +201,7 @@ function showMemory() {
   const list = actions[series];
   const board = element('div', 'stage memory');
   const controls = element('div', 'controls');
-  const status = element('p', 'prompt', 'Retourne deux cartes qui montrent la même action.');
+  const status = element('p', 'prompt', 'Retourne deux cartes et nomme les actions.');
   status.setAttribute('aria-live', 'polite');
   const progress = counter(0, list.length);
   controls.append(progress, status, button('Rejouer', () => launch('memory')));
@@ -218,20 +218,15 @@ function showMemory() {
 
   function reveal(card) {
     card.node.classList.add('open');
-    const text = phrase(card.action, card.person);
-    card.node.setAttribute('aria-label', text + ' Écouter.');
-    card.node.replaceChildren(illustration(card.action, card.person), element('span', 'scene-caption', text));
-    say(card.action, card.person);
+    card.node.setAttribute('aria-label', 'Carte retournée ' + card.number);
+    card.node.replaceChildren(card.image);
   }
 
   deck.forEach((card, index) => {
     card.number = index + 1;
-    card.node = button('', () => {
-      if (locked) return;
-      if (first === card || card.node.classList.contains('matched')) {
-        say(card.action, card.person);
-        return;
-      }
+    card.image = illustration(card.action, card.person);
+    card.node = button('', async () => {
+      if (locked || first === card || card.node.classList.contains('matched')) return;
       reveal(card);
       if (!first) {
         first = card;
@@ -239,26 +234,32 @@ function showMemory() {
       }
       const other = first;
       first = null;
-      if (other.action === card.action) {
-        other.node.classList.add('matched');
-        card.node.classList.add('matched');
-        pairs++;
-        progress.textContent = pairs + ' / ' + list.length;
-        progress.setAttribute('aria-label', pairs + ' paires sur ' + list.length);
-        status.textContent = 'Une paire ! ' + phrase(card.action, card.person);
-        if (pairs === list.length) {
-          locked = true;
-          memoryTimer = setTimeout(() => showEnd('memory', pairs, list.length), 1400);
-        }
-        return;
-      }
       locked = true;
-      status.textContent = 'Essaie une autre paire.';
+      status.textContent = 'Nomme les deux actions.';
+      await Promise.all([other.image, card.image].map(image => image.decode().catch(() => {})));
+      if (!board.isConnected) return;
+
       memoryTimer = setTimeout(() => {
-        close(other);
-        close(card);
+        if (other.action === card.action) {
+          other.node.classList.add('matched');
+          card.node.classList.add('matched');
+          other.node.setAttribute('aria-label', 'Carte associée ' + other.number);
+          card.node.setAttribute('aria-label', 'Carte associée ' + card.number);
+          pairs++;
+          if (pairs === list.length) {
+            showEnd('memory', pairs, list.length);
+            return;
+          }
+          progress.textContent = pairs + ' / ' + list.length;
+          progress.setAttribute('aria-label', pairs + ' paires sur ' + list.length);
+          status.textContent = 'Une paire ! À toi de continuer.';
+        } else {
+          close(other);
+          close(card);
+          status.textContent = 'Essaie une autre paire.';
+        }
         locked = false;
-      }, 1500);
+      }, 5000);
     }, 'scene card');
     close(card);
     board.append(card.node);
