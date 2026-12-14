@@ -6,22 +6,23 @@ function addCard(family, group, title, direction, prompt, answer, open = false) 
   deck[family].push({ id: family + "-" + deck[family].length, group, title, direction, prompt, answer, open });
 }
 
-// Each line gives the six present-tense forms and two contexts that work with every subject.
+// Each verb has one everyday context and one space context.
 const verbData = [
-  ["venir", "viens viens vient venons venez viennent", "avec le groupe", "à l’observatoire"],
-  ["prendre", "prends prends prend prenons prenez prennent", "le sac de secours", "la carte du ciel"],
-  ["pouvoir", "peux peux peut pouvons pouvez peuvent", "observer la Lune", "ouvrir le hublot"],
-  ["vouloir", "veux veux veut voulons voulez veulent", "explorer cette planète", "revenir sur Terre"],
-  ["dire", "dis dis dit disons dites disent", "bonjour à l’équipage", "la vérité"],
-  ["voir", "vois vois voit voyons voyez voient", "la Terre par le hublot", "une comète"],
-  ["aller", "vais vas va allons allez vont", "au planétarium", "vers le module de secours"],
-  ["faire", "fais fais fait faisons faites font", "une pause", "un dessin de la Lune"],
-  ["devoir", "dois dois doit devons devez doivent", "vérifier les casques", "suivre la carte"],
-  ["écrire", "écris écris écrit écrivons écrivez écrivent", "un message à la classe", "dans le carnet de bord"],
-  ["lire", "lis lis lit lisons lisez lisent", "les consignes à voix haute", "un livre sur les étoiles"],
-  ["comprendre", "comprends comprends comprend comprenons comprenez comprennent", "le message radio", "les règles du jeu"],
-  ["apprendre", "apprends apprends apprend apprenons apprenez apprennent", "à piloter le vaisseau", "le nom des planètes"]
+  ["venir", "viens viens vient venons venez viennent", "dîner à la maison", "voir la fusée"],
+  ["prendre", "prends prends prend prenons prenez prennent", "le bus le matin", "une photo de la Lune"],
+  ["pouvoir", "peux peux peut pouvons pouvez peuvent", "jouer dans le jardin", "voir la Terre depuis la fusée"],
+  ["vouloir", "veux veux veut voulons voulez veulent", "manger une glace", "marcher sur la Lune"],
+  ["dire", "dis dis dit disons dites disent", "bonjour aux voisins", "au revoir avant de monter dans la fusée"],
+  ["voir", "vois vois voit voyons voyez voient", "un chat dans la rue", "des étoiles par la fenêtre de la fusée"],
+  ["aller", "vais vas va allons allez vont", "au marché le samedi", "sur la Lune"],
+  ["faire", "fais fais fait faisons faites font", "un gâteau au chocolat", "un tour autour de la Terre"],
+  ["devoir", "dois dois doit devons devez doivent", "attendre le bus", "mettre un casque avant le départ"],
+  ["écrire", "écris écris écrit écrivons écrivez écrivent", "une carte à un ami", "un message depuis la fusée"],
+  ["lire", "lis lis lit lisons lisez lisent", "une bande dessinée avant de dormir", "un livre sur les étoiles"],
+  ["comprendre", "comprends comprends comprend comprenons comprenez comprennent", "l’histoire du film", "le message envoyé depuis la Terre"],
+  ["apprendre", "apprends apprends apprend apprenons apprenez apprennent", "à faire du vélo", "le nom des planètes"]
 ];
+
 const subjects = ["Je", "Tu", "Elle", "Nous", "Vous", "Ils"];
 
 function sentence(index, form, tail, negative = false) {
@@ -31,9 +32,11 @@ function sentence(index, form, tail, negative = false) {
   return subject + form + " " + tail + ".";
 }
 
-verbData.forEach(([verb, words, firstTail, secondTail]) => {
+verbData.forEach(([verb, words, everyday, space]) => {
   const forms = words.split(" ");
   forms.forEach((form, index) => {
+    const firstTail = index % 2 ? space : everyday;
+    const secondTail = index % 2 ? everyday : space;
     addCard("verbs", verb, "Conjugue au présent",
       "Dis toute la phrase en conjuguant le verbe entre parenthèses.",
       subjects[index] + " [(" + verb + ")] " + firstTail + ".", sentence(index, form, firstTail));
@@ -47,105 +50,127 @@ verbData.forEach(([verb, words, firstTail, secondTail]) => {
   });
 });
 
-// Independently removable time, place and manner phrases in each context.
+// Each scene pairs a simple clause with three removable complements and plausible replacements.
 const scenes = [
-  ["Lina dessine une planète", "ce matin", "dans le vaisseau", "avec soin"],
-  ["Les cosmonautes vérifient les casques", "avant le départ", "dans le hangar", "en silence"],
-  ["Nous regardons les étoiles", "après le dîner", "près du hublot", "sans parler"],
-  ["Sami lit son carnet", "à midi", "dans la cabine", "à voix basse"],
-  ["Les enfants rangent les combinaisons", "après la sortie", "dans le vestiaire", "rapidement"],
-  ["Maïa écrit un message", "le soir", "près de la radio", "avec application"],
-  ["Nora raconte son voyage", "le lendemain", "dans la classe", "avec enthousiasme"],
-  ["Les enfants observent la Lune", "à la tombée de la nuit", "dans le jardin", "attentivement"],
-  ["Notre équipe prépare une maquette", "le mercredi", "dans l’atelier", "avec précision"],
-  ["Noé photographie le ciel", "avant le lever du soleil", "sur la terrasse", "sans faire de bruit"],
-  ["Tu découpes les formes", "pendant l’atelier", "dans la salle de classe", "avec précaution"],
-  ["Les pilotes saluent le public", "après l’atterrissage", "devant le musée", "joyeusement"]
+  { base: "les astronautes ont observé", object: "des étoiles lointaines",
+    parts: ["pendant le voyage", "dans leur fusée", "avec soin"],
+    replacements: ["hier soir", "sur la Lune", "en silence"] },
+  { base: "Sami prépare un gâteau",
+    parts: ["le dimanche matin", "dans la cuisine", "avec soin"],
+    replacements: ["après le déjeuner", "chez sa grand-mère", "sans se presser"] },
+  { base: "Nora promène son chien",
+    parts: ["après le dîner", "dans le parc", "tranquillement"],
+    replacements: ["ce matin", "près de chez elle", "en courant"] },
+  { base: "les enfants jouent au ballon",
+    parts: ["le samedi", "dans le jardin", "sans faire de bruit"],
+    replacements: ["avant le goûter", "sur la plage", "en riant"] },
+  { base: "Lina range ses livres",
+    parts: ["avant de dormir", "dans sa chambre", "rapidement"],
+    replacements: ["ce matin", "dans le salon", "avec soin"] },
+  { base: "Maïa lit une histoire",
+    parts: ["avant le dîner", "sur le canapé", "à voix haute"],
+    replacements: ["le matin", "dans sa chambre", "tout doucement"] },
+  { base: "nous avons mangé nos sandwichs",
+    parts: ["à midi", "sur la plage", "en silence"],
+    replacements: ["un peu plus tard", "dans le jardin", "sans nous presser"] },
+  { base: "les astronautes ont marché",
+    parts: ["après le déjeuner", "sur la Lune", "lentement"],
+    replacements: ["ce matin", "près de la fusée", "à petits pas"] },
+  { base: "Léo range son casque",
+    parts: ["avant le départ", "dans la fusée", "avec soin"],
+    replacements: ["le lendemain", "près de la porte", "rapidement"] },
+  { base: "nous avons pris des photos",
+    parts: ["pendant la sortie", "près de la fusée", "avec soin"],
+    replacements: ["hier matin", "sur la Lune", "en riant"] },
+  { base: "Maya raconte une histoire",
+    parts: ["avant de dormir", "dans la fusée", "à voix basse"],
+    replacements: ["après le repas", "près de la fenêtre", "en chuchotant"] },
+  { base: "les cosmonautes ont salué leurs amis",
+    parts: ["après leur retour", "devant la fusée", "joyeusement"],
+    replacements: ["hier soir", "à la maison", "en souriant"] }
 ];
 const complementTypes = ["de temps", "de lieu", "de manière"];
-const alternatives = [
-  ["demain matin", "avant le déjeuner", "en fin de journée"],
-  ["dans le couloir", "près de la porte", "dans la salle commune"],
-  ["calmement", "en souriant", "sans se presser"]
-];
 const capital = value => value[0].toUpperCase() + value.slice(1);
-const lowerSubject = base => /^(Les|Notre|Nous|Tu) /.test(base) ? base[0].toLowerCase() + base.slice(1) : base;
-const fullSentence = ([base, time, place, manner]) => capital(time) + ", " + lowerSubject(base) + " " + manner + " " + place + ".";
 
-scenes.forEach(([base, ...parts], index) => {
+function sceneSentence({base, object}, [time, place, manner] = []) {
+  const action = object ? [base, manner, object] : [base, manner];
+  return capital([time && time + ",", ...action, place].filter(Boolean).join(" ")) + ".";
+}
+
+scenes.forEach(scene => {
+  const { parts, replacements } = scene;
+  const source = sceneSentence(scene, parts);
   complementTypes.forEach((type, part) => {
-    const source = fullSentence([base, ...parts]);
-    const replacement = alternatives[part][index % 3];
-    const variants = parts.map((value, position) => position === part ? replacement : value);
+    const variants = parts.map((value, position) => position === part ? replacements[part] : value);
+    const added = parts.map((value, position) => position === part ? value : null);
     addCard("complements", "Repérer", "Repère le complément",
       "Quel groupe de mots est le complément " + type + " ?",
       source, "« " + parts[part] + " »");
     addCard("complements", "Remplacer", "Modifie la phrase",
       "Remplace le complément " + type + " par un autre complément " + type + ". Garde les autres informations.",
-      source, fullSentence([base, ...variants]), true);
-    const added = part === 0 ? capital(parts[part]) + ", " + lowerSubject(base) : base + " " + parts[part];
+      source, sceneSentence(scene, variants), true);
     addCard("complements", "Ajouter", "Enrichis la phrase",
       "Ajoute un complément " + type + " et dis la phrase complète.",
-      base + ".", added + ".", true);
+      sceneSentence(scene), sceneSentence(scene, added), true);
   });
 });
 
 const questionData = {
   "Qui": [
-    ["[Lina] pilote le vaisseau.", "Qui pilote le vaisseau ?"],
-    ["[Nora et Sami] prennent les photos.", "Qui prend les photos ?"],
-    ["[Maya] prépare le matériel.", "Qui prépare le matériel ?"],
-    ["[Le professeur] observe la Lune avec les élèves.", "Qui observe la Lune avec les élèves ?"],
-    ["Lina voyage avec [son frère].", "Avec qui Lina voyage-t-elle ?"],
-    ["Noé parle à [la pilote].", "À qui Noé parle-t-il ?"]
+    ["[Lina] a préparé le goûter.", "Qui a préparé le goûter ?"],
+    ["[Le père de Nora] promène le chien.", "Qui promène le chien ?"],
+    ["[Maïa] aide son frère à faire du vélo.", "Qui aide son frère à faire du vélo ?"],
+    ["[Sami] pilote la fusée.", "Qui pilote la fusée ?"],
+    ["Léo partage son repas avec [la pilote].", "Avec qui est-ce que Léo partage son repas ?"],
+    ["[Nora] a pris une photo de la Lune.", "Qui a pris une photo de la Lune ?"]
   ],
   "Quand": [
-    ["L’équipe décolle [demain matin].", "Quand est-ce que l’équipe décolle ?"],
-    ["Les enfants visitent le musée [mercredi].", "Quand les enfants visitent-ils le musée ?"],
-    ["Nora lit la carte [après le déjeuner].", "Quand est-ce que Nora lit la carte ?"],
-    ["Le signal retentit [à minuit].", "Quand est-ce que le signal retentit ?"],
-    ["La classe observe la Lune [ce soir].", "Quand est-ce que la classe observe la Lune ?"],
-    ["Le pilote envoie son message [avant le départ].", "Quand le pilote envoie-t-il son message ?"]
+    ["Les enfants vont à la piscine [le samedi].", "Quand est-ce que les enfants vont à la piscine ?"],
+    ["Sami sort le chien [après le dîner].", "Quand est-ce que Sami sort le chien ?"],
+    ["Lina a acheté des pommes [hier matin].", "Quand est-ce que Lina a acheté des pommes ?"],
+    ["La fusée part [demain matin].", "Quand est-ce que la fusée part ?"],
+    ["Maya a vu la Terre [pendant le voyage].", "Quand est-ce que Maya a vu la Terre ?"],
+    ["Les astronautes reviennent [ce soir].", "Quand est-ce que les astronautes reviennent ?"]
   ],
   "Où": [
-    ["Sami vérifie son casque [dans le hangar].", "Où est-ce que Sami vérifie son casque ?"],
-    ["Les enfants dessinent [dans le jardin].", "Où les enfants dessinent-ils ?"],
-    ["Nora écrit son message [près du hublot].", "Où est-ce que Nora écrit son message ?"],
-    ["Les cosmonautes dorment [dans la cabine].", "Où est-ce que les cosmonautes dorment ?"],
-    ["Lina lit son carnet [sur la terrasse].", "Où Lina lit-elle son carnet ?"],
-    ["L’équipe attend [devant le musée].", "Où est-ce que l’équipe attend ?"]
+    ["Sami a retrouvé son ballon [sous le lit].", "Où est-ce que Sami a retrouvé son ballon ?"],
+    ["Les enfants mangent une glace [dans le parc].", "Où est-ce que les enfants mangent une glace ?"],
+    ["Nora lit une histoire [dans sa chambre].", "Où est-ce que Nora lit une histoire ?"],
+    ["Léo dort [dans la fusée].", "Où est-ce que Léo dort ?"],
+    ["Les astronautes ont marché [sur la Lune].", "Où est-ce que les astronautes ont marché ?"],
+    ["Maïa a posé son casque [près de la porte].", "Où est-ce que Maïa a posé son casque ?"]
   ],
   "Pourquoi": [
-    ["Lina met son casque [parce qu’elle sort du vaisseau].", "Pourquoi Lina met-elle son casque ?"],
-    ["Sami ferme la fenêtre [parce qu’il fait froid].", "Pourquoi est-ce que Sami ferme la fenêtre ?"],
-    ["On allume la lampe [parce qu’il fait noir].", "Pourquoi est-ce qu’on allume la lampe ?"],
-    ["Nora chuchote [parce que les autres dorment].", "Pourquoi Nora chuchote-t-elle ?"],
-    ["L’équipage attend [parce que le signal n’est pas arrivé].", "Pourquoi est-ce que l’équipage attend ?"],
-    ["Les enfants sourient [parce qu’ils voient la Terre].", "Pourquoi les enfants sourient-ils ?"]
+    ["Sami prend son parapluie [parce qu’il pleut].", "Pourquoi est-ce que Sami prend son parapluie ?"],
+    ["Lina mange un sandwich [parce qu’elle a faim].", "Pourquoi est-ce que Lina mange un sandwich ?"],
+    ["Noé parle doucement [parce que sa sœur dort].", "Pourquoi est-ce que Noé parle doucement ?"],
+    ["Nora met son casque [parce qu’elle va sortir de la fusée].", "Pourquoi est-ce que Nora met son casque ?"],
+    ["Les astronautes sourient [parce qu’ils voient la Terre].", "Pourquoi est-ce que les astronautes sourient ?"],
+    ["Léo a pris une photo [parce que la Lune était très belle].", "Pourquoi est-ce que Léo a pris une photo ?"]
   ],
   "Comment": [
-    ["Lina pose le casque [avec précaution].", "Comment est-ce que Lina pose le casque ?"],
-    ["Noé lit la consigne [à voix haute].", "Comment Noé lit-il la consigne ?"],
-    ["Sami traverse la salle [sans faire de bruit].", "Comment est-ce que Sami traverse la salle ?"],
-    ["Les enfants travaillent [avec soin].", "Comment est-ce que les enfants travaillent ?"],
-    ["Nora marche [lentement].", "Comment Nora marche-t-elle ?"],
-    ["Les cosmonautes saluent le public [joyeusement].", "Comment est-ce que les cosmonautes saluent le public ?"]
+    ["Lina découpe le gâteau [avec soin].", "Comment est-ce que Lina découpe le gâteau ?"],
+    ["Les enfants ferment la porte [sans faire de bruit].", "Comment est-ce que les enfants ferment la porte ?"],
+    ["Nora a lu son histoire [à voix haute].", "Comment est-ce que Nora a lu son histoire ?"],
+    ["Les astronautes ont marché [lentement] sur la Lune.", "Comment est-ce que les astronautes ont marché sur la Lune ?"],
+    ["Sami a posé son casque [tout doucement].", "Comment est-ce que Sami a posé son casque ?"],
+    ["Maya a parlé à son ami [à voix basse] dans la fusée.", "Comment est-ce que Maya a parlé à son ami dans la fusée ?"]
   ],
   "Qu’est-ce que": [
-    ["Lina dessine [une fusée].", "Qu’est-ce que Lina dessine ?"],
-    ["Sami voit [une comète].", "Qu’est-ce que Sami voit ?"],
-    ["Nora prépare [un message].", "Qu’est-ce que Nora prépare ?"],
-    ["Les enfants lisent [un carnet de bord].", "Qu’est-ce que les enfants lisent ?"],
-    ["Maïa prend [son casque].", "Qu’est-ce que Maïa prend ?"],
-    ["L’équipage observe [la Terre].", "Qu’est-ce que l’équipage observe ?"]
+    ["Nora mange [une tartine].", "Qu’est-ce que Nora mange ?"],
+    ["Sami a acheté [des tomates].", "Qu’est-ce que Sami a acheté ?"],
+    ["Les enfants regardent [un dessin animé].", "Qu’est-ce que les enfants regardent ?"],
+    ["Lina voit [une étoile filante].", "Qu’est-ce que Lina voit ?"],
+    ["Maïa a photographié [la Lune].", "Qu’est-ce que Maïa a photographié ?"],
+    ["Les astronautes portent [un casque].", "Qu’est-ce que les astronautes portent ?"]
   ],
   "Est-ce que": [
-    ["Lina voit la Lune.", "Est-ce que Lina voit la Lune ?"],
-    ["Nora peut ouvrir la porte.", "Est-ce que Nora peut ouvrir la porte ?"],
-    ["Sami veut partir demain.", "Est-ce que Sami veut partir demain ?"],
-    ["Il prend la radio.", "Est-ce qu’il prend la radio ?"],
-    ["On fait une pause.", "Est-ce qu’on fait une pause ?"],
-    ["Elle vient au musée.", "Est-ce qu’elle vient au musée ?"]
+    ["Nora prend le bus ce matin.", "Est-ce que Nora prend le bus ce matin ?"],
+    ["On peut jouer dehors.", "Est-ce qu’on peut jouer dehors ?"],
+    ["Il a mangé le dernier morceau de gâteau.", "Est-ce qu’il a mangé le dernier morceau de gâteau ?"],
+    ["La fusée part ce soir.", "Est-ce que la fusée part ce soir ?"],
+    ["Les cosmonautes voient la Terre.", "Est-ce que les cosmonautes voient la Terre ?"],
+    ["Elle a vu une étoile filante.", "Est-ce qu’elle a vu une étoile filante ?"]
   ]
 };
 
