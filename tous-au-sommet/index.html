@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#102f53">
   <meta name="description" content="Jeu de l’oie oral pour réviser le vocabulaire débutant en classe.">
   <title>Tous au sommet ! · FLE Lab</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=de-physique">
   <script defer src="../fullscreen.js?v=1"></script>
   <script defer src="../miniatures/fle-beginner.js?v=4"></script>
-  <script type="module" src="jeu.js"></script>
+  <script type="module" src="jeu.js?v=de-physique"></script>
 </head>
 <body>
   <header class="top">
@@ -35,9 +35,9 @@
     </section>
     <section id="play" class="play" aria-label="Jouer">
       <div class="board-frame">
-        <div id="board" class="board" role="img" aria-label="Plateau de 30 cases, des collines au sommet de la montagne">
+        <div id="board" class="board" role="group" aria-label="Plateau de 30 cases, des collines au sommet de la montagne">
           <svg id="trail" viewBox="0 0 1000 500" aria-hidden="true" preserveAspectRatio="none"></svg>
-          <div id="board-markers" aria-hidden="true"></div>
+          <div id="board-markers"></div>
           <div id="pawns" aria-hidden="true"></div>
         </div>
       </div>
@@ -48,16 +48,16 @@
           <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
         </select>
         <button class="primary" type="submit">Commencer</button>
-        <p>Lance le dé, réponds à l’oral, puis l’enseignant valide ta réponse.</p>
+        <p>Lance le dé physique et réponds à l’oral. Si ta réponse est juste, compte les cases et déplace ton pion.</p>
       </form>
       <section id="turn-panel" class="panel turn-panel" aria-label="Tour de jeu" hidden>
         <div class="turn-top">
           <div id="who" class="who" role="status"></div>
-          <div id="die" class="die" hidden></div>
           <button id="reset" class="subtle" type="button">Nouvelle partie</button>
         </div>
         <div id="roll-area" class="roll-area">
-          <button id="roll" class="primary" type="button">Lancer le dé</button>
+          <p>Lance ton dé et retiens le nombre obtenu.</p>
+          <button id="roll" class="primary" type="button">Voir la question</button>
         </div>
         <div id="question-area" class="question-area" hidden>
           <div id="visual" class="question-visual"></div>
@@ -73,6 +73,7 @@
               <button id="wrong" class="incorrect" type="button">À revoir</button>
               <button id="right" class="correct" type="button">Correct</button>
             </div>
+            <p id="move-instruction" class="move-instruction" role="status" hidden>Compte les cases selon ton dé, puis touche ta case d’arrivée.</p>
             <button id="next-turn" class="primary" type="button" hidden>Tour suivant</button>
           </div>
         </div>

@@ -47,8 +47,14 @@ function prepareBoard() {
   }
   route.forEach((point,index) => {
     const className = 'marker' + (index === 0 ? ' start' : index === summit ? ' end' : '');
-    const marker = node('span',className,index ? String(index) : 'Départ');
-    if (index) marker.dataset.case = index;
+    const marker = node(index ? 'button' : 'span',className,index ? String(index) : 'Départ');
+    if (index) {
+      marker.type = 'button';
+      marker.disabled = true;
+      marker.dataset.case = index;
+      marker.setAttribute('aria-label',index === summit ? 'Case 30, sommet' : 'Case ' + index);
+      marker.addEventListener('click',() => movePawn(index));
+    }
     placeAt(marker,point);
     $('board-markers').append(marker);
   });
@@ -82,6 +88,15 @@ function updatePawns() {
     chip.lastChild.textContent = `${index + 1} · ${position || 'Départ'}`;
     chip.setAttribute('aria-label',`${playerLabel(index)}, ${position ? 'case ' + position : 'départ'}`);
   });
+}
+
+function updateMoveChoices() {
+  const position = game?.positions[game.turn];
+  const moving = game?.phase === 'move';
+  for (const marker of $('board-markers').querySelectorAll('button')) {
+    const distance = Number(marker.dataset.case) - position;
+    marker.disabled = !moving || distance < 1 || distance > 6;
+  }
 }
 
 function visualFor(card) {
@@ -141,7 +156,7 @@ function setTab(showDiscovery) {
 }
 
 function start(count) {
-  game = { deck:makeDeck(), positions:Array(count).fill(0), turn:0, phase:'roll', question:null, die:0 };
+  game = { deck:makeDeck(), positions:Array(count).fill(0), turn:0, phase:'roll', question:null };
   boardTokens.replaceChildren();
   roster.replaceChildren();
   game.positions.forEach((_,index) => {
@@ -162,7 +177,6 @@ function beginTurn() {
   const number = game.positions[game.turn];
   $('who').replaceChildren(pawn(game.turn),node('span','',`Au tour du joueur ${game.turn + 1}`));
   $('who').lastChild.title = number ? 'Case ' + number : 'Départ';
-  $('die').hidden = true;
   $('finish').hidden = true;
   $('question-area').hidden = true;
   $('roll-area').hidden = false;
@@ -177,6 +191,7 @@ function revealAnswer() {
 
 function finish(message) {
   game.phase = 'finished';
+  updateMoveChoices();
   $('roll-area').hidden = true;
   $('question-area').hidden = true;
   $('finish').textContent = message;
@@ -184,7 +199,7 @@ function finish(message) {
   $('reset').focus({preventScroll:true});
 }
 
-function roll() {
+function askQuestion() {
   if (game?.phase !== 'roll') return;
   const question = game.deck.shift();
   if (!question) {
@@ -192,10 +207,7 @@ function roll() {
     return;
   }
   game.question = question;
-  game.die = 1 + Math.floor(Math.random() * 6);
   game.phase = 'answer';
-  $('die').textContent = 'Dé : ' + game.die;
-  $('die').hidden = false;
   $('roll-area').hidden = true;
   $('question-area').hidden = false;
   $('question').textContent = question.prompt;
@@ -207,26 +219,51 @@ function roll() {
   $('show-answer').hidden = false;
   $('show-answer').setAttribute('aria-expanded','false');
   $('judge').hidden = false;
+  $('move-instruction').hidden = true;
   $('next-turn').hidden = true;
   $('question').focus({preventScroll:true});
 }
 
 function judge(correct) {
   if (game?.phase !== 'answer') return;
-  game.phase = 'feedback';
-  const { turn, positions, die } = game;
-  if (correct) positions[turn] = Math.min(summit,positions[turn] + die);
-  updatePawns();
-  if (positions[turn] === summit) {
-    finish(`🏁 Le joueur ${turn + 1} est arrivé au sommet !`);
-    return;
-  }
-  $('who').lastChild.textContent = correct
-    ? `Le joueur ${turn + 1} avance à la case ${positions[turn]}.`
-    : `Le joueur ${turn + 1} reste ${positions[turn] ? 'case ' + positions[turn] : 'au départ'}.`;
   revealAnswer();
   $('judge').hidden = true;
   $('show-answer').hidden = true;
+  if (correct) {
+    game.phase = 'move';
+    updateMoveChoices();
+    $('move-instruction').textContent = game.positions[game.turn] + 6 >= summit
+      ? 'Compte selon ton dé. Si tu atteins ou dépasses le sommet, touche la case 30.'
+      : 'Compte les cases selon ton dé, puis touche ta case d’arrivée.';
+    $('move-instruction').hidden = false;
+    $('board-markers').querySelector('button:not(:disabled)').focus({preventScroll:true});
+    return;
+  }
+  const { turn, positions } = game;
+  $('who').lastChild.textContent = `Le joueur ${turn + 1} reste ${positions[turn] ? 'case ' + positions[turn] : 'au départ'}.`;
+  showNextTurn();
+}
+
+function movePawn(destination) {
+  if (game?.phase !== 'move') return;
+  const { turn, positions } = game;
+  const distance = destination - positions[turn];
+  if (distance < 1 || distance > 6) return;
+  positions[turn] = destination;
+  updatePawns();
+  if (destination === summit) {
+    finish(`🏁 Le joueur ${turn + 1} est arrivé au sommet !`);
+    return;
+  }
+  $('who').lastChild.textContent = `Le joueur ${turn + 1} avance à la case ${destination}.`;
+  $('who').lastChild.title = 'Case ' + destination;
+  showNextTurn();
+}
+
+function showNextTurn() {
+  game.phase = 'feedback';
+  updateMoveChoices();
+  $('move-instruction').hidden = true;
   $('next-turn').hidden = false;
   $('next-turn').focus({preventScroll:true});
 }
@@ -235,6 +272,7 @@ function reset() {
   if (game.phase !== 'finished' && !window.confirm('Recommencer la partie ?')) return;
   stopSpeech();
   game = null;
+  updateMoveChoices();
   boardTokens.replaceChildren();
   roster.hidden = true;
   panel.hidden = true;
@@ -262,7 +300,7 @@ $('setup').addEventListener('submit',event => {
   event.preventDefault();
   start(Number($('count').value));
 });
-$('roll').addEventListener('click',roll);
+$('roll').addEventListener('click',askQuestion);
 $('read-question').addEventListener('click',() => say(game.question.prompt));
 $('show-answer').addEventListener('click',() => {
   if ($('answer').hidden) revealAnswer();
